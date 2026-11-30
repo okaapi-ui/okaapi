@@ -1,0 +1,94 @@
+# Okaapi
+
+> The Okaapi design system: plain CSS tokens and component styles, with Angular, React and Vue 3 components. Accessible (WCAG 2.2 AA), light and dark, right-to-left ready. Give this file to your AI assistant before it writes UI code with the kit.
+
+Packages: `@okaapi-ui/css` (any stack), `@okaapi-ui/angular` (Angular 22, standalone, signals), `@okaapi-ui/react` (React 19, React Aria), and `@okaapi-ui/vue` (Vue 3.5, Reka UI). Tailwind CSS 4.1 runs under the kit: its classes read the kit's tokens.
+
+## Rules for AI assistants
+
+Follow these every time you write code with Okaapi.
+
+1. Use the kit's components and classes. Do not hand-build a button, field, dialog or table that the kit already has.
+2. Restyle only through the `--ui-*` tokens and Tailwind classes. Never override a `.ui-*` class, and never copy the kit's CSS into the project.
+3. Never invent props, classes or components. If a name is not in this guide, it does not exist: check the component's page on the docs site.
+4. Use colour tokens, never raw hex values: `bg-primary`, `text-on-primary`, `var(--ui-primary)`. Colours switch with the theme (`data-theme="light"` or `"dark"`, or the system setting).
+5. Space comes from the scale: `p-4`, `gap-3`, `ui-p-4` (without Tailwind). Do not write pixel values.
+6. Use logical properties (`ms-2`, `pe-4`, `start`, `end`), never `left` or `right`, so the layout flips in right-to-left languages.
+7. Always set `lang` and `dir` on `<html>`. In an Arabic app give the components their Arabic words in one place, switched with the language: `provideUiLabels(arabicLabels)` (Angular providers; Vue in App.vue setup) or `<UiLabelsProvider labels={arabicLabels}>` (React). Do not set close, remove or pagination labels one by one. Write your own labels in Arabic too.
+8. Every control needs a visible label. Colour never carries meaning alone: an error also has text.
+9. Put your own CSS in `@layer components` or `@layer base`, or a plain rule beats the kit's classes.
+10. Open native dialogs with `showModal()`, never `show()`.
+11. Angular: components are standalone, import each one in `imports`. Use signals and the new control flow (`@if`, `@for`). React: React 19, function components. Vue: Vue 3.5 with `<script setup>`; values bind with v-model, callbacks are @events, content goes in #slots.
+12. When unsure, say so and point to the docs page instead of guessing.
+
+## Docs
+
+- [Full guide for AI assistants](https://okaapi-ui.github.io/okaapi/llms-full.txt): setup per framework, tokens, and framework component availability. Fetch this before writing code.
+- [Getting started](https://okaapi-ui.github.io/okaapi/getting-started): the seven setup steps
+- [Colour](https://okaapi-ui.github.io/okaapi/foundations/colour), [Typography](https://okaapi-ui.github.io/okaapi/foundations/typography), [Space](https://okaapi-ui.github.io/okaapi/foundations/space), [Layout](https://okaapi-ui.github.io/okaapi/foundations/layout), [Right to left](https://okaapi-ui.github.io/okaapi/foundations/direction)
+- [Accessibility](https://okaapi-ui.github.io/okaapi/accessibility)
+
+## Components
+
+- [Accordion](https://okaapi-ui.github.io/okaapi/components/accordion): A stack of sections that open and close, such as questions and answers.
+- [Alert dialog](https://okaapi-ui.github.io/okaapi/components/alert-dialog): A short message that needs an answer before the reader goes on: confirm a delete, keep or discard changes.
+- [Alert](https://okaapi-ui.github.io/okaapi/components/alert): A message in the page, such as a problem with the whole form or a notice about the account.
+- [App shell](https://okaapi-ui.github.io/okaapi/components/app-shell): The frame every screen of an app sits in: a header across the top, the main links in a side bar, the page beside them.
+- [Avatar group](https://okaapi-ui.github.io/okaapi/components/avatar-group): Several people in a small space: the first few avatars overlap and a '+3' stands for the rest.
+- [Avatar](https://okaapi-ui.github.io/okaapi/components/avatar): A person's photo, or their initials when there is no photo or it fails to load.
+- [Badge](https://okaapi-ui.github.io/okaapi/components/badge): A short status label, such as the state of an order.
+- [Bottom sheet](https://okaapi-ui.github.io/okaapi/components/bottom-sheet): A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones.
+- [Breadcrumbs](https://okaapi-ui.github.io/okaapi/components/breadcrumbs): Where the page sits, as a trail of links back up.
+- [Button group](https://okaapi-ui.github.io/okaapi/components/button-group): Buttons that belong together, joined into one bar.
+- [Button](https://okaapi-ui.github.io/okaapi/components/button): Styles the native button, so it keeps everything the browser gives a button: focus, Enter and Space, form submit.
+- [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar): A month grid to pick a day or a range, such as a delivery day or a stay.
+- [Card](https://okaapi-ui.github.io/okaapi/components/card): A surface that groups related content: a summary, a list, a form.
+- [Checkbox](https://okaapi-ui.github.io/okaapi/components/checkbox): A yes or no that is saved with the form, such as accepting the terms.
+- [Chip input](https://okaapi-ui.github.io/okaapi/components/chip-input): A text field that collects several short values, such as toppings, email addresses or skills.
+- [Combobox](https://okaapi-ui.github.io/okaapi/components/combobox): A text field that filters a list as you type, for a long list such as countries.
+- [Command palette](https://okaapi-ui.github.io/okaapi/components/command-palette): A search over the app's actions, in a dialog.
+- [Context menu](https://okaapi-ui.github.io/okaapi/components/context-menu): Actions that open where the reader right-clicks, long-presses, or presses Shift+F10 on the focused item.
+- [Data table](https://okaapi-ui.github.io/okaapi/components/data-table): Rows of records the reader scans and compares: orders, users, payments.
+- [Date picker](https://okaapi-ui.github.io/okaapi/components/date-picker): A date to type or pick, or a range of dates for a stay.
+- [Dialog](https://okaapi-ui.github.io/okaapi/components/dialog): A modal window for a task that needs the reader's full attention: a short form, details, terms.
+- [Divider](https://okaapi-ui.github.io/okaapi/components/divider): A thin line between groups of content.
+- [Drawer](https://okaapi-ui.github.io/okaapi/components/drawer): A side panel that slides in from the edge, for a form or the details of a row, while the list stays in sight.
+- [Empty state](https://okaapi-ui.github.io/okaapi/components/empty-state): What a list, table or page shows while it has nothing in it.
+- [Fieldset](https://okaapi-ui.github.io/okaapi/components/fieldset): A titled group of fields inside a longer form.
+- [File field](https://okaapi-ui.github.io/okaapi/components/file-field): The browser's own file input, with a label, hint and error, in a zone that also takes files dropped on it.
+- [Icons](https://okaapi-ui.github.io/okaapi/foundations/icons): A small set of sharp, adaptable marks.
+- [Input group](https://okaapi-ui.github.io/okaapi/components/input-group): A text field with fixed text inside its box, before or after the value: a currency, a unit, a domain.
+- [Keyboard key](https://okaapi-ui.github.io/okaapi/components/kbd): A key to press, on the native kbd element, so screen readers and search engines know it is a key.
+- [Language switcher](https://okaapi-ui.github.io/okaapi/components/language-switcher): Switches the interface language.
+- [Menu](https://okaapi-ui.github.io/okaapi/components/menu): A short list of actions that opens from a button, such as the actions on a row.
+- [Meter](https://okaapi-ui.github.io/okaapi/components/meter): A level inside a known range: storage used, a plan's limit, a score.
+- [Navigation](https://okaapi-ui.github.io/okaapi/components/nav): The app's main links, in a side bar.
+- [Number field](https://okaapi-ui.github.io/okaapi/components/number-field): A number with − and + either side.
+- [Pagination](https://okaapi-ui.github.io/okaapi/components/pagination): Moves through long lists a page at a time.
+- [Phone field](https://okaapi-ui.github.io/okaapi/components/phone-field): A phone number with its country code.
+- [PIN input](https://okaapi-ui.github.io/okaapi/components/pin-input): A code sent by text message, one box per digit.
+- [Popover](https://okaapi-ui.github.io/okaapi/components/popover): A small panel next to its button, for a few details or a couple of settings.
+- [Progress](https://okaapi-ui.github.io/okaapi/components/progress): How far a long task has got, such as an upload.
+- [Property list](https://okaapi-ui.github.io/okaapi/components/property-list): Label and value pairs, such as the details of one order.
+- [Radio group](https://okaapi-ui.github.io/okaapi/components/radio-group): One choice from a short list, with every option in view.
+- [Rating](https://okaapi-ui.github.io/okaapi/components/rating): Stars out of five, to pick a score or to show one.
+- [Search field](https://okaapi-ui.github.io/okaapi/components/search-field): A box to search with: a magnifier, the text, and a × to clear it.
+- [Segmented control](https://okaapi-ui.github.io/okaapi/components/segmented-control): One choice from two to five short options, side by side: a view, a period, a size.
+- [Select](https://okaapi-ui.github.io/okaapi/components/select): One choice from a list.
+- [Skeleton](https://okaapi-ui.github.io/okaapi/components/skeleton): Grey shapes where content is loading, so the page does not jump when it arrives.
+- [Slider](https://okaapi-ui.github.io/okaapi/components/slider): A value picked along a range, such as a price limit or a volume.
+- [Spinner](https://okaapi-ui.github.io/okaapi/components/spinner): Shows that something is loading and says what, in words, to screen readers.
+- [Stat](https://okaapi-ui.github.io/okaapi/components/stat): One number with its label, and how it changed.
+- [Status dot](https://okaapi-ui.github.io/okaapi/components/status-dot): A small coloured dot before the word for a live state: online, busy, offline.
+- [Stepper](https://okaapi-ui.github.io/okaapi/components/stepper): A flow split into steps, such as checkout.
+- [Switch](https://okaapi-ui.github.io/okaapi/components/switch): An on or off setting that takes effect at once, with no save button.
+- [Tabs](https://okaapi-ui.github.io/okaapi/components/tabs): Views of one thing side by side, such as an order's details and its history.
+- [Tag](https://okaapi-ui.github.io/okaapi/components/tag): A label the user added or can take away, such as an active filter or a topic.
+- [Text field](https://okaapi-ui.github.io/okaapi/components/text-field): Label, input, hint and error as one control.
+- [Textarea](https://okaapi-ui.github.io/okaapi/components/textarea): The multi-line twin of the text field: the same label, hint and error, with room for a few lines.
+- [Timeline](https://okaapi-ui.github.io/okaapi/components/timeline): A chronological record of decisions and updates.
+- [Toast](https://okaapi-ui.github.io/okaapi/components/toast): A short note after an action, such as Saved, at the bottom end of the screen.
+- [Toggle](https://okaapi-ui.github.io/okaapi/components/toggle): A button that stays pressed until it is pressed again.
+- [Toolbar](https://okaapi-ui.github.io/okaapi/components/toolbar): A row of controls that counts as one stop for the Tab key.
+- [Tooltip](https://okaapi-ui.github.io/okaapi/components/tooltip): A short label for a control, shown on hover and on keyboard focus and read by screen readers as its description.
+- [Tree](https://okaapi-ui.github.io/okaapi/components/tree): Nested items that open and close, such as folders or menu categories.

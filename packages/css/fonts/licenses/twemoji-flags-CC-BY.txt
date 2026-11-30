@@ -1,0 +1,10 @@
+okaapi-flags.woff2 and okaapi-flags-world.woff2
+
+Flag drawings from Twemoji 17.0.3, copyright Twitter, Inc and other contributors.
+Source: https://github.com/jdecked/twemoji
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Changes: the SVG flags were converted to colour font glyphs, coordinates rounded,
+and one flag left out. Twemoji and its contributors do not endorse Okaapi.

@@ -1,0 +1,24 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@okaapi-ui/angular": ["./packages/angular/src/index.ts"],
+      "@okaapi-ui/icons": ["./packages/icons/src/index.ts"],
+      "@okaapi-ui/react": ["./packages/react/src/index.ts"],
+      "@okaapi-ui/vue": ["./packages/vue/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

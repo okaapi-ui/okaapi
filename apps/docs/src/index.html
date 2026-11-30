@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Okaapi: accessibility-first design system for Angular, React, Vue and HTML
+    </title>
+    <meta
+      name="description"
+      content="Okaapi, an open-source, accessibility-first design system: accessible components for Angular, React, Vue and plain HTML, in Arabic and English, tested for accessibility on every push."
+    />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // The saved theme, before the first paint (DocsSettings keeps it from there).
+      try {
+        const theme = localStorage.getItem('okaapi:theme');
+        if (theme === 'light' || theme === 'dark')
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <meta
+      name="keywords"
+      content="design system, UI kit, component library, Angular, React, Vue, Tailwind CSS, accessibility, WCAG 2.2, RTL, Arabic, dark mode, design tokens"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Okaapi" />
+    <meta
+      property="og:title"
+      content="Okaapi: the accessibility-first design system"
+    />
+    <meta
+      property="og:description"
+      content="Okaapi, an open-source, accessibility-first design system: accessible components for Angular, React, Vue and plain HTML, in Arabic and English, tested for accessibility on every push."
+    />
+    <meta
+      property="og:image"
+      content="https://okaapi-ui.github.io/okaapi/og.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

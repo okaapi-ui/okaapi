@@ -1,0 +1,98 @@
+name: CI
+
+# Every push and pull request: lint, test and build the packages and the docs site,
+# then audit the docs site for accessibility.
+# Pushes to main also publish the docs site to GitHub Pages
+# (one-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx format:check
+      - run: pnpm api:parity
+      - run: node tools/release-check.mjs
+      - run: pnpm llms --check
+      - run: pnpm nx run-many -t lint test build
+      # The docs site lives under /okaapi/ on Pages, every page as its own HTML; 404.html (the empty
+      # shell) is for addresses that do not exist.
+      - run: pnpm nx build docs --base-href=/okaapi/ --skip-nx-cache
+      - run: cp dist/apps/docs/browser/index.csr.html dist/apps/docs/browser/404.html
+      - uses: actions/upload-artifact@v6
+        with:
+          name: docs-site
+          path: dist/apps/docs/browser
+          retention-days: 1
+      # The React and Vue unit tests again, in real Chromium: focus, overlays and typing.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm nx run-many -t test-browser
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/apps/docs/browser
+
+  # Playwright: axe (WCAG 2.2 AA + best practice) on every page, keyboard checks in
+  # Chromium, Firefox and WebKit, and screenshots, on the site as it will be published.
+  # Three machines, a third of the tests each.
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: docs-site
+          path: dist/apps/docs/browser
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm exec playwright test -c apps/docs/playwright.config.ts --shard=${{ matrix.shard }}/3
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: dist/.playwright/report
+          retention-days: 14
+
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
