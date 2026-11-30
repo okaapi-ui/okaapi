@@ -32,6 +32,27 @@ export interface UiLabels {
   commandCount: (count: number) => string;
   loading: string;
   noResults: string;
+  chartTable: string;
+  chartOther: string;
+  chartValue: string;
+  chartShare: string;
+  chartIncrease: string;
+  chartDecrease: string;
+  chartTotal: string;
+  chartRising: string;
+  chartFalling: string;
+  chartOpen: string;
+  chartHigh: string;
+  chartLow: string;
+  chartClose: string;
+  chartCount: string;
+  chartLowest: string;
+  chartLowerQuarter: string;
+  chartMedian: string;
+  chartUpperQuarter: string;
+  chartHighest: string;
+  chartOutliers: string;
+  chartOfFirst: string;
   decrease: string;
   increase: string;
   countryCode: string;
@@ -71,6 +92,27 @@ export const englishLabels: UiLabels = {
   commandCount: (n) => (n === 1 ? '1 command' : `${n} commands`),
   loading: 'Loading',
   noResults: 'No results',
+  chartTable: 'Show as table',
+  chartOther: 'Other',
+  chartValue: 'Value',
+  chartShare: 'Share',
+  chartIncrease: 'Increase',
+  chartDecrease: 'Decrease',
+  chartTotal: 'Total',
+  chartRising: 'Rising',
+  chartFalling: 'Falling',
+  chartOpen: 'Open',
+  chartHigh: 'High',
+  chartLow: 'Low',
+  chartClose: 'Close',
+  chartCount: 'Count',
+  chartLowest: 'Lowest',
+  chartLowerQuarter: 'Lower quarter',
+  chartMedian: 'Median',
+  chartUpperQuarter: 'Upper quarter',
+  chartHighest: 'Highest',
+  chartOutliers: 'Far from the rest',
+  chartOfFirst: 'Of the first',
   decrease: 'Decrease',
   increase: 'Increase',
   countryCode: 'Country code',
@@ -135,6 +177,27 @@ export const arabicLabels: UiLabels = {
       : arabicCount(n, ['أمر واحد', 'أمران', 'أوامر', 'أمرًا']),
   loading: 'جارٍ التحميل',
   noResults: 'لا توجد نتائج',
+  chartTable: 'عرض كجدول',
+  chartOther: 'أخرى',
+  chartValue: 'القيمة',
+  chartShare: 'النسبة',
+  chartIncrease: 'زيادة',
+  chartDecrease: 'نقصان',
+  chartTotal: 'الإجمالي',
+  chartRising: 'صاعد',
+  chartFalling: 'هابط',
+  chartOpen: 'الفتح',
+  chartHigh: 'الأعلى',
+  chartLow: 'الأدنى',
+  chartClose: 'الإغلاق',
+  chartCount: 'العدد',
+  chartLowest: 'أقل قيمة',
+  chartLowerQuarter: 'الربع الأدنى',
+  chartMedian: 'الوسيط',
+  chartUpperQuarter: 'الربع الأعلى',
+  chartHighest: 'أعلى قيمة',
+  chartOutliers: 'قيم بعيدة',
+  chartOfFirst: 'من الأول',
   decrease: 'إنقاص',
   increase: 'زيادة',
   countryCode: 'رمز الدولة',

@@ -34,17 +34,22 @@ Follow these every time you write code with Okaapi.
 - [Alert dialog](https://okaapi-ui.github.io/okaapi/components/alert-dialog): A short message that needs an answer before the reader goes on: confirm a delete, keep or discard changes.
 - [Alert](https://okaapi-ui.github.io/okaapi/components/alert): A message in the page, such as a problem with the whole form or a notice about the account.
 - [App shell](https://okaapi-ui.github.io/okaapi/components/app-shell): The frame every screen of an app sits in: a header across the top, the main links in a side bar, the page beside them.
+- [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart): How much, over time: one amount, or parts that add up to a whole.
 - [Avatar group](https://okaapi-ui.github.io/okaapi/components/avatar-group): Several people in a small space: the first few avatars overlap and a '+3' stands for the rest.
 - [Avatar](https://okaapi-ui.github.io/okaapi/components/avatar): A person's photo, or their initials when there is no photo or it fails to load.
 - [Badge](https://okaapi-ui.github.io/okaapi/components/badge): A short status label, such as the state of an order.
+- [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart): Amounts to compare, as lengths from zero.
 - [Bottom sheet](https://okaapi-ui.github.io/okaapi/components/bottom-sheet): A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones.
+- [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart): How values spread in each group.
 - [Breadcrumbs](https://okaapi-ui.github.io/okaapi/components/breadcrumbs): Where the page sits, as a trail of links back up.
 - [Button group](https://okaapi-ui.github.io/okaapi/components/button-group): Buttons that belong together, joined into one bar.
 - [Button](https://okaapi-ui.github.io/okaapi/components/button): Styles the native button, so it keeps everything the browser gives a button: focus, Enter and Space, form submit.
 - [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar): A month grid to pick a day or a range, such as a delivery day or a stay.
+- [Candlestick chart](https://okaapi-ui.github.io/okaapi/components/candlestick-chart): Where a price opened and closed, and how far it went, each day.
 - [Card](https://okaapi-ui.github.io/okaapi/components/card): A surface that groups related content: a summary, a list, a form.
 - [Checkbox](https://okaapi-ui.github.io/okaapi/components/checkbox): A yes or no that is saved with the form, such as accepting the terms.
 - [Chip input](https://okaapi-ui.github.io/okaapi/components/chip-input): A text field that collects several short values, such as toppings, email addresses or skills.
+- [Combo chart](https://okaapi-ui.github.io/okaapi/components/combo-chart): Bars with a line over them, on one scale: what happened beside what it is measured against.
 - [Combobox](https://okaapi-ui.github.io/okaapi/components/combobox): A text field that filters a list as you type, for a long list such as countries.
 - [Command palette](https://okaapi-ui.github.io/okaapi/components/command-palette): A search over the app's actions, in a dialog.
 - [Context menu](https://okaapi-ui.github.io/okaapi/components/context-menu): Actions that open where the reader right-clicks, long-presses, or presses Shift+F10 on the focused item.
@@ -56,22 +61,30 @@ Follow these every time you write code with Okaapi.
 - [Empty state](https://okaapi-ui.github.io/okaapi/components/empty-state): What a list, table or page shows while it has nothing in it.
 - [Fieldset](https://okaapi-ui.github.io/okaapi/components/fieldset): A titled group of fields inside a longer form.
 - [File field](https://okaapi-ui.github.io/okaapi/components/file-field): The browser's own file input, with a label, hint and error, in a zone that also takes files dropped on it.
+- [Funnel chart](https://okaapi-ui.github.io/okaapi/components/funnel-chart): How many are left after each step: visits, baskets, orders.
+- [Gauge chart](https://okaapi-ui.github.io/okaapi/components/gauge-chart): One level inside a known range, as a ring.
+- [Heatmap](https://okaapi-ui.github.io/okaapi/components/heatmap-chart): Where a number is high or low across two lists, such as days and hours.
+- [Histogram](https://okaapi-ui.github.io/okaapi/components/histogram-chart): How many values fall in each range: delivery times, order sizes, ages.
 - [Icons](https://okaapi-ui.github.io/okaapi/foundations/icons): A small set of sharp, adaptable marks.
 - [Input group](https://okaapi-ui.github.io/okaapi/components/input-group): A text field with fixed text inside its box, before or after the value: a currency, a unit, a domain.
 - [Keyboard key](https://okaapi-ui.github.io/okaapi/components/kbd): A key to press, on the native kbd element, so screen readers and search engines know it is a key.
 - [Language switcher](https://okaapi-ui.github.io/okaapi/components/language-switcher): Switches the interface language.
+- [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart): How values change over time or along a scale.
 - [Menu](https://okaapi-ui.github.io/okaapi/components/menu): A short list of actions that opens from a button, such as the actions on a row.
 - [Meter](https://okaapi-ui.github.io/okaapi/components/meter): A level inside a known range: storage used, a plan's limit, a score.
 - [Navigation](https://okaapi-ui.github.io/okaapi/components/nav): The app's main links, in a side bar.
 - [Number field](https://okaapi-ui.github.io/okaapi/components/number-field): A number with − and + either side.
 - [Pagination](https://okaapi-ui.github.io/okaapi/components/pagination): Moves through long lists a page at a time.
 - [Phone field](https://okaapi-ui.github.io/okaapi/components/phone-field): A phone number with its country code.
+- [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart): Parts of one whole, at one moment.
 - [PIN input](https://okaapi-ui.github.io/okaapi/components/pin-input): A code sent by text message, one box per digit.
 - [Popover](https://okaapi-ui.github.io/okaapi/components/popover): A small panel next to its button, for a few details or a couple of settings.
 - [Progress](https://okaapi-ui.github.io/okaapi/components/progress): How far a long task has got, such as an upload.
 - [Property list](https://okaapi-ui.github.io/okaapi/components/property-list): Label and value pairs, such as the details of one order.
+- [Radar chart](https://okaapi-ui.github.io/okaapi/components/radar-chart): Several measures of one thing, or of two or three, around a circle.
 - [Radio group](https://okaapi-ui.github.io/okaapi/components/radio-group): One choice from a short list, with every option in view.
 - [Rating](https://okaapi-ui.github.io/okaapi/components/rating): Stars out of five, to pick a score or to show one.
+- [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart): Two numbers for each thing, to see whether they go together.
 - [Search field](https://okaapi-ui.github.io/okaapi/components/search-field): A box to search with: a magnifier, the text, and a × to clear it.
 - [Segmented control](https://okaapi-ui.github.io/okaapi/components/segmented-control): One choice from two to five short options, side by side: a view, a period, a size.
 - [Select](https://okaapi-ui.github.io/okaapi/components/select): One choice from a list.
@@ -92,3 +105,5 @@ Follow these every time you write code with Okaapi.
 - [Toolbar](https://okaapi-ui.github.io/okaapi/components/toolbar): A row of controls that counts as one stop for the Tab key.
 - [Tooltip](https://okaapi-ui.github.io/okaapi/components/tooltip): A short label for a control, shown on hover and on keyboard focus and read by screen readers as its description.
 - [Tree](https://okaapi-ui.github.io/okaapi/components/tree): Nested items that open and close, such as folders or menu categories.
+- [Treemap](https://okaapi-ui.github.io/okaapi/components/treemap-chart): Parts of a whole as areas, in groups: for many parts, where a pie has too few slices.
+- [Waterfall chart](https://okaapi-ui.github.io/okaapi/components/waterfall-chart): How a total is reached, step by step, up and down.

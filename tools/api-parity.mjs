@@ -324,7 +324,9 @@ for (const file of files) {
   // Vue: every documented prop and event must exist on the Vue component the page imports.
   const usageText = initializers.get('usage')?.getText(source) ?? '';
   const vueImports = [
-    ...usageText.matchAll(/import \{([^}]+)\} from '@okaapi-ui\/vue'/g),
+    ...usageText.matchAll(
+      /import \{([^}]+)\} from '@okaapi-ui\/vue(?:\/charts)?'/g,
+    ),
   ]
     .flatMap(([, names]) =>
       names
@@ -403,6 +405,38 @@ for (const pkg of ['react', 'vue']) {
       `packages/${pkg}/src/lib/ui-labels.ts differs from the Angular copy: copy it over.`,
     );
 }
+
+// So is what the charts draw.
+const CHART_FILES = [
+  'chart-shared',
+  ...[
+    'line',
+    'bar',
+    'area',
+    'pie',
+    'combo',
+    'scatter',
+    'heatmap',
+    'gauge',
+    'radar',
+    'funnel',
+    'treemap',
+    'waterfall',
+    'histogram',
+    'box',
+    'candlestick',
+  ].map((name) => `${name}-chart-core`),
+];
+const chartFile = (path) => readFileSync(join(root, 'packages', path), 'utf8');
+for (const name of CHART_FILES)
+  for (const pkg of ['react', 'vue'])
+    if (
+      chartFile(`${pkg}/src/lib/${name}.ts`) !==
+      chartFile(`angular/charts/src/${name}.ts`)
+    )
+      failures.push(
+        `packages/${pkg}/src/lib/${name}.ts differs from the Angular copy: copy it over.`,
+      );
 
 if (failures.length) {
   console.error(failures.map((failure) => `✖ ${failure}`).join('\n'));

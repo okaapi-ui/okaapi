@@ -15,9 +15,12 @@
     "skipDefaultLibCheck": true,
     "paths": {
       "@okaapi-ui/angular": ["./packages/angular/src/index.ts"],
+      "@okaapi-ui/angular/charts": ["./packages/angular/charts/src/index.ts"],
       "@okaapi-ui/icons": ["./packages/icons/src/index.ts"],
       "@okaapi-ui/react": ["./packages/react/src/index.ts"],
-      "@okaapi-ui/vue": ["./packages/vue/src/index.ts"]
+      "@okaapi-ui/react/charts": ["./packages/react/src/charts.ts"],
+      "@okaapi-ui/vue": ["./packages/vue/src/index.ts"],
+      "@okaapi-ui/vue/charts": ["./packages/vue/src/charts.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

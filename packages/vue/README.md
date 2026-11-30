@@ -5,7 +5,7 @@
 
 # @okaapi-ui/vue
 
-Accessible Vue 3.5 components for the Okaapi design system, right to left ready: the same 61 components, names and options as `@okaapi-ui/angular` and `@okaapi-ui/react`, styled by [`@okaapi-ui/css`](../css). Overlays, menus, dates and trees run on [Reka UI](https://reka-ui.com).
+Accessible Vue 3.5 components for the Okaapi design system, right to left ready: the same 76 components, names and options as `@okaapi-ui/angular` and `@okaapi-ui/react`, styled by [`@okaapi-ui/css`](../css). Overlays, menus, dates and trees run on [Reka UI](https://reka-ui.com).
 
 Accessibility comes first: tested on every push, with the keys and what screen readers hear on every component page. See the [accessibility statement](https://okaapi-ui.github.io/okaapi/accessibility).
 

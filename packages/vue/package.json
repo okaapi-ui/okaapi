@@ -42,10 +42,15 @@
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
+    },
+    "./charts": {
+      "types": "./charts.d.ts",
+      "default": "./charts.js"
     }
   },
   "peerDependencies": {
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "@tanstack/charts": "1.5.0"
   },
   "dependencies": {
     "@okaapi-ui/css": "^0.0.0",
@@ -55,5 +60,10 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/charts": {
+      "optional": true
+    }
   }
 }

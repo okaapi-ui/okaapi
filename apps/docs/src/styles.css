@@ -494,6 +494,24 @@
   background: var(--ui-highlight);
   color: var(--ui-on-highlight);
 }
+.doc-works {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2) var(--ui-space-3);
+}
+.doc-works__label {
+  font-weight: 600;
+}
+.doc-works__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-3);
+  margin-block-start: var(--ui-space-4);
+}
+.doc-works__panel p {
+  margin: 0;
+}
 .doc-framework-guides__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1565,13 +1583,13 @@ ol.doc-list {
   --doc-hue: 335;
   --doc-art: rows;
 }
+[data-chapter='Charts'] {
+  --doc-hue: 180;
+  --doc-art: rises;
+}
 [data-chapter='Labels'] {
   --doc-hue: 60;
   --doc-art: pills;
-}
-[data-chapter='Integrations'] {
-  --doc-hue: 280;
-  --doc-art: links;
 }
 
 .doc-hero {
@@ -1746,6 +1764,16 @@ ol.doc-list {
   );
   --doc-pattern-size: 30px 30px;
 }
+.doc-hero[data-chapter='Charts'] .doc-hero__art {
+  /* Rises: short lines going up, row over row. */
+  --doc-pattern: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--doc-ink) calc(50% - 0.5px) calc(50% + 0.5px),
+    transparent calc(50% + 1px)
+  );
+  --doc-pattern-size: 56px 28px;
+}
 .doc-hero[data-chapter='Labels'] .doc-hero__art {
   /* Pills: small tags set out in rows. */
   --doc-pattern:
@@ -1755,21 +1783,6 @@ ol.doc-list {
   background-position:
     0 0,
     22px 16px;
-}
-.doc-hero[data-chapter='Integrations'] .doc-hero__art {
-  /* Links: lines that cross and join. */
-  --doc-pattern:
-    repeating-linear-gradient(
-      45deg,
-      transparent 0 18px,
-      var(--doc-line) 18px 19.5px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      transparent 0 18px,
-      var(--doc-line) 18px 19.5px
-    );
-  --doc-pattern-size: auto;
 }
 .doc-hero__eyebrow {
   display: flex;

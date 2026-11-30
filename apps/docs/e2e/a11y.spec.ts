@@ -58,6 +58,13 @@ const STATES: [string, string, string, string | undefined, boolean][] = [
 // landmark) stays on: it fails if a popup lands at the end of <body>.
 const POPUPS: [string, (page: Page) => Promise<void>][] = [
   [
+    'components/text-field',
+    async (page) => {
+      await page.getByRole('button', { name: 'Signal Forms' }).click();
+      await page.getByText('With Signal Forms', { exact: true }).waitFor();
+    },
+  ],
+  [
     'components/date-picker',
     async (page) => {
       await page

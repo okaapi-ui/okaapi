@@ -46,6 +46,22 @@
   --color-on-warning: var(--ui-on-warning);
   --color-warning-soft: var(--ui-warning-soft);
   --color-backdrop: var(--ui-backdrop);
+  --color-chart-1: var(--ui-chart-1);
+  --color-chart-2: var(--ui-chart-2);
+  --color-chart-3: var(--ui-chart-3);
+  --color-chart-4: var(--ui-chart-4);
+  --color-chart-muted: var(--ui-chart-muted);
+  --color-chart-band: var(--ui-chart-band);
+  --color-chart-heat-1: var(--ui-chart-heat-1);
+  --color-chart-on-heat-1: var(--ui-chart-on-heat-1);
+  --color-chart-heat-2: var(--ui-chart-heat-2);
+  --color-chart-on-heat-2: var(--ui-chart-on-heat-2);
+  --color-chart-heat-3: var(--ui-chart-heat-3);
+  --color-chart-on-heat-3: var(--ui-chart-on-heat-3);
+  --color-chart-heat-4: var(--ui-chart-heat-4);
+  --color-chart-on-heat-4: var(--ui-chart-on-heat-4);
+  --color-chart-heat-5: var(--ui-chart-heat-5);
+  --color-chart-on-heat-5: var(--ui-chart-on-heat-5);
 
   /* Space: Tailwind's step is a quarter rem, the same as the kit's, so p-4 = --ui-space-4. */
   --spacing: var(--ui-space-1);

@@ -52,6 +52,18 @@ const pairs: [foreground: string, background: string, min: number][] = [
   ['primary', 'highlight', 3],
   ['primary', 'secondary', 3],
   ['border', 'bg', 3],
+  // Chart lines.
+  ['chart-1', 'surface', 3],
+  ['chart-2', 'surface', 3],
+  ['chart-3', 'surface', 3],
+  ['chart-4', 'surface', 3],
+  ['chart-muted', 'surface', 3],
+  // The number in a heatmap cell.
+  ['chart-on-heat-1', 'chart-heat-1', 7],
+  ['chart-on-heat-2', 'chart-heat-2', 7],
+  ['chart-on-heat-3', 'chart-heat-3', 7],
+  ['chart-on-heat-4', 'chart-heat-4', 7],
+  ['chart-on-heat-5', 'chart-heat-5', 7],
 ];
 
 describe('design tokens', () => {

@@ -13,27 +13,10 @@ export const appRoutes: Route[] = [
         (m) => m.GettingStartedComponent,
       ),
   },
-  {
-    path: 'integrations/angular',
-    loadComponent: () =>
-      import('./pages/angular-integrations.component').then(
-        (m) => m.AngularIntegrationsPageComponent,
-      ),
-  },
-  {
-    path: 'integrations/react',
-    loadComponent: () =>
-      import('./pages/react-integrations.component').then(
-        (m) => m.ReactIntegrationsPageComponent,
-      ),
-  },
-  {
-    path: 'integrations/vue',
-    loadComponent: () =>
-      import('./pages/vue-integrations.component').then(
-        (m) => m.VueIntegrationsPageComponent,
-      ),
-  },
+  // Pages until 0.1; what they said is on the component pages and in Getting started.
+  { path: 'integrations/angular', redirectTo: 'components/text-field' },
+  { path: 'integrations/react', redirectTo: 'components/text-field' },
+  { path: 'integrations/vue', redirectTo: 'getting-started' },
   {
     path: 'foundations/colour',
     loadComponent: () =>
@@ -167,6 +150,111 @@ export const appRoutes: Route[] = [
     path: 'components/kbd',
     loadComponent: () =>
       import('./pages/kbd-page.component').then((m) => m.KbdPageComponent),
+  },
+  {
+    path: 'components/line-chart',
+    loadComponent: () =>
+      import('./pages/line-chart-page.component').then(
+        (m) => m.LineChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/bar-chart',
+    loadComponent: () =>
+      import('./pages/bar-chart-page.component').then(
+        (m) => m.BarChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/area-chart',
+    loadComponent: () =>
+      import('./pages/area-chart-page.component').then(
+        (m) => m.AreaChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/pie-chart',
+    loadComponent: () =>
+      import('./pages/pie-chart-page.component').then(
+        (m) => m.PieChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/combo-chart',
+    loadComponent: () =>
+      import('./pages/combo-chart-page.component').then(
+        (m) => m.ComboChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/scatter-chart',
+    loadComponent: () =>
+      import('./pages/scatter-chart-page.component').then(
+        (m) => m.ScatterChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/heatmap-chart',
+    loadComponent: () =>
+      import('./pages/heatmap-chart-page.component').then(
+        (m) => m.HeatmapChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/gauge-chart',
+    loadComponent: () =>
+      import('./pages/gauge-chart-page.component').then(
+        (m) => m.GaugeChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/radar-chart',
+    loadComponent: () =>
+      import('./pages/radar-chart-page.component').then(
+        (m) => m.RadarChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/funnel-chart',
+    loadComponent: () =>
+      import('./pages/funnel-chart-page.component').then(
+        (m) => m.FunnelChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/treemap-chart',
+    loadComponent: () =>
+      import('./pages/treemap-chart-page.component').then(
+        (m) => m.TreemapChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/waterfall-chart',
+    loadComponent: () =>
+      import('./pages/waterfall-chart-page.component').then(
+        (m) => m.WaterfallChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/histogram-chart',
+    loadComponent: () =>
+      import('./pages/histogram-chart-page.component').then(
+        (m) => m.HistogramChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/box-chart',
+    loadComponent: () =>
+      import('./pages/box-chart-page.component').then(
+        (m) => m.BoxChartPageComponent,
+      ),
+  },
+  {
+    path: 'components/candlestick-chart',
+    loadComponent: () =>
+      import('./pages/candlestick-chart-page.component').then(
+        (m) => m.CandlestickChartPageComponent,
+      ),
   },
   {
     path: 'components/meter',

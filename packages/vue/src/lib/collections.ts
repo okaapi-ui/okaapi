@@ -364,6 +364,12 @@ export interface TableColumn<T = Record<string, unknown>> {
   value?: (row: T) => string | number;
 }
 
+// A column of any row type, and any object as a row: the caller's own types reach both.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyColumn = TableColumn<any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type RowKey = string | ((row: any) => string | number);
+
 export interface TableSort {
   key: string;
   direction: 'ascending' | 'descending';
@@ -372,10 +378,10 @@ export interface TableSort {
 export interface DataTableProps {
   caption: string;
   hideCaption?: boolean;
-  columns: readonly TableColumn[];
-  rows: readonly Record<string, unknown>[];
+  columns: readonly AnyColumn[];
+  rows: readonly object[];
   /** The field that tells rows apart, or a function; the index otherwise. */
-  rowKey?: string | ((row: Record<string, unknown>) => string | number);
+  rowKey?: RowKey;
   /** Bind with v-model:sort; the rows are yours to sort. */
   sort?: TableSort | null;
   loading?: boolean;
@@ -383,7 +389,7 @@ export interface DataTableProps {
   emptyMessage?: string;
 }
 
-const alignClass = (column: TableColumn) =>
+const alignClass = (column: AnyColumn) =>
   column.align && column.align !== 'start'
     ? `ui-table__cell--${column.align}`
     : undefined;
@@ -395,16 +401,14 @@ export const DataTable = defineComponent({
     caption: { type: String, required: true },
     hideCaption: Boolean,
     columns: {
-      type: Array as PropType<readonly TableColumn[]>,
+      type: Array as PropType<readonly AnyColumn[]>,
       required: true,
     },
     rows: {
-      type: Array as PropType<readonly Record<string, unknown>[]>,
+      type: Array as PropType<readonly object[]>,
       required: true,
     },
-    rowKey: [String, Function] as PropType<
-      string | ((row: Record<string, unknown>) => string | number)
-    >,
+    rowKey: [String, Function] as PropType<RowKey>,
     sort: { type: Object as PropType<TableSort | null>, default: null },
     loading: Boolean,
     loadingLabel: String,
@@ -428,7 +432,7 @@ export const DataTable = defineComponent({
     });
     onBeforeUnmount(() => observer?.disconnect());
 
-    const ariaSort = (column: TableColumn) =>
+    const ariaSort = (column: AnyColumn) =>
       column.sortable
         ? props.sort?.key === column.key
           ? props.sort.direction
@@ -517,21 +521,22 @@ export const DataTable = defineComponent({
             h(
               'tbody',
               props.rows.length
-                ? props.rows.map((row, index) =>
-                    h(
-                      'tr',
-                      { key: keyOf(row, index) },
-                      props.columns.map((column) =>
-                        h(
-                          'td',
-                          { key: column.key, class: alignClass(column) },
-                          slots[`cell-${column.key}`]?.({ row }) ??
-                            String(
-                              column.value?.(row) ?? row[column.key] ?? '',
-                            ),
+                ? (props.rows as readonly Record<string, unknown>[]).map(
+                    (row, index) =>
+                      h(
+                        'tr',
+                        { key: keyOf(row, index) },
+                        props.columns.map((column) =>
+                          h(
+                            'td',
+                            { key: column.key, class: alignClass(column) },
+                            slots[`cell-${column.key}`]?.({ row }) ??
+                              String(
+                                column.value?.(row) ?? row[column.key] ?? '',
+                              ),
+                          ),
                         ),
                       ),
-                    ),
                   )
                 : h(
                     'tr',

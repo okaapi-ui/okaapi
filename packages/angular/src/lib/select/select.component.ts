@@ -70,6 +70,7 @@ let nextId = 0;
       (click)="open() ? close() : show()"
       (keydown.arrowdown)="show($event)"
       (keydown.arrowup)="show($event)"
+      (blur)="leave()"
     >
       @if (selected(); as option) {
         <span>{{ option.label }}</span>
@@ -174,6 +175,11 @@ export class SelectComponent<T>
       this.onChange(values[0]);
     }
     this.close();
+  }
+
+  /** Passed over with Tab. Opening the list also takes the focus, but not the reader's answer. */
+  protected leave(): void {
+    if (!this.open()) this.markTouched();
   }
 
   private markTouched(): void {

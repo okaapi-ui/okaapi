@@ -7,7 +7,7 @@ import { openDocs } from './docs';
 
 const PAGES = [
   { route: '', name: 'home' },
-  { route: 'integrations/vue', name: 'vue-integration' },
+  { route: 'components/text-field', name: 'text-field' },
 ];
 
 test.use({ viewport: { width: 1280, height: 900 } });

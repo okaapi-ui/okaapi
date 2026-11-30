@@ -8,7 +8,7 @@ export type Framework = 'angular' | 'react' | 'vue' | 'html';
 /** Every route of the docs site, read from the router, so a new page is tested without editing the specs. */
 export const ROUTES = [
   ...readFileSync(join(__dirname, '../src/app/app.routes.ts'), 'utf8').matchAll(
-    /path: '([^'*]*)'/g,
+    /path: '([^'*]*)'(?!, redirectTo)/g,
   ),
 ].map(([, p]) => p);
 

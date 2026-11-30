@@ -15,6 +15,7 @@ import { CodeBlockComponent } from './code-block.component';
 import { DocsSettings, type FrameworkCode } from './docs-settings';
 import { pageHead } from './head';
 import { NAV } from './nav';
+import { WorksWithComponent } from './works-with.component';
 
 const PAGES = NAV.flatMap((g) => g.links);
 
@@ -26,7 +27,12 @@ const PAGES = NAV.flatMap((g) => g.links);
  */
 @Component({
   selector: 'app-page',
-  imports: [ButtonComponent, CodeBlockComponent, RouterLink],
+  imports: [
+    ButtonComponent,
+    CodeBlockComponent,
+    RouterLink,
+    WorksWithComponent,
+  ],
   host: { class: 'doc-page' },
   template: `
     <header class="doc-section doc-hero" [attr.data-chapter]="chapter.title">
@@ -41,6 +47,9 @@ const PAGES = NAV.flatMap((g) => g.links);
         <app-code-block [strip]="true" [code]="code" />
       }
     </header>
+    @if (component; as name) {
+      <app-works-with [page]="name" />
+    }
     @if (toc().length > 1) {
       <nav class="doc-toc" aria-label="On this page">
         <p class="ui-label doc-toc__title">On this page</p>
@@ -174,9 +183,11 @@ export class PageComponent {
   protected readonly toc = signal<{ id: string; text: string }[]>([]);
   protected readonly settings = inject(DocsSettings);
   protected readonly keyWords = KEY_WORDS;
-  protected readonly a11y = this.path.startsWith('/components/')
-    ? (A11Y[this.path.split('/').pop() ?? ''] ?? null)
+  /** The component this page is about; null on the other pages. */
+  protected readonly component = this.path.startsWith('/components/')
+    ? (this.path.split('/').pop() ?? null)
     : null;
+  protected readonly a11y = A11Y[this.component ?? ''] ?? null;
 
   protected readonly analytics = inject(Analytics);
   protected readonly answered = signal(false);

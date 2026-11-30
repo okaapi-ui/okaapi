@@ -102,6 +102,17 @@ export const NAV = [
     ],
   },
   {
+    title: 'Labels',
+    links: [
+      { path: '/components/badge', label: 'Badge' },
+      { path: '/components/tag', label: 'Tag' },
+      { path: '/components/status-dot', label: 'Status dot' },
+      { path: '/components/avatar', label: 'Avatar' },
+      { path: '/components/avatar-group', label: 'Avatar group' },
+      { path: '/components/kbd', label: 'Keyboard key' },
+    ],
+  },
+  {
     title: 'Feedback',
     links: [
       { path: '/components/alert', label: 'Alert' },
@@ -124,29 +135,30 @@ export const NAV = [
     ],
   },
   {
-    title: 'Labels',
+    title: 'Charts',
     links: [
-      { path: '/components/badge', label: 'Badge' },
-      { path: '/components/tag', label: 'Tag' },
-      { path: '/components/status-dot', label: 'Status dot' },
-      { path: '/components/avatar', label: 'Avatar' },
-      { path: '/components/avatar-group', label: 'Avatar group' },
-      { path: '/components/kbd', label: 'Keyboard key' },
-    ],
-  },
-  {
-    title: 'Integrations',
-    links: [
-      { path: '/integrations/angular', label: 'Angular' },
-      { path: '/integrations/react', label: 'React' },
-      { path: '/integrations/vue', label: 'Vue' },
+      { path: '/components/line-chart', label: 'Line chart' },
+      { path: '/components/bar-chart', label: 'Bar chart' },
+      { path: '/components/area-chart', label: 'Area chart' },
+      { path: '/components/pie-chart', label: 'Pie chart' },
+      { path: '/components/combo-chart', label: 'Combo chart' },
+      { path: '/components/scatter-chart', label: 'Scatter chart' },
+      { path: '/components/heatmap-chart', label: 'Heatmap' },
+      { path: '/components/gauge-chart', label: 'Gauge chart' },
+      { path: '/components/radar-chart', label: 'Radar chart' },
+      { path: '/components/funnel-chart', label: 'Funnel chart' },
+      { path: '/components/treemap-chart', label: 'Treemap' },
+      { path: '/components/waterfall-chart', label: 'Waterfall chart' },
+      { path: '/components/histogram-chart', label: 'Histogram' },
+      { path: '/components/box-chart', label: 'Box plot' },
+      { path: '/components/candlestick-chart', label: 'Candlestick chart' },
     ],
   },
 ];
 
-/** The component groups: the ones that are not Start, Foundations or Integrations. */
+/** The component groups: the ones that are not Start or Foundations. */
 export const COMPONENT_GROUPS = NAV.filter(
-  (g) => !['Start', 'Foundations', 'Integrations'].includes(g.title),
+  (g) => !['Start', 'Foundations'].includes(g.title),
 );
 
 /** Every component page, in side-bar order. */

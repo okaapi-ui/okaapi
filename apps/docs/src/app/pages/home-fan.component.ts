@@ -53,6 +53,7 @@ const LIGHT = [
   BLUE,
   '#ffffff',
   INK,
+  BLUE,
   '#ffffff',
   '#dc4b4b',
 ];
@@ -64,6 +65,7 @@ const DARK = [
   '#5c96ff',
   '#1a2444',
   PAPER,
+  '#5c96ff',
   '#1a2444',
   '#f06a6a',
 ];
@@ -81,7 +83,7 @@ const HALF = 150;
 /** Every open blade is a drop of this radius. */
 const BLADE = 101;
 /** How far past each blade's end its name sits, so neighbours do not touch. */
-const NAME_AT = [56, 64, 36, 80, 34, 80, 36, 64, 56];
+const NAME_AT = [56, 64, 36, 80, 34, 80, 34, 80, 64, 56];
 /** One cycle in seconds: opens, stays open, closes into the logo. */
 const CYCLE = 14;
 /** A tap moves less than this, in px; more is a drag. */

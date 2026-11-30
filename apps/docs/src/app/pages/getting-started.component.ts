@@ -326,6 +326,72 @@ import { PageComponent } from '../shared/page.component';
         </p>
       </section>
 
+      @if (settings.framework() === 'vue') {
+        <section class="doc-section">
+          <h2 class="ui-heading doc-h2">How the Vue API reads</h2>
+          <ul class="doc-list">
+            <li>
+              The names, options and markup are the same as in the other
+              frameworks.
+            </li>
+            <li>
+              The value is <code>v-model</code>; a second value has its own,
+              such as <code>v-model:open</code>, <code>v-model:page</code> or
+              <code>v-model:selected</code>.
+            </li>
+            <li>
+              What happens is an event: <code>&#64;dismiss</code>,
+              <code>&#64;remove</code>, <code>&#64;run</code>.
+            </li>
+            <li>
+              Content goes in slots: <code>#actions</code>,
+              <code>#trigger</code>, a tab's panel in the slot named after its
+              id.
+            </li>
+          </ul>
+        </section>
+      }
+
+      @if (settings.framework() !== 'html') {
+        <section class="doc-section">
+          <h2 class="ui-heading doc-h2">
+            With
+            {{
+              settings.framework() === 'react'
+                ? 'Next.js'
+                : settings.framework() === 'vue'
+                  ? 'Nuxt'
+                  : 'server rendering'
+            }}
+          </h2>
+          @switch (settings.framework()) {
+            @case ('angular') {
+              <p>
+                The components render on the server and hydrate in the browser.
+                Nothing is needed beyond Angular's own setup. Code of yours that
+                reads the page goes through <code>DOCUMENT</code> or
+                <code>afterNextRender</code>.
+              </p>
+            }
+            @case ('react') {
+              <p>
+                The components are client components and render on the server.
+                Import the stylesheet in the root layout, and put the providers
+                in a client component of your own.
+              </p>
+            }
+            @case ('vue') {
+              <p>
+                The components render on the server. List the stylesheet in the
+                config, set the language and direction there, and provide the
+                words in <code>app.vue</code>.
+              </p>
+            }
+          }
+          <app-code-block [code]="server" />
+        </section>
+      }
+
       <section class="doc-section">
         <h2 class="ui-heading doc-h2">Step 7. Check that it works</h2>
         <p>
@@ -610,6 +676,62 @@ createRoot(root).render(
     html: `<button class="ui-button ui-button--primary ui-button--md" type="button"
   onclick="document.getElementById('edit').showModal()">Edit</button>
 <dialog class="ui-dialog" closedby="any" id="edit" aria-labelledby="edit-title">…</dialog>`,
+  };
+
+  protected readonly server = {
+    angular: `// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideClientHydration(withEventReplay())],
+};`,
+    react: `// app/layout.tsx
+import '@okaapi-ui/css/ui.css';
+import type { ReactNode } from 'react';
+import { Providers } from './providers';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+
+// app/providers.tsx
+'use client';
+
+import { arabicLabels, ToastProvider, UiLabelsProvider } from '@okaapi-ui/react';
+import type { ReactNode } from 'react';
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <UiLabelsProvider labels={arabicLabels}>
+      <ToastProvider>{children}</ToastProvider>
+    </UiLabelsProvider>
+  );
+}`,
+    vue: `// nuxt.config.ts
+export default defineNuxtConfig({
+  css: ['@okaapi-ui/css/ui.css'],
+  app: { head: { htmlAttrs: { lang: 'ar', dir: 'rtl' } } },
+});
+
+// app/app.vue
+<script setup lang="ts">
+import { arabicLabels, provideUiLabels, ToastProvider } from '@okaapi-ui/vue';
+
+provideUiLabels(arabicLabels);
+</script>
+
+<template>
+  <ToastProvider>
+    <NuxtPage />
+  </ToastProvider>
+</template>`,
   };
 
   protected readonly first = {

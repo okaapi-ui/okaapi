@@ -154,7 +154,7 @@ const email = ref('');
 </template>`,
 )}
 
-See the [Vue integration guide](${SITE}/integrations/vue).`,
+See [Getting started](${SITE}/getting-started) for the rest.`,
   html: `${fence('sh', 'pnpm add @okaapi-ui/css @okaapi-ui/icons\npnpm add -D tailwindcss @tailwindcss/cli')}
 
 ${fence('css', "/* src/app.css */\n@import 'tailwindcss';\n@import '@okaapi-ui/css/tailwind.css';\n@import '@okaapi-ui/icons/icons.css';")}

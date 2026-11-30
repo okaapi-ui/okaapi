@@ -127,6 +127,26 @@
   --ui-warning-soft: light-dark(#fdf1dc, #33260a);
   --ui-backdrop: rgb(11 16 32 / 0.6);
 
+  /* Charts: four lines told apart by people with any colour vision, 3:1 on the surface; the
+     rest are grey. Never red (danger). Lines also differ by dash. */
+  --ui-chart-1: light-dark(#0059ff, #5c96ff);
+  --ui-chart-2: light-dark(#b06a00, #c48a1a);
+  --ui-chart-3: light-dark(#8a4bd6, #a377e8);
+  --ui-chart-4: light-dark(#0b8f6a, #1fa37c);
+  --ui-chart-muted: light-dark(#767fa3, #7f88ac);
+  --ui-chart-band: light-dark(#e4e7f2, #262d48);
+  /* Heat: five steps of one blue, low to high, each with a text colour at 7:1 on it. */
+  --ui-chart-heat-1: light-dark(#e4edff, #22305c);
+  --ui-chart-heat-2: light-dark(#b5cfff, #2a4796);
+  --ui-chart-heat-3: light-dark(#7dabff, #7dabff);
+  --ui-chart-heat-4: light-dark(#0047cc, #aecbff);
+  --ui-chart-heat-5: light-dark(#00287a, #e0eaff);
+  --ui-chart-on-heat-1: light-dark(#0b1020, #f6f7fb);
+  --ui-chart-on-heat-2: light-dark(#0b1020, #f6f7fb);
+  --ui-chart-on-heat-3: light-dark(#0b1020, #0b1020);
+  --ui-chart-on-heat-4: light-dark(#f6f7fb, #0b1020);
+  --ui-chart-on-heat-5: light-dark(#f6f7fb, #0b1020);
+
   /* Type: Plex for body, Archivo Expanded / Alexandria for headlines, Plex Mono for labels.
      Each stack lists a Latin face then an Arabic one, so mixed text picks the right face per glyph. */
   --ui-font: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
@@ -879,6 +899,155 @@ textarea.ui-input {
 .ui-tag__remove:focus-visible {
   outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: 0;
+}
+
+/*
+ * Chart. The drawing is an SVG from TanStack Charts; its colours are the tokens above. The frame
+ * has the name, the legend and the same numbers as a table.
+ */
+.ui-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-3);
+  inline-size: 100%;
+  color: var(--ui-text);
+  --ts-chart-tooltip-background: var(--ui-surface);
+  --ts-chart-tooltip-color: var(--ui-text);
+  --ts-chart-tooltip-border: 1px solid var(--ui-border);
+  --ts-chart-tooltip-border-radius: var(--ui-radius);
+  --ts-chart-tooltip-padding: var(--ui-space-2) var(--ui-space-3);
+  --ts-chart-tooltip-shadow: var(--ui-shadow);
+  --ts-chart-tooltip-font: 400 var(--ui-text-sm) / 1.5 var(--ui-font);
+}
+.ui-chart--sparkline {
+  inline-size: 10rem;
+  max-inline-size: 100%;
+}
+.ui-chart__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ui-space-2) var(--ui-space-4);
+}
+.ui-chart__label {
+  font: var(--ui-head-xs);
+}
+.ui-chart__text {
+  margin: var(--ui-space-1) 0 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-sm);
+}
+.ui-chart__switch {
+  gap: var(--ui-space-3);
+  font-size: var(--ui-text-sm);
+  margin-inline-start: auto;
+}
+.ui-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-1) var(--ui-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+}
+button.ui-chart__key {
+  min-block-size: var(--ui-control-height);
+  padding: 0 var(--ui-space-2);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.ui-chart__key:hover {
+  background: var(--ui-secondary);
+}
+button.ui-chart__key:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+button.ui-chart__key[aria-pressed='false'] {
+  text-decoration: line-through;
+}
+button.ui-chart__key[aria-pressed='false'] .ui-chart__swatch {
+  visibility: hidden;
+}
+.ui-chart__swatch {
+  inline-size: 1.75rem;
+  block-size: 0.75rem;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ui-chart__swatch path {
+  vector-effect: non-scaling-stroke;
+}
+.ui-chart__swatch .ui-chart__mark {
+  stroke-width: 2;
+}
+.ui-chart__swatch rect {
+  stroke: none;
+}
+/* Textures: thin, in the surface colour, so the colour still reads. */
+.ui-chart__patterns {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+.ui-chart__patterns path {
+  fill: none;
+  stroke: var(--ui-surface);
+  stroke-width: 1.5;
+}
+.ui-chart__patterns circle {
+  fill: var(--ui-surface);
+}
+.ui-chart__plot {
+  position: relative;
+  min-inline-size: 0;
+}
+.ui-chart__plot svg {
+  font-family: var(--ui-font);
+}
+.ui-chart__plot svg:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+  border-radius: var(--ui-radius-sm);
+}
+.ui-chart__table {
+  overflow: auto;
+  border: 1px solid var(--ui-divider);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-chart__table thead td {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--ui-surface);
+  border-block-end-color: var(--ui-border);
+}
+.ui-chart__table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+.ui-chart__state {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 1px dashed var(--ui-border);
+  border-radius: var(--ui-radius);
+  color: var(--ui-text-muted);
+}
+.ui-chart__state--loading {
+  border-style: solid;
+  border-color: var(--ui-divider);
 }
 
 /*

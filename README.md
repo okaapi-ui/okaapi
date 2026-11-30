@@ -12,10 +12,10 @@ Okaapi (أوكابي, "okapi") is an open-source, accessibility-first design sys
 | Package                                  | What it is                                                                                          | Status                         |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------ |
 | [`@okaapi-ui/css`](packages/css)         | Fonts, design tokens and every component style, in plain CSS. Works in any stack, framework or not. | Ready                          |
-| [`@okaapi-ui/angular`](packages/angular) | Angular 22 components on the Angular CDK.                                                           | Ready: all 61 components below |
-| [`@okaapi-ui/react`](packages/react)     | React 19 components on React Aria.                                                                  | Ready: all 61 components below |
+| [`@okaapi-ui/angular`](packages/angular) | Angular 22 components on the Angular CDK.                                                           | Ready: all 76 components below |
+| [`@okaapi-ui/react`](packages/react)     | React 19 components on React Aria.                                                                  | Ready: all 76 components below |
 | [`@okaapi-ui/icons`](packages/icons)     | The kit's icon set, as SVG, CSS masks and typed names. Arrows flip in right-to-left text.           | Ready                          |
-| [`@okaapi-ui/vue`](packages/vue)         | Vue 3 components on Reka UI, styled by the shared CSS package.                                      | Ready: all 61 components below |
+| [`@okaapi-ui/vue`](packages/vue)         | Vue 3 components on Reka UI, styled by the shared CSS package.                                      | Ready: all 76 components below |
 
 ## Accessibility first
 
@@ -48,9 +48,10 @@ Every one ships in Angular, React and Vue with the same name, the same options a
 - **Overlays:** dialog, alert dialog, drawer, bottom sheet, popover, tooltip
 - **Navigation:** navigation, breadcrumbs, tabs, pagination, stepper, language switcher
 - **Layout:** app shell, card, accordion, divider
+- **Labels:** badge, tag, status dot, avatar, avatar group, keyboard key
 - **Feedback:** alert, toast, progress, spinner, skeleton, empty state
 - **Data:** data table, tree, property list, timeline, stat, meter
-- **Labels:** badge, tag, status dot, avatar, avatar group, keyboard key
+- **Charts:** line, bar, area, pie, combo, scatter, heatmap, gauge, radar, funnel, treemap, waterfall, histogram, box plot, candlestick
 
 ## How it fits together
 

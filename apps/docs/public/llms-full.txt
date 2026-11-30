@@ -1,6 +1,6 @@
 # Okaapi: guide for AI assistants (full)
 
-Okaapi is the Okaapi design system: plain CSS tokens and component styles (`@okaapi-ui/css`), with Angular (`@okaapi-ui/angular`) and React (`@okaapi-ui/react`) and Vue (`@okaapi-ui/vue`) components. Accessible (WCAG 2.2 AA, text at 7:1), light and dark, left-to-right and right-to-left (Arabic first-class). 62 documented components in every framework.
+Okaapi is the Okaapi design system: plain CSS tokens and component styles (`@okaapi-ui/css`), with Angular (`@okaapi-ui/angular`) and React (`@okaapi-ui/react`) and Vue (`@okaapi-ui/vue`) components. Accessible (WCAG 2.2 AA, text at 7:1), light and dark, left-to-right and right-to-left (Arabic first-class). 77 documented components in every framework.
 
 Site and live demos: https://okaapi-ui.github.io/okaapi/
 Pick one framework section below and ignore the others.
@@ -203,6 +203,64 @@ Keyboard and screen readers:
 - Escape: Close the side bar.
 - The header, the side bar and the page are landmarks, so screen readers can jump between them.
 
+### Area chart
+
+How much, over time: one amount, or parts that add up to a whole. Stacked parts have a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/area-chart
+
+```ts
+import { AreaChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Several values to compare over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts of separate things: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts of one whole, at one moment: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'overlap' \| 'stacked' \| 'percent'` | `'overlap'` | Over each other, on top of each other, or as shares of a whole. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Stacked parts differ by texture as well as colour; overlapping ones by the dash of their edge.
+
 ### Avatar group
 
 Several people in a small space: the first few avatars overlap and a '+3' stands for the rest. The group has a name, every avatar is still named, and '+3' is read as '3 more'.
@@ -281,6 +339,66 @@ Keyboard and screen readers:
 
 - The words carry the status; the colour only repeats them.
 
+### Bar chart
+
+Amounts to compare, as lengths from zero. Side by side, stacked, or as shares of a whole, upright or sideways. Each series has a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/bar-chart
+
+```ts
+import { BarChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- How a value changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Parts of one whole, up to five: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'grouped' \| 'stacked' \| 'percent'` | `'grouped'` | Side by side, on top of each other, or as shares of a whole. |
+| `horizontal` | `boolean` | `false` | Bars run along the reading direction. |
+| `sort` | `'ascending' \| 'descending'` |  | By the total of each row. |
+| `valueLabels` | `boolean` | `false` | Writes each value, or the total of each stack. Not for bars side by side. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars differ by texture as well as colour, and a gap separates the parts of a stack.
+
 ### Bottom sheet
 
 A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones. It is a dialog docked to the bottom: focus moves into it and stays there, the page behind stops scrolling, and Escape, the close button or a click above it closes it.
@@ -312,6 +430,57 @@ Keyboard and screen readers:
 - Tab or Shift + Tab: Move between the controls inside; focus stays inside.
 - Escape: Close, and put focus back on the button that opened it.
 - A dialog docked to the bottom, named by its title; the page behind stops scrolling.
+
+### Box plot
+
+How values spread in each group. The box is the middle half, the thick line the median, the thin lines the rest, and a ring each value far from it. One button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/box-chart
+
+```ts
+import { BoxChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- One list of values: [Histogram](https://okaapi-ui.github.io/okaapi/components/histogram-chart)
+- One amount for each group: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `group` | `string` |  | Required. The row field with the group. |
+| `value` | `string` |  | Required. The row field with the number. |
+| `outliers` | `boolean` | `true` | A ring for each value far from the rest. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the axis of groups, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The five numbers of each box are announced together.
 
 ### Breadcrumbs
 
@@ -436,6 +605,60 @@ Keyboard and screen readers:
 - Each day is read in full, such as Thursday, 19 November 2026.
 - Today is underlined and picked days are filled, so neither depends on colour.
 
+### Candlestick chart
+
+Where a price opened and closed, and how far it went, each day. A rising day is hollow and a falling one filled, so colour only repeats it. One button shows the four prices as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/candlestick-chart
+
+```ts
+import { CandlestickChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Only the closing price: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- How values spread in groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom: a Date or text. |
+| `open` | `string` | `'open'` | The row field with the price at the start. |
+| `high` | `string` | `'high'` | With the highest price. |
+| `low` | `string` | `'low'` | With the lowest price. |
+| `close` | `string` | `'close'` | With the price at the end. |
+| `average` | `number` |  | A line through the average of this many closing prices. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x) => string` |  | Writes a day. |
+| `formatY` | `(y: number) => string` |  | Writes a price. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Rising days are hollow and falling days filled, as well as two colours.
+
 ### Card
 
 A surface that groups related content: a summary, a list, a form. Cards are flat, with a thin border; shadows are kept for things that float, like menus and dialogs.
@@ -523,6 +746,62 @@ Keyboard and screen readers:
 - Enter or Space: On a remove button, remove that tag.
 - Each tag has its own remove button, named after its value.
 - Adding and removing are announced, and focus moves to the next tag or back to the field.
+
+### Combo chart
+
+Bars with a line over them, on one scale: what happened beside what it is measured against. One scale only: two would make any two lines look related. One button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/combo-chart
+
+```ts
+import { ComboChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Only amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Only change over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom. |
+| `series` | `ComboSeries[]` |  | Required. The values: key, label, as ('bar' or 'line'), and optionally color. |
+| `stacked` | `boolean` | `false` | The bars on top of each other. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How the line joins its values. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars and lines differ by their form; bars by texture and lines by dash as well as colour.
 
 ### Combobox
 
@@ -882,6 +1161,204 @@ Keyboard and screen readers:
 - The browser’s own file input: the button and the chosen file names are read as usual.
 - Dropping files is a shortcut; the button always works.
 
+### Funnel chart
+
+How many are left after each step: visits, baskets, orders. Every step says its number and its share of the first, so the width only repeats it. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/funnel-chart
+
+```ts
+import { FunnelChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Amounts that are not steps: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Steps the reader goes through: [Stepper](https://okaapi-ui.github.io/okaapi/components/stepper)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `highlight` | `string` |  | The name of the step to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number and share of each step are written beside it.
+
+### Gauge chart
+
+One level inside a known range, as a ring. The value is written in the middle and read with the name, so the colour only repeats it. For a list of levels use Meter: it takes less room.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/gauge-chart
+
+```ts
+import { GaugeChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Several levels, or little room: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- Work that is still going: [Progress](https://okaapi-ui.github.io/okaapi/components/progress)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `value` | `number` |  | Required. The level now. |
+| `min` | `number` | `0` | The lowest level. |
+| `max` | `number` | `100` | The highest level. |
+| `shape` | `'arc' \| 'half' \| 'ring'` | `'arc'` | Three quarters of a ring, half, or all of it. |
+| `valueText` | `string` |  | The value in words. Defaults to the number. |
+| `tone` | `'neutral' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour of the fill, when there are no zones. |
+| `zones` | `GaugeZone[]` | `[]` | Named parts of the scale: from, to, label and tone. |
+| `target` | `{ value, label }` |  | A mark across the ring. |
+| `ends` | `boolean` | `true` | The lowest and highest value at the ends. |
+| `formatValue` | `(value: number) => string` |  | Writes a value. |
+| `valueLabel` | `string` |  | Names the column of the table. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the gauge, then its next control.
+- A named graphic, read in one go.
+- The same numbers are always there as a real table.
+- The value and its zone are part of the name, so they are read at once.
+
+### Heatmap
+
+Where a number is high or low across two lists, such as days and hours. Five steps of one colour, light to dark, with the number in each cell where there is room. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/heatmap-chart
+
+```ts
+import { HeatmapChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One list of amounts: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- A day to choose: [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the column of a cell. |
+| `y` | `string` |  | Required. The row field with its line. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `valueLabels` | `boolean` |  | Writes the number in each cell. Defaults to on for up to 60 cells. |
+| `steps` | `number[]` |  | Where each step starts, up to five. Defaults to five equal steps. |
+| `xOrder` | `string[]` |  | The order of the columns. Defaults to the order they come in. |
+| `yOrder` | `string[]` |  | The order of the lines. |
+| `xLabel` | `string` |  | Names the bottom axis. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x: string) => string` |  | Writes a column. |
+| `formatY` | `(y: string) => string` |  | Writes a line. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number is written in the cell at 7:1 on its colour, or in the table.
+
+### Histogram
+
+How many values fall in each range: delivery times, order sizes, ages. The ranges have round edges, and one button shows them as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/histogram-chart
+
+```ts
+import { HistogramChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- To compare groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Amounts with names: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Two numbers that go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `value` | `string` |  | Required. The row field with the number to count. |
+| `bins` | `number` |  | About how many bars. Defaults to a number that suits the data. |
+| `median` | `boolean` | `false` | Marks the middle value. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the axis of ranges, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of counts. Defaults to Count in the table. |
+| `formatValue` | `(value: number) => string` |  | Writes a number on the axis of ranges. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Each range and its count are announced together.
+
 ### Icons
 
 A small set of sharp, adaptable marks. Find one by name or meaning, then shape it to fit.
@@ -966,6 +1443,71 @@ Keyboard and screen readers:
 - Up or Down: Move through the languages.
 - Escape: Close it, and put focus back on the button.
 - Each language is named in itself and carries its lang, so it is read in the right voice.
+
+### Line chart
+
+How values change over time or along a scale. Every line differs by dash as well as colour, the arrow keys walk the values, and one button shows the same numbers as a table. Time runs from right to left in Arabic.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/line-chart
+
+```ts
+import { LineChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- A level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- What happened, in order, in words: [Timeline](https://okaapi-ui.github.io/okaapi/components/timeline)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. One row per place along the bottom. |
+| `x` | `string` |  | Required. The row field along the bottom: text, a number or a Date (read in UTC). |
+| `series` | `LineSeries[]` |  | Required. The lines: key, label, and optionally color (1 to 4 or muted), dash and area. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `points` | `boolean` |  | A dot on every value. Defaults to on for up to 12 rows. |
+| `connectGaps` | `boolean` | `false` | Joins across missing values. |
+| `highlight` | `string` |  | The key of the line to bring forward; the others turn grey. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch lines on and off. |
+| `legend` | `boolean` |  | Defaults to on for two lines or more, unless the names are at the line ends. |
+| `endLabels` | `boolean` | `false` | Writes each name at the end of its line. |
+| `extremes` | `boolean` | `false` | Marks the highest and the lowest value. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `bands` | `ChartBand[]` | `[]` | Normal ranges: from, to and label. |
+| `events` | `ChartEvent[]` | `[]` | What happened and where: x and label. |
+| `range` | `ChartRange` |  | The range around the first line: low and high fields, and a label. |
+| `forecastFrom` | `string \| number \| Date` |  | The last real place; after it the lines are dotted. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the values. |
+| `yMax` | `number` |  | Where the side axis ends. |
+| `formatX` | `(x) => string` |  | Writes a place along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `sparkline` | `boolean` | `false` | A small line with no axes. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the lines that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Lines differ by dash as well as colour, and text is never drawn in a line colour.
 
 ### Menu
 
@@ -1154,6 +1696,67 @@ Keyboard and screen readers:
 - Escape or Tab: Close the list.
 - The country button is read with the country and its code; the number reads left to right in every language.
 
+### Pie chart
+
+Parts of one whole, at one moment. Up to five slices: people judge angles badly, so the rest join into one. Every slice has a texture and its share in words, and one button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/pie-chart
+
+```ts
+import { PieChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- More than five parts, or a close comparison: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How the mix changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the slice's name. |
+| `value` | `string` |  | Required. The row field with its number, zero or more. |
+| `donut` | `boolean` | `false` | A hole in the middle. |
+| `half` | `boolean` | `false` | Half a ring. |
+| `labels` | `boolean` | `false` | Names and shares around it, where there is room. |
+| `center` | `string` |  | Text in the middle of a donut. |
+| `centerText` | `string` |  | A second, quieter line under it. |
+| `highlight` | `string` |  | The name of the slice to bring forward; the others turn grey. |
+| `sort` | `'value' \| 'none'` | `'value'` | Biggest first, or the order of the rows. |
+| `maxSlices` | `number` | `5` | How many slices before the rest join into one. |
+| `otherLabel` | `string` |  | The name of the slice that joins the rest. Defaults to Other. |
+| `formatValue` | `(value: number) => string` |  | Writes a value, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `shareLabel` | `string` |  | Names the third. Defaults to Share. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Slices differ by texture as well as colour, and the legend writes the share of each.
+
 ### PIN input
 
 A code sent by text message, one box per digit. Typing moves along, Backspace goes back, and pasting the code fills every box. On a phone the keyboard offers the code from the message, and the boxes take it all at once.
@@ -1268,6 +1871,59 @@ Keyboard and screen readers:
 
 - The native description list, so each label is paired with its value.
 
+### Radar chart
+
+Several measures of one thing, or of two or three, around a circle. For the shape, not for exact values: bars compare better. Lines differ by dash as well as colour, and one button shows the numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/radar-chart
+
+```ts
+import { RadarChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- To compare the values exactly: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How two numbers go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the measure. |
+| `series` | `ChartSeries[]` |  | Required. The shapes: key, label, and optionally color. |
+| `max` | `number` |  | The value at the rim. Defaults to the highest, rounded up. |
+| `levels` | `number` | `4` | How many rings. |
+| `filled` | `boolean` | `true` | A soft fill inside each shape. |
+| `highlight` | `string` |  | The key of the shape to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the first column of the table. |
+| `formatX` | `(x) => string` |  | Writes a measure. |
+| `formatY` | `(y: number) => string` |  | Writes a value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Shapes differ by the dash of their line as well as colour.
+
 ### Radio group
 
 One choice from a short list, with every option in view. Native radios: Tab reaches the group, arrow keys move the choice. For more than five or six options, use a select.
@@ -1332,6 +1988,72 @@ Keyboard and screen readers:
 - Arrow keys: Move the choice to the next or previous option.
 - Real radio buttons, read as 3 stars, 3 of 5.
 - Filled stars are solid and empty ones an outline, so shape tells them apart.
+
+### Scatter chart
+
+Two numbers for each thing, to see whether they go together. A third number makes bubbles. Groups differ by shape as well as colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/scatter-chart
+
+```ts
+import { ScatterChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- How one number changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the number along the bottom. |
+| `y` | `string` |  | Required. The row field with the number up the side. |
+| `size` | `string` |  | The row field with a third number: the area of the bubble. |
+| `group` | `string` |  | The row field that sorts points into groups, up to four. |
+| `name` | `string` |  | The row field with the name of a point, in the tooltip and the table. |
+| `nameLabels` | `boolean` | `false` | Writes the name at each point. |
+| `trend` | `boolean` | `false` | The straight line that fits best. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xReferences` | `ChartReference[]` | `[]` | Named levels along the bottom. |
+| `yReferences` | `ChartReference[]` | `[]` | Named levels up the side. |
+| `xLabel` | `string` |  | Names the bottom axis, and its column in the table. |
+| `yLabel` | `string` |  | Names the side axis, and its column. |
+| `sizeLabel` | `string` |  | Names the size, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `xMin` | `number` |  | Where the bottom axis starts. Defaults to fit the points. |
+| `xMax` | `number` |  | Where it ends. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the points. |
+| `yMax` | `number` |  | Where it ends. |
+| `formatX` | `(x: number) => string` |  | Writes the number along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes the number up the side. |
+| `formatSize` | `(size: number) => string` |  | Writes the size. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Groups differ by shape as well as colour, and the trend line is dashed.
 
 ### Search field
 
@@ -1930,6 +2652,109 @@ Keyboard and screen readers:
 - Enter or Space: Select the item.
 - Read as a tree: each item says its level, whether it is open, and whether it is selected.
 
+### Treemap
+
+Parts of a whole as areas, in groups: for many parts, where a pie has too few slices. The names are on the tiles where they fit; the tooltip and the table have them all.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/treemap-chart
+
+```ts
+import { TreemapChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Up to five parts: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- To compare the parts closely: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts inside parts to open and close: [Tree](https://okaapi-ui.github.io/okaapi/components/tree)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the name of a part. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `group` | `string` |  | The row field with its group. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `valueLabel` | `string` |  | Names the column of numbers. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Names are on the tiles at full contrast, over a soft tint of the group colour.
+
+### Waterfall chart
+
+How a total is reached, step by step, up and down. Every bar starts where the one before ended, and says its change with a sign. Decreases have a texture as well as a colour.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/waterfall-chart
+
+```ts
+import { WaterfallChartComponent } from '@okaapi-ui/angular/charts';
+```
+
+When to use something else:
+
+- Amounts that do not add up: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How a total changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with how much it adds or takes away. |
+| `total` | `string` |  | The row field that is true where the bar is the total so far. |
+| `valueLabels` | `boolean` | `true` | Writes each change on its bar. |
+| `xLabel` | `string` |  | Names the axis of steps, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `[(hidden)]` | `string[]` | `[]` | Keys of the parts that are off. |
+| `(rowSelect)` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- A sign and a texture tell a decrease from an increase, as well as the colour.
+
 
 # React
 
@@ -2084,6 +2909,64 @@ Keyboard and screen readers:
 - Escape: Close the side bar.
 - The header, the side bar and the page are landmarks, so screen readers can jump between them.
 
+### Area chart
+
+How much, over time: one amount, or parts that add up to a whole. Stacked parts have a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/area-chart
+
+```tsx
+import { AreaChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Several values to compare over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts of separate things: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts of one whole, at one moment: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'overlap' \| 'stacked' \| 'percent'` | `'overlap'` | Over each other, on top of each other, or as shares of a whole. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Stacked parts differ by texture as well as colour; overlapping ones by the dash of their edge.
+
 ### Avatar group
 
 Several people in a small space: the first few avatars overlap and a '+3' stands for the rest. The group has a name, every avatar is still named, and '+3' is read as '3 more'.
@@ -2163,6 +3046,66 @@ Keyboard and screen readers:
 
 - The words carry the status; the colour only repeats them.
 
+### Bar chart
+
+Amounts to compare, as lengths from zero. Side by side, stacked, or as shares of a whole, upright or sideways. Each series has a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/bar-chart
+
+```tsx
+import { BarChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- How a value changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Parts of one whole, up to five: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'grouped' \| 'stacked' \| 'percent'` | `'grouped'` | Side by side, on top of each other, or as shares of a whole. |
+| `horizontal` | `boolean` | `false` | Bars run along the reading direction. |
+| `sort` | `'ascending' \| 'descending'` |  | By the total of each row. |
+| `valueLabels` | `boolean` | `false` | Writes each value, or the total of each stack. Not for bars side by side. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars differ by texture as well as colour, and a gap separates the parts of a stack.
+
 ### Bottom sheet
 
 A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones. It is a dialog docked to the bottom: focus moves into it and stays there, the page behind stops scrolling, and Escape, the close button or a click above it closes it.
@@ -2190,6 +3133,57 @@ Keyboard and screen readers:
 - Tab or Shift + Tab: Move between the controls inside; focus stays inside.
 - Escape: Close, and put focus back on the button that opened it.
 - A dialog docked to the bottom, named by its title; the page behind stops scrolling.
+
+### Box plot
+
+How values spread in each group. The box is the middle half, the thick line the median, the thin lines the rest, and a ring each value far from it. One button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/box-chart
+
+```tsx
+import { BoxChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- One list of values: [Histogram](https://okaapi-ui.github.io/okaapi/components/histogram-chart)
+- One amount for each group: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `group` | `string` |  | Required. The row field with the group. |
+| `value` | `string` |  | Required. The row field with the number. |
+| `outliers` | `boolean` | `true` | A ring for each value far from the rest. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the axis of groups, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The five numbers of each box are announced together.
 
 ### Breadcrumbs
 
@@ -2312,6 +3306,60 @@ Keyboard and screen readers:
 - Each day is read in full, such as Thursday, 19 November 2026.
 - Today is underlined and picked days are filled, so neither depends on colour.
 
+### Candlestick chart
+
+Where a price opened and closed, and how far it went, each day. A rising day is hollow and a falling one filled, so colour only repeats it. One button shows the four prices as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/candlestick-chart
+
+```tsx
+import { CandlestickChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Only the closing price: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- How values spread in groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom: a Date or text. |
+| `open` | `string` | `'open'` | The row field with the price at the start. |
+| `high` | `string` | `'high'` | With the highest price. |
+| `low` | `string` | `'low'` | With the lowest price. |
+| `close` | `string` | `'close'` | With the price at the end. |
+| `average` | `number` |  | A line through the average of this many closing prices. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x) => string` |  | Writes a day. |
+| `formatY` | `(y: number) => string` |  | Writes a price. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Rising days are hollow and falling days filled, as well as two colours.
+
 ### Card
 
 A surface that groups related content: a summary, a list, a form. Cards are flat, with a thin border; shadows are kept for things that float, like menus and dialogs.
@@ -2403,6 +3451,62 @@ Keyboard and screen readers:
 - Enter or Space: On a remove button, remove that tag.
 - Each tag has its own remove button, named after its value.
 - Adding and removing are announced, and focus moves to the next tag or back to the field.
+
+### Combo chart
+
+Bars with a line over them, on one scale: what happened beside what it is measured against. One scale only: two would make any two lines look related. One button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/combo-chart
+
+```tsx
+import { ComboChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Only amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Only change over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom. |
+| `series` | `ComboSeries[]` |  | Required. The values: key, label, as ('bar' or 'line'), and optionally color. |
+| `stacked` | `boolean` | `false` | The bars on top of each other. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How the line joins its values. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars and lines differ by their form; bars by texture and lines by dash as well as colour.
 
 ### Combobox
 
@@ -2737,6 +3841,204 @@ Keyboard and screen readers:
 - The browser’s own file input: the button and the chosen file names are read as usual.
 - Dropping files is a shortcut; the button always works.
 
+### Funnel chart
+
+How many are left after each step: visits, baskets, orders. Every step says its number and its share of the first, so the width only repeats it. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/funnel-chart
+
+```tsx
+import { FunnelChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Amounts that are not steps: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Steps the reader goes through: [Stepper](https://okaapi-ui.github.io/okaapi/components/stepper)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `highlight` | `string` |  | The name of the step to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number and share of each step are written beside it.
+
+### Gauge chart
+
+One level inside a known range, as a ring. The value is written in the middle and read with the name, so the colour only repeats it. For a list of levels use Meter: it takes less room.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/gauge-chart
+
+```tsx
+import { GaugeChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Several levels, or little room: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- Work that is still going: [Progress](https://okaapi-ui.github.io/okaapi/components/progress)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `value` | `number` |  | Required. The level now. |
+| `min` | `number` | `0` | The lowest level. |
+| `max` | `number` | `100` | The highest level. |
+| `shape` | `'arc' \| 'half' \| 'ring'` | `'arc'` | Three quarters of a ring, half, or all of it. |
+| `valueText` | `string` |  | The value in words. Defaults to the number. |
+| `tone` | `'neutral' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour of the fill, when there are no zones. |
+| `zones` | `GaugeZone[]` | `[]` | Named parts of the scale: from, to, label and tone. |
+| `target` | `{ value, label }` |  | A mark across the ring. |
+| `ends` | `boolean` | `true` | The lowest and highest value at the ends. |
+| `formatValue` | `(value: number) => string` |  | Writes a value. |
+| `valueLabel` | `string` |  | Names the column of the table. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the gauge, then its next control.
+- A named graphic, read in one go.
+- The same numbers are always there as a real table.
+- The value and its zone are part of the name, so they are read at once.
+
+### Heatmap
+
+Where a number is high or low across two lists, such as days and hours. Five steps of one colour, light to dark, with the number in each cell where there is room. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/heatmap-chart
+
+```tsx
+import { HeatmapChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One list of amounts: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- A day to choose: [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the column of a cell. |
+| `y` | `string` |  | Required. The row field with its line. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `valueLabels` | `boolean` |  | Writes the number in each cell. Defaults to on for up to 60 cells. |
+| `steps` | `number[]` |  | Where each step starts, up to five. Defaults to five equal steps. |
+| `xOrder` | `string[]` |  | The order of the columns. Defaults to the order they come in. |
+| `yOrder` | `string[]` |  | The order of the lines. |
+| `xLabel` | `string` |  | Names the bottom axis. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x: string) => string` |  | Writes a column. |
+| `formatY` | `(y: string) => string` |  | Writes a line. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number is written in the cell at 7:1 on its colour, or in the table.
+
+### Histogram
+
+How many values fall in each range: delivery times, order sizes, ages. The ranges have round edges, and one button shows them as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/histogram-chart
+
+```tsx
+import { HistogramChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- To compare groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Amounts with names: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Two numbers that go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `value` | `string` |  | Required. The row field with the number to count. |
+| `bins` | `number` |  | About how many bars. Defaults to a number that suits the data. |
+| `median` | `boolean` | `false` | Marks the middle value. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the axis of ranges, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of counts. Defaults to Count in the table. |
+| `formatValue` | `(value: number) => string` |  | Writes a number on the axis of ranges. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Each range and its count are announced together.
+
 ### Icons
 
 A small set of sharp, adaptable marks. Find one by name or meaning, then shape it to fit.
@@ -2822,6 +4124,71 @@ Keyboard and screen readers:
 - Up or Down: Move through the languages.
 - Escape: Close it, and put focus back on the button.
 - Each language is named in itself and carries its lang, so it is read in the right voice.
+
+### Line chart
+
+How values change over time or along a scale. Every line differs by dash as well as colour, the arrow keys walk the values, and one button shows the same numbers as a table. Time runs from right to left in Arabic.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/line-chart
+
+```tsx
+import { LineChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- A level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- What happened, in order, in words: [Timeline](https://okaapi-ui.github.io/okaapi/components/timeline)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. One row per place along the bottom. |
+| `x` | `string` |  | Required. The row field along the bottom: text, a number or a Date (read in UTC). |
+| `series` | `LineSeries[]` |  | Required. The lines: key, label, and optionally color (1 to 4 or muted), dash and area. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `points` | `boolean` |  | A dot on every value. Defaults to on for up to 12 rows. |
+| `connectGaps` | `boolean` | `false` | Joins across missing values. |
+| `highlight` | `string` |  | The key of the line to bring forward; the others turn grey. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch lines on and off. |
+| `legend` | `boolean` |  | Defaults to on for two lines or more, unless the names are at the line ends. |
+| `endLabels` | `boolean` | `false` | Writes each name at the end of its line. |
+| `extremes` | `boolean` | `false` | Marks the highest and the lowest value. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `bands` | `ChartBand[]` | `[]` | Normal ranges: from, to and label. |
+| `events` | `ChartEvent[]` | `[]` | What happened and where: x and label. |
+| `range` | `ChartRange` |  | The range around the first line: low and high fields, and a label. |
+| `forecastFrom` | `string \| number \| Date` |  | The last real place; after it the lines are dotted. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the values. |
+| `yMax` | `number` |  | Where the side axis ends. |
+| `formatX` | `(x) => string` |  | Writes a place along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `sparkline` | `boolean` | `false` | A small line with no axes. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the lines that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Lines differ by dash as well as colour, and text is never drawn in a line colour.
 
 ### Menu
 
@@ -3007,6 +4374,67 @@ Keyboard and screen readers:
 - Escape or Tab: Close the list.
 - The country button is read with the country and its code; the number reads left to right in every language.
 
+### Pie chart
+
+Parts of one whole, at one moment. Up to five slices: people judge angles badly, so the rest join into one. Every slice has a texture and its share in words, and one button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/pie-chart
+
+```tsx
+import { PieChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- More than five parts, or a close comparison: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How the mix changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the slice's name. |
+| `value` | `string` |  | Required. The row field with its number, zero or more. |
+| `donut` | `boolean` | `false` | A hole in the middle. |
+| `half` | `boolean` | `false` | Half a ring. |
+| `labels` | `boolean` | `false` | Names and shares around it, where there is room. |
+| `center` | `string` |  | Text in the middle of a donut. |
+| `centerText` | `string` |  | A second, quieter line under it. |
+| `highlight` | `string` |  | The name of the slice to bring forward; the others turn grey. |
+| `sort` | `'value' \| 'none'` | `'value'` | Biggest first, or the order of the rows. |
+| `maxSlices` | `number` | `5` | How many slices before the rest join into one. |
+| `otherLabel` | `string` |  | The name of the slice that joins the rest. Defaults to Other. |
+| `formatValue` | `(value: number) => string` |  | Writes a value, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `shareLabel` | `string` |  | Names the third. Defaults to Share. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Slices differ by texture as well as colour, and the legend writes the share of each.
+
 ### PIN input
 
 A code sent by text message, one box per digit. Typing moves along, Backspace goes back, and pasting the code fills every box. On a phone the keyboard offers the code from the message, and the boxes take it all at once.
@@ -3122,6 +4550,59 @@ Keyboard and screen readers:
 
 - The native description list, so each label is paired with its value.
 
+### Radar chart
+
+Several measures of one thing, or of two or three, around a circle. For the shape, not for exact values: bars compare better. Lines differ by dash as well as colour, and one button shows the numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/radar-chart
+
+```tsx
+import { RadarChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- To compare the values exactly: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How two numbers go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the measure. |
+| `series` | `ChartSeries[]` |  | Required. The shapes: key, label, and optionally color. |
+| `max` | `number` |  | The value at the rim. Defaults to the highest, rounded up. |
+| `levels` | `number` | `4` | How many rings. |
+| `filled` | `boolean` | `true` | A soft fill inside each shape. |
+| `highlight` | `string` |  | The key of the shape to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the first column of the table. |
+| `formatX` | `(x) => string` |  | Writes a measure. |
+| `formatY` | `(y: number) => string` |  | Writes a value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Shapes differ by the dash of their line as well as colour.
+
 ### Radio group
 
 One choice from a short list, with every option in view. Native radios: Tab reaches the group, arrow keys move the choice. For more than five or six options, use a select.
@@ -3188,6 +4669,72 @@ Keyboard and screen readers:
 - Arrow keys: Move the choice to the next or previous option.
 - Real radio buttons, read as 3 stars, 3 of 5.
 - Filled stars are solid and empty ones an outline, so shape tells them apart.
+
+### Scatter chart
+
+Two numbers for each thing, to see whether they go together. A third number makes bubbles. Groups differ by shape as well as colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/scatter-chart
+
+```tsx
+import { ScatterChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- How one number changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the number along the bottom. |
+| `y` | `string` |  | Required. The row field with the number up the side. |
+| `size` | `string` |  | The row field with a third number: the area of the bubble. |
+| `group` | `string` |  | The row field that sorts points into groups, up to four. |
+| `name` | `string` |  | The row field with the name of a point, in the tooltip and the table. |
+| `nameLabels` | `boolean` | `false` | Writes the name at each point. |
+| `trend` | `boolean` | `false` | The straight line that fits best. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xReferences` | `ChartReference[]` | `[]` | Named levels along the bottom. |
+| `yReferences` | `ChartReference[]` | `[]` | Named levels up the side. |
+| `xLabel` | `string` |  | Names the bottom axis, and its column in the table. |
+| `yLabel` | `string` |  | Names the side axis, and its column. |
+| `sizeLabel` | `string` |  | Names the size, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `xMin` | `number` |  | Where the bottom axis starts. Defaults to fit the points. |
+| `xMax` | `number` |  | Where it ends. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the points. |
+| `yMax` | `number` |  | Where it ends. |
+| `formatX` | `(x: number) => string` |  | Writes the number along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes the number up the side. |
+| `formatSize` | `(size: number) => string` |  | Writes the size. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Groups differ by shape as well as colour, and the trend line is dashed.
 
 ### Search field
 
@@ -3784,6 +5331,109 @@ Keyboard and screen readers:
 - Enter or Space: Select the item.
 - Read as a tree: each item says its level, whether it is open, and whether it is selected.
 
+### Treemap
+
+Parts of a whole as areas, in groups: for many parts, where a pie has too few slices. The names are on the tiles where they fit; the tooltip and the table have them all.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/treemap-chart
+
+```tsx
+import { TreemapChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Up to five parts: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- To compare the parts closely: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts inside parts to open and close: [Tree](https://okaapi-ui.github.io/okaapi/components/tree)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the name of a part. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `group` | `string` |  | The row field with its group. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `valueLabel` | `string` |  | Names the column of numbers. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Names are on the tiles at full contrast, over a soft tint of the group colour.
+
+### Waterfall chart
+
+How a total is reached, step by step, up and down. Every bar starts where the one before ended, and says its change with a sign. Decreases have a texture as well as a colour.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/waterfall-chart
+
+```tsx
+import { WaterfallChart } from '@okaapi-ui/react/charts';
+```
+
+When to use something else:
+
+- Amounts that do not add up: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How a total changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with how much it adds or takes away. |
+| `total` | `string` |  | The row field that is true where the bar is the total so far. |
+| `valueLabels` | `boolean` | `true` | Writes each change on its bar. |
+| `xLabel` | `string` |  | Names the axis of steps, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `hidden / onHiddenChange` | `string[]` |  | Keys of the parts that are off. |
+| `onRowSelect` | `(row) => void` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- A sign and a texture tell a decrease from an increase, as well as the colour.
+
 
 # Vue 3
 
@@ -3816,7 +5466,7 @@ const email = ref('');
 </template>
 ```
 
-See the [Vue integration guide](https://okaapi-ui.github.io/okaapi/integrations/vue).
+See [Getting started](https://okaapi-ui.github.io/okaapi/getting-started) for the rest.
 
 ## Components (Vue 3)
 
@@ -3944,6 +5594,64 @@ Keyboard and screen readers:
 - Escape: Close the side bar.
 - The header, the side bar and the page are landmarks, so screen readers can jump between them.
 
+### Area chart
+
+How much, over time: one amount, or parts that add up to a whole. Stacked parts have a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/area-chart
+
+```ts
+import { AreaChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Several values to compare over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts of separate things: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts of one whole, at one moment: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'overlap' \| 'stacked' \| 'percent'` | `'overlap'` | Over each other, on top of each other, or as shares of a whole. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Stacked parts differ by texture as well as colour; overlapping ones by the dash of their edge.
+
 ### Avatar group
 
 Several people in a small space: the first few avatars overlap and a '+3' stands for the rest. The group has a name, every avatar is still named, and '+3' is read as '3 more'.
@@ -4022,6 +5730,66 @@ Keyboard and screen readers:
 
 - The words carry the status; the colour only repeats them.
 
+### Bar chart
+
+Amounts to compare, as lengths from zero. Side by side, stacked, or as shares of a whole, upright or sideways. Each series has a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/bar-chart
+
+```ts
+import { BarChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- How a value changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Parts of one whole, up to five: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the place: text, a number or a Date (read in UTC). |
+| `series` | `ChartSeries[]` |  | Required. The values: key, label, and optionally color (1 to 4 or muted). |
+| `layout` | `'grouped' \| 'stacked' \| 'percent'` | `'grouped'` | Side by side, on top of each other, or as shares of a whole. |
+| `horizontal` | `boolean` | `false` | Bars run along the reading direction. |
+| `sort` | `'ascending' \| 'descending'` |  | By the total of each row. |
+| `valueLabels` | `boolean` | `false` | Writes each value, or the total of each stack. Not for bars side by side. |
+| `highlight` | `string` |  | What to bring forward; the rest turns grey. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars differ by texture as well as colour, and a gap separates the parts of a stack.
+
 ### Bottom sheet
 
 A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones. It is a dialog docked to the bottom: focus moves into it and stays there, the page behind stops scrolling, and Escape, the close button or a click above it closes it.
@@ -4049,6 +5817,57 @@ Keyboard and screen readers:
 - Tab or Shift + Tab: Move between the controls inside; focus stays inside.
 - Escape: Close, and put focus back on the button that opened it.
 - A dialog docked to the bottom, named by its title; the page behind stops scrolling.
+
+### Box plot
+
+How values spread in each group. The box is the middle half, the thick line the median, the thin lines the rest, and a ring each value far from it. One button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/box-chart
+
+```ts
+import { BoxChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- One list of values: [Histogram](https://okaapi-ui.github.io/okaapi/components/histogram-chart)
+- One amount for each group: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `group` | `string` |  | Required. The row field with the group. |
+| `value` | `string` |  | Required. The row field with the number. |
+| `outliers` | `boolean` | `true` | A ring for each value far from the rest. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the axis of groups, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The five numbers of each box are announced together.
 
 ### Breadcrumbs
 
@@ -4169,6 +5988,60 @@ Keyboard and screen readers:
 - Each day is read in full, such as Thursday, 19 November 2026.
 - Today is underlined and picked days are filled, so neither depends on colour.
 
+### Candlestick chart
+
+Where a price opened and closed, and how far it went, each day. A rising day is hollow and a falling one filled, so colour only repeats it. One button shows the four prices as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/candlestick-chart
+
+```ts
+import { CandlestickChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Only the closing price: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- How values spread in groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom: a Date or text. |
+| `open` | `string` | `'open'` | The row field with the price at the start. |
+| `high` | `string` | `'high'` | With the highest price. |
+| `low` | `string` | `'low'` | With the lowest price. |
+| `close` | `string` | `'close'` | With the price at the end. |
+| `average` | `number` |  | A line through the average of this many closing prices. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x) => string` |  | Writes a day. |
+| `formatY` | `(y: number) => string` |  | Writes a price. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Rising days are hollow and falling days filled, as well as two colours.
+
 ### Card
 
 A surface that groups related content: a summary, a list, a form. Cards are flat, with a thin border; shadows are kept for things that float, like menus and dialogs.
@@ -4257,6 +6130,62 @@ Keyboard and screen readers:
 - Enter or Space: On a remove button, remove that tag.
 - Each tag has its own remove button, named after its value.
 - Adding and removing are announced, and focus moves to the next tag or back to the field.
+
+### Combo chart
+
+Bars with a line over them, on one scale: what happened beside what it is measured against. One scale only: two would make any two lines look related. One button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/combo-chart
+
+```ts
+import { ComboChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Only amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Only change over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field along the bottom. |
+| `series` | `ComboSeries[]` |  | Required. The values: key, label, as ('bar' or 'line'), and optionally color. |
+| `stacked` | `boolean` | `false` | The bars on top of each other. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How the line joins its values. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `xLabel` | `string` |  | Names the axis of places, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `yMin` | `number` |  | Where the values start. Defaults to zero or lower. |
+| `yMax` | `number` |  | Where the values end. |
+| `formatX` | `(x) => string` |  | Writes a place. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars and lines differ by their form; bars by texture and lines by dash as well as colour.
 
 ### Combobox
 
@@ -4585,6 +6514,204 @@ Keyboard and screen readers:
 - The browser’s own file input: the button and the chosen file names are read as usual.
 - Dropping files is a shortcut; the button always works.
 
+### Funnel chart
+
+How many are left after each step: visits, baskets, orders. Every step says its number and its share of the first, so the width only repeats it. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/funnel-chart
+
+```ts
+import { FunnelChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Amounts that are not steps: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Steps the reader goes through: [Stepper](https://okaapi-ui.github.io/okaapi/components/stepper)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `highlight` | `string` |  | The name of the step to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number and share of each step are written beside it.
+
+### Gauge chart
+
+One level inside a known range, as a ring. The value is written in the middle and read with the name, so the colour only repeats it. For a list of levels use Meter: it takes less room.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/gauge-chart
+
+```ts
+import { GaugeChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Several levels, or little room: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- Work that is still going: [Progress](https://okaapi-ui.github.io/okaapi/components/progress)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `value` | `number` |  | Required. The level now. |
+| `min` | `number` | `0` | The lowest level. |
+| `max` | `number` | `100` | The highest level. |
+| `shape` | `'arc' \| 'half' \| 'ring'` | `'arc'` | Three quarters of a ring, half, or all of it. |
+| `valueText` | `string` |  | The value in words. Defaults to the number. |
+| `tone` | `'neutral' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour of the fill, when there are no zones. |
+| `zones` | `GaugeZone[]` | `[]` | Named parts of the scale: from, to, label and tone. |
+| `target` | `{ value, label }` |  | A mark across the ring. |
+| `ends` | `boolean` | `true` | The lowest and highest value at the ends. |
+| `formatValue` | `(value: number) => string` |  | Writes a value. |
+| `valueLabel` | `string` |  | Names the column of the table. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the gauge, then its next control.
+- A named graphic, read in one go.
+- The same numbers are always there as a real table.
+- The value and its zone are part of the name, so they are read at once.
+
+### Heatmap
+
+Where a number is high or low across two lists, such as days and hours. Five steps of one colour, light to dark, with the number in each cell where there is room. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/heatmap-chart
+
+```ts
+import { HeatmapChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One list of amounts: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- A day to choose: [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the column of a cell. |
+| `y` | `string` |  | Required. The row field with its line. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `valueLabels` | `boolean` |  | Writes the number in each cell. Defaults to on for up to 60 cells. |
+| `steps` | `number[]` |  | Where each step starts, up to five. Defaults to five equal steps. |
+| `xOrder` | `string[]` |  | The order of the columns. Defaults to the order they come in. |
+| `yOrder` | `string[]` |  | The order of the lines. |
+| `xLabel` | `string` |  | Names the bottom axis. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `formatX` | `(x: string) => string` |  | Writes a column. |
+| `formatY` | `(y: string) => string` |  | Writes a line. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number is written in the cell at 7:1 on its colour, or in the table.
+
+### Histogram
+
+How many values fall in each range: delivery times, order sizes, ages. The ranges have round edges, and one button shows them as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/histogram-chart
+
+```ts
+import { HistogramChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- To compare groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Amounts with names: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Two numbers that go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `value` | `string` |  | Required. The row field with the number to count. |
+| `bins` | `number` |  | About how many bars. Defaults to a number that suits the data. |
+| `median` | `boolean` | `false` | Marks the middle value. |
+| `references` | `ChartReference[]` | `[]` | Named levels: value and label. |
+| `xLabel` | `string` |  | Names the axis of ranges, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of counts. Defaults to Count in the table. |
+| `formatValue` | `(value: number) => string` |  | Writes a number on the axis of ranges. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Each range and its count are announced together.
+
 ### Icons
 
 A small set of sharp, adaptable marks. Find one by name or meaning, then shape it to fit.
@@ -4668,6 +6795,71 @@ Keyboard and screen readers:
 - Up or Down: Move through the languages.
 - Escape: Close it, and put focus back on the button.
 - Each language is named in itself and carries its lang, so it is read in the right voice.
+
+### Line chart
+
+How values change over time or along a scale. Every line differs by dash as well as colour, the arrow keys walk the values, and one button shows the same numbers as a table. Time runs from right to left in Arabic.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/line-chart
+
+```ts
+import { LineChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- A level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- What happened, in order, in words: [Timeline](https://okaapi-ui.github.io/okaapi/components/timeline)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. One row per place along the bottom. |
+| `x` | `string` |  | Required. The row field along the bottom: text, a number or a Date (read in UTC). |
+| `series` | `LineSeries[]` |  | Required. The lines: key, label, and optionally color (1 to 4 or muted), dash and area. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `curve` | `'straight' \| 'smooth' \| 'step'` | `'straight'` | How values are joined. |
+| `points` | `boolean` |  | A dot on every value. Defaults to on for up to 12 rows. |
+| `connectGaps` | `boolean` | `false` | Joins across missing values. |
+| `highlight` | `string` |  | The key of the line to bring forward; the others turn grey. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch lines on and off. |
+| `legend` | `boolean` |  | Defaults to on for two lines or more, unless the names are at the line ends. |
+| `endLabels` | `boolean` | `false` | Writes each name at the end of its line. |
+| `extremes` | `boolean` | `false` | Marks the highest and the lowest value. |
+| `references` | `ChartReference[]` | `[]` | Levels to compare with: value and label. |
+| `bands` | `ChartBand[]` | `[]` | Normal ranges: from, to and label. |
+| `events` | `ChartEvent[]` | `[]` | What happened and where: x and label. |
+| `range` | `ChartRange` |  | The range around the first line: low and high fields, and a label. |
+| `forecastFrom` | `string \| number \| Date` |  | The last real place; after it the lines are dotted. |
+| `xLabel` | `string` |  | Names the bottom axis, and the first table column. |
+| `yLabel` | `string` |  | Names the side axis. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the values. |
+| `yMax` | `number` |  | Where the side axis ends. |
+| `formatX` | `(x) => string` |  | Writes a place along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes a value, in the axis, the tooltip and the table. |
+| `sparkline` | `boolean` | `false` | A small line with no axes. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the lines that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Lines differ by dash as well as colour, and text is never drawn in a line colour.
 
 ### Menu
 
@@ -4854,6 +7046,67 @@ Keyboard and screen readers:
 - Escape or Tab: Close the list.
 - The country button is read with the country and its code; the number reads left to right in every language.
 
+### Pie chart
+
+Parts of one whole, at one moment. Up to five slices: people judge angles badly, so the rest join into one. Every slice has a texture and its share in words, and one button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/pie-chart
+
+```ts
+import { PieChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- More than five parts, or a close comparison: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How the mix changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the slice's name. |
+| `value` | `string` |  | Required. The row field with its number, zero or more. |
+| `donut` | `boolean` | `false` | A hole in the middle. |
+| `half` | `boolean` | `false` | Half a ring. |
+| `labels` | `boolean` | `false` | Names and shares around it, where there is room. |
+| `center` | `string` |  | Text in the middle of a donut. |
+| `centerText` | `string` |  | A second, quieter line under it. |
+| `highlight` | `string` |  | The name of the slice to bring forward; the others turn grey. |
+| `sort` | `'value' \| 'none'` | `'value'` | Biggest first, or the order of the rows. |
+| `maxSlices` | `number` | `5` | How many slices before the rest join into one. |
+| `otherLabel` | `string` |  | The name of the slice that joins the rest. Defaults to Other. |
+| `formatValue` | `(value: number) => string` |  | Writes a value, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the first column of the table. |
+| `valueLabel` | `string` |  | Names the second. Defaults to Value. |
+| `shareLabel` | `string` |  | Names the third. Defaults to Share. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Slices differ by texture as well as colour, and the legend writes the share of each.
+
 ### PIN input
 
 A code sent by text message, one box per digit. Typing moves along, Backspace goes back, and pasting the code fills every box. On a phone the keyboard offers the code from the message, and the boxes take it all at once.
@@ -4969,6 +7222,59 @@ Keyboard and screen readers:
 
 - The native description list, so each label is paired with its value.
 
+### Radar chart
+
+Several measures of one thing, or of two or three, around a circle. For the shape, not for exact values: bars compare better. Lines differ by dash as well as colour, and one button shows the numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/radar-chart
+
+```ts
+import { RadarChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- To compare the values exactly: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How two numbers go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the measure. |
+| `series` | `ChartSeries[]` |  | Required. The shapes: key, label, and optionally color. |
+| `max` | `number` |  | The value at the rim. Defaults to the highest, rounded up. |
+| `levels` | `number` | `4` | How many rings. |
+| `filled` | `boolean` | `true` | A soft fill inside each shape. |
+| `highlight` | `string` |  | The key of the shape to bring forward; the others turn grey. |
+| `xLabel` | `string` |  | Names the first column of the table. |
+| `formatX` | `(x) => string` |  | Writes a measure. |
+| `formatY` | `(y: number) => string` |  | Writes a value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Shapes differ by the dash of their line as well as colour.
+
 ### Radio group
 
 One choice from a short list, with every option in view. Native radios: Tab reaches the group, arrow keys move the choice. For more than five or six options, use a select.
@@ -5035,6 +7341,72 @@ Keyboard and screen readers:
 - Arrow keys: Move the choice to the next or previous option.
 - Real radio buttons, read as 3 stars, 3 of 5.
 - Filled stars are solid and empty ones an outline, so shape tells them apart.
+
+### Scatter chart
+
+Two numbers for each thing, to see whether they go together. A third number makes bubbles. Groups differ by shape as well as colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/scatter-chart
+
+```ts
+import { ScatterChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- How one number changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `x` | `string` |  | Required. The row field with the number along the bottom. |
+| `y` | `string` |  | Required. The row field with the number up the side. |
+| `size` | `string` |  | The row field with a third number: the area of the bubble. |
+| `group` | `string` |  | The row field that sorts points into groups, up to four. |
+| `name` | `string` |  | The row field with the name of a point, in the tooltip and the table. |
+| `nameLabels` | `boolean` | `false` | Writes the name at each point. |
+| `trend` | `boolean` | `false` | The straight line that fits best. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `xReferences` | `ChartReference[]` | `[]` | Named levels along the bottom. |
+| `yReferences` | `ChartReference[]` | `[]` | Named levels up the side. |
+| `xLabel` | `string` |  | Names the bottom axis, and its column in the table. |
+| `yLabel` | `string` |  | Names the side axis, and its column. |
+| `sizeLabel` | `string` |  | Names the size, in the tooltip and the table. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `xMin` | `number` |  | Where the bottom axis starts. Defaults to fit the points. |
+| `xMax` | `number` |  | Where it ends. |
+| `yMin` | `number` |  | Where the side axis starts. Defaults to fit the points. |
+| `yMax` | `number` |  | Where it ends. |
+| `formatX` | `(x: number) => string` |  | Writes the number along the bottom. |
+| `formatY` | `(y: number) => string` |  | Writes the number up the side. |
+| `formatSize` | `(size: number) => string` |  | Writes the size. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Groups differ by shape as well as colour, and the trend line is dashed.
 
 ### Search field
 
@@ -5621,6 +7993,109 @@ Keyboard and screen readers:
 - Enter or Space: Select the item.
 - Read as a tree: each item says its level, whether it is open, and whether it is selected.
 
+### Treemap
+
+Parts of a whole as areas, in groups: for many parts, where a pie has too few slices. The names are on the tiles where they fit; the tooltip and the table have them all.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/treemap-chart
+
+```ts
+import { TreemapChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Up to five parts: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- To compare the parts closely: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts inside parts to open and close: [Tree](https://okaapi-ui.github.io/okaapi/components/tree)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the name of a part. |
+| `value` | `string` |  | Required. The row field with its number. |
+| `group` | `string` |  | The row field with its group. |
+| `highlight` | `string` |  | The group to bring forward; the others turn grey. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `nameLabel` | `string` |  | Names the column of names. |
+| `groupLabel` | `string` |  | Names the column of groups. |
+| `valueLabel` | `string` |  | Names the column of numbers. Defaults to Value. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `toggle` | `boolean` | `false` | The names become buttons that switch parts on and off. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Names are on the tiles at full contrast, over a soft tint of the group colour.
+
+### Waterfall chart
+
+How a total is reached, step by step, up and down. Every bar starts where the one before ended, and says its change with a sign. Decreases have a texture as well as a colour.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/waterfall-chart
+
+```ts
+import { WaterfallChart } from '@okaapi-ui/vue/charts';
+```
+
+When to use something else:
+
+- Amounts that do not add up: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How a total changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Required. Names the chart, above it and for screen readers. |
+| `rows` | `object[]` |  | Required. The data. |
+| `name` | `string` |  | Required. The row field with the step's name. |
+| `value` | `string` |  | Required. The row field with how much it adds or takes away. |
+| `total` | `string` |  | The row field that is true where the bar is the total so far. |
+| `valueLabels` | `boolean` | `true` | Writes each change on its bar. |
+| `xLabel` | `string` |  | Names the axis of steps, and the first table column. |
+| `yLabel` | `string` |  | Names the axis of values. |
+| `formatValue` | `(value: number) => string` |  | Writes a number. |
+| `description` | `string` |  | A line of text under the name. |
+| `hideLabel` | `boolean` | `false` | Keeps the name for screen readers only. |
+| `height` | `number` | `280` | In pixels. The width follows the box around it. |
+| `legend` | `boolean` |  | Shows the names and their colours. |
+| `table` | `boolean` | `true` | The button that shows the numbers as a table. |
+| `patterns` | `boolean` | `true` | Textures over the colours, so shapes differ without colour. |
+| `loading` | `boolean` | `false` | Shows that the rows are on their way. |
+| `emptyMessage` | `string` |  | The words when there is nothing to draw. |
+| `locale` | `string` |  | For numbers and dates. Defaults to the language of the page. |
+| `dir` | `'ltr' \| 'rtl'` |  | Defaults to the direction of the page around it. |
+| `v-model:hidden` | `string[]` |  | Keys of the parts that are off. |
+| `@rowSelect` | `row` |  | The row under a click, Enter or Space. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- A sign and a texture tell a decrease from an increase, as well as the colour.
+
 
 # Plain HTML and CSS
 
@@ -5785,6 +8260,39 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Escape: Close the side bar.
 - The header, the side bar and the page are landmarks, so screen readers can jump between them.
 
+### Area chart
+
+How much, over time: one amount, or parts that add up to a whole. Stacked parts have a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/area-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Several values to compare over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts of separate things: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts of one whole, at one moment: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Stacked parts differ by texture as well as colour; overlapping ones by the dash of their edge.
+
 ### Avatar group
 
 Several people in a small space: the first few avatars overlap and a '+3' stands for the rest. The group has a name, every avatar is still named, and '+3' is read as '3 more'.
@@ -5861,6 +8369,39 @@ Keyboard and screen readers:
 
 - The words carry the status; the colour only repeats them.
 
+### Bar chart
+
+Amounts to compare, as lengths from zero. Side by side, stacked, or as shares of a whole, upright or sideways. Each series has a texture as well as a colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/bar-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- How a value changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Parts of one whole, up to five: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars differ by texture as well as colour, and a gap separates the parts of a stack.
+
 ### Bottom sheet
 
 A panel that slides up from the bottom of the screen, for a short choice or the details of an item, mostly on phones. It is a dialog docked to the bottom: focus moves into it and stays there, the page behind stops scrolling, and Escape, the close button or a click above it closes it.
@@ -5889,6 +8430,38 @@ Keyboard and screen readers:
 - Tab or Shift + Tab: Move between the controls inside; focus stays inside.
 - Escape: Close, and put focus back on the button that opened it.
 - A dialog docked to the bottom, named by its title; the page behind stops scrolling.
+
+### Box plot
+
+How values spread in each group. The box is the middle half, the thick line the median, the thin lines the rest, and a ring each value far from it. One button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/box-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- One list of values: [Histogram](https://okaapi-ui.github.io/okaapi/components/histogram-chart)
+- One amount for each group: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The five numbers of each box are announced together.
 
 ### Breadcrumbs
 
@@ -6014,6 +8587,38 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Each day is read in full, such as Thursday, 19 November 2026.
 - Today is underlined and picked days are filled, so neither depends on colour.
 
+### Candlestick chart
+
+Where a price opened and closed, and how far it went, each day. A rising day is hollow and a falling one filled, so colour only repeats it. One button shows the four prices as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/candlestick-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Only the closing price: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- How values spread in groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Rising days are hollow and falling days filled, as well as two colours.
+
 ### Card
 
 A surface that groups related content: a summary, a list, a form. Cards are flat, with a thin border; shadows are kept for things that float, like menus and dialogs.
@@ -6100,6 +8705,38 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Enter or Space: On a remove button, remove that tag.
 - Each tag has its own remove button, named after its value.
 - Adding and removing are announced, and focus moves to the next tag or back to the field.
+
+### Combo chart
+
+Bars with a line over them, on one scale: what happened beside what it is measured against. One scale only: two would make any two lines look related. One button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/combo-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Only amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Only change over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Bars and lines differ by their form; bars by texture and lines by dash as well as colour.
 
 ### Combobox
 
@@ -6435,6 +9072,130 @@ Keyboard and screen readers:
 - The browser’s own file input: the button and the chosen file names are read as usual.
 - Dropping files is a shortcut; the button always works.
 
+### Funnel chart
+
+How many are left after each step: visits, baskets, orders. Every step says its number and its share of the first, so the width only repeats it. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/funnel-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Amounts that are not steps: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Steps the reader goes through: [Stepper](https://okaapi-ui.github.io/okaapi/components/stepper)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number and share of each step are written beside it.
+
+### Gauge chart
+
+One level inside a known range, as a ring. The value is written in the middle and read with the name, so the colour only repeats it. For a list of levels use Meter: it takes less room.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/gauge-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Several levels, or little room: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- Work that is still going: [Progress](https://okaapi-ui.github.io/okaapi/components/progress)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the gauge, then its next control.
+- A named graphic, read in one go.
+- The same numbers are always there as a real table.
+- The value and its zone are part of the name, so they are read at once.
+
+### Heatmap
+
+Where a number is high or low across two lists, such as days and hours. Five steps of one colour, light to dark, with the number in each cell where there is room. One button shows it as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/heatmap-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- One list of amounts: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- A day to choose: [Calendar](https://okaapi-ui.github.io/okaapi/components/calendar)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- The number is written in the cell at 7:1 on its colour, or in the table.
+
+### Histogram
+
+How many values fall in each range: delivery times, order sizes, ages. The ranges have round edges, and one button shows them as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/histogram-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- To compare groups: [Box plot](https://okaapi-ui.github.io/okaapi/components/box-chart)
+- Amounts with names: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Two numbers that go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Each range and its count are announced together.
+
 ### Icons
 
 A small set of sharp, adaptable marks. Find one by name or meaning, then shape it to fit.
@@ -6520,6 +9281,40 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Up or Down: Move through the languages.
 - Escape: Close it, and put focus back on the button.
 - Each language is named in itself and carries its lang, so it is read in the right voice.
+
+### Line chart
+
+How values change over time or along a scale. Every line differs by dash as well as colour, the arrow keys walk the values, and one button shows the same numbers as a table. Time runs from right to left in Arabic.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/line-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+- A level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- What happened, in order, in words: [Timeline](https://okaapi-ui.github.io/okaapi/components/timeline)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four line colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for lines in the background. |
+| `--ui-chart-band` | `CSS token` |  | The strip of a normal range. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Lines differ by dash as well as colour, and text is never drawn in a line colour.
 
 ### Menu
 
@@ -6709,6 +9504,39 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Escape or Tab: Close the list.
 - The country button is read with the country and its code; the number reads left to right in every language.
 
+### Pie chart
+
+Parts of one whole, at one moment. Up to five slices: people judge angles badly, so the rest join into one. Every slice has a texture and its share in words, and one button shows every number as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/pie-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- More than five parts, or a close comparison: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How the mix changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- One level inside a known range: [Meter](https://okaapi-ui.github.io/okaapi/components/meter)
+- One number and how it changed: [Stat](https://okaapi-ui.github.io/okaapi/components/stat)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Slices differ by texture as well as colour, and the legend writes the share of each.
+
 ### PIN input
 
 A code sent by text message, one box per digit. Typing moves along, Backspace goes back, and pasting the code fills every box. On a phone the keyboard offers the code from the message, and the boxes take it all at once.
@@ -6833,6 +9661,38 @@ Keyboard and screen readers:
 
 - The native description list, so each label is paired with its value.
 
+### Radar chart
+
+Several measures of one thing, or of two or three, around a circle. For the shape, not for exact values: bars compare better. Lines differ by dash as well as colour, and one button shows the numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/radar-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- To compare the values exactly: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How two numbers go together: [Scatter chart](https://okaapi-ui.github.io/okaapi/components/scatter-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Shapes differ by the dash of their line as well as colour.
+
 ### Radio group
 
 One choice from a short list, with every option in view. Native radios: Tab reaches the group, arrow keys move the choice. For more than five or six options, use a select.
@@ -6895,6 +9755,38 @@ Keyboard and screen readers:
 - Arrow keys: Move the choice to the next or previous option.
 - Real radio buttons, read as 3 stars, 3 of 5.
 - Filled stars are solid and empty ones an outline, so shape tells them apart.
+
+### Scatter chart
+
+Two numbers for each thing, to see whether they go together. A third number makes bubbles. Groups differ by shape as well as colour, and one button shows the same numbers as a table.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/scatter-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- How one number changes over time: [Line chart](https://okaapi-ui.github.io/okaapi/components/line-chart)
+- Amounts to compare: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Groups differ by shape as well as colour, and the trend line is dashed.
 
 ### Search field
 
@@ -7489,4 +10381,68 @@ In plain HTML these keys come from your own script, following the matching WAI-A
 - Letters: Jump to the item that starts with them.
 - Enter or Space: Select the item.
 - Read as a tree: each item says its level, whether it is open, and whether it is selected.
+
+### Treemap
+
+Parts of a whole as areas, in groups: for many parts, where a pie has too few slices. The names are on the tiles where they fit; the tooltip and the table have them all.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/treemap-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Up to five parts: [Pie chart](https://okaapi-ui.github.io/okaapi/components/pie-chart)
+- To compare the parts closely: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- Parts inside parts to open and close: [Tree](https://okaapi-ui.github.io/okaapi/components/tree)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- Names are on the tiles at full contrast, over a soft tint of the group colour.
+
+### Waterfall chart
+
+How a total is reached, step by step, up and down. Every bar starts where the one before ended, and says its change with a sign. Decreases have a texture as well as a colour.
+
+Docs: https://okaapi-ui.github.io/okaapi/components/waterfall-chart
+
+```html
+<!-- Drawn with JavaScript: use Angular, React or Vue. The colours are tokens: --ui-chart-1 to --ui-chart-4 -->
+```
+
+When to use something else:
+
+- Amounts that do not add up: [Bar chart](https://okaapi-ui.github.io/okaapi/components/bar-chart)
+- How a total changes over time: [Area chart](https://okaapi-ui.github.io/okaapi/components/area-chart)
+- Exact values to read and sort: [Data table](https://okaapi-ui.github.io/okaapi/components/data-table)
+
+| Name | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `--ui-chart-1 … --ui-chart-4` | `CSS token` |  | The four colours, light and dark. |
+| `--ui-chart-muted` | `CSS token` |  | The grey for what is in the background. |
+
+Keyboard and screen readers:
+
+- Tab: Reach the chart, then its next control.
+- Arrow keys: Move to the next or previous value.
+- Home or End: Go to the first or last value.
+- Enter or Space: Pin the value, and open its row if the page uses it.
+- Escape: Unpin the value.
+- A named graphic. Each value is announced as you reach it.
+- The same numbers are always there as a real table.
+- A sign and a texture tell a decrease from an increase, as well as the colour.
 

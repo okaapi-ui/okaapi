@@ -8,7 +8,8 @@
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
-    "rxjs": "^7.8.0"
+    "rxjs": "^7.8.0",
+    "@tanstack/charts": "1.5.0"
   },
   "sideEffects": false,
   "description": "Accessible Angular 22 components for the Okaapi design system: standalone, signal based, right to left ready. Forms, overlays, navigation, data table, calendar and more, styled by @okaapi-ui/css.",
@@ -50,5 +51,10 @@
   "dependencies": {
     "@okaapi-ui/css": "^0.0.0",
     "@okaapi-ui/icons": "^0.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/charts": {
+      "optional": true
+    }
   }
 }

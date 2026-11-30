@@ -12,3 +12,5 @@
 /packages/icons/src/data.ts
 /packages/icons/src/tags.ts
 /packages/icons/tags.json
+# Google Search Console: must stay exactly as Google gave it
+/apps/docs/public/google*.html

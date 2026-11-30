@@ -85,4 +85,21 @@ describe('SelectComponent', () => {
     await fixture.whenStable();
     expect(trigger.textContent).toContain('Cairo');
   });
+
+  it('is touched when the reader passes it, not when the list opens', async () => {
+    const { fixture, trigger } = await setup();
+    const { city } = fixture.componentInstance;
+    trigger.focus();
+    trigger.click();
+    await fixture.whenStable();
+    expect(document.activeElement).not.toBe(trigger);
+    expect(city.touched).toBe(false);
+
+    trigger.click();
+    await fixture.whenStable();
+    city.markAsUntouched();
+    trigger.focus();
+    trigger.blur();
+    expect(city.touched).toBe(true);
+  });
 });

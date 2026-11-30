@@ -548,3 +548,29 @@ test('conformance report: the filter shows what it says, in English and in Arabi
     page.getByRole('heading', { name: 'What we don’t, yet' }),
   ).toBeVisible();
 });
+
+// The integration pages of 0.1: their addresses are in search engines and bookmarks.
+for (const [from, to] of [
+  ['integrations/angular', 'components/text-field'],
+  ['integrations/react', 'components/text-field'],
+  ['integrations/vue', 'getting-started'],
+])
+  test(`${from} sends the reader to ${to}`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page).toHaveURL(new RegExp(`/${to}/?$`));
+    await expect(page.locator('main h1')).toBeVisible();
+  });
+
+test('works with: the code of one library, in the framework picked', async ({
+  page,
+}) => {
+  await openDocs(page, 'components/text-field', { framework: 'react' });
+  const lib = page.getByRole('button', { name: 'React Hook Form' });
+  await lib.click();
+  await expect(lib).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText("{...register('email'").first()).toBeVisible();
+  await lib.click();
+  await expect(page.getByText("{...register('email'")).toHaveCount(0);
+  await openDocs(page, 'components/card');
+  await expect(page.getByText('Works with', { exact: true })).toHaveCount(0);
+});

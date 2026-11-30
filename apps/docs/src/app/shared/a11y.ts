@@ -25,6 +25,14 @@ const RADIO_KEYS: [string[], string][] = [
   [['Arrow keys'], 'Move the choice to the next or previous option.'],
 ];
 
+const CHART_KEYS: [string[], string][] = [
+  [['Tab'], 'Reach the chart, then its next control.'],
+  [['Arrow keys'], 'Move to the next or previous value.'],
+  [['Home', 'End'], 'Go to the first or last value.'],
+  [['Enter', 'Space'], 'Pin the value, and open its row if the page uses it.'],
+  [['Escape'], 'Unpin the value.'],
+];
+
 /** Key names that are a kind of key, not one to press: shown as plain text. */
 export const KEY_WORDS = ['Arrow keys', 'Letters', 'A digit'];
 
@@ -257,6 +265,126 @@ export const A11Y: Record<string, A11yNotes> = {
   'empty-state': {
     notes: [
       'Its title is a heading, at the level you set so it fits the page outline.',
+    ],
+  },
+  'bar-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Bars differ by texture as well as colour, and a gap separates the parts of a stack.',
+    ],
+  },
+  'area-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Stacked parts differ by texture as well as colour; overlapping ones by the dash of their edge.',
+    ],
+  },
+  'pie-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Slices differ by texture as well as colour, and the legend writes the share of each.',
+    ],
+  },
+  'combo-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Bars and lines differ by their form; bars by texture and lines by dash as well as colour.',
+    ],
+  },
+  'scatter-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Groups differ by shape as well as colour, and the trend line is dashed.',
+    ],
+  },
+  'heatmap-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'The number is written in the cell at 7:1 on its colour, or in the table.',
+    ],
+  },
+  'gauge-chart': {
+    keys: [[['Tab'], 'Reach the gauge, then its next control.']],
+    notes: [
+      'A named graphic, read in one go.',
+      'The same numbers are always there as a real table.',
+      'The value and its zone are part of the name, so they are read at once.',
+    ],
+  },
+  'radar-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Shapes differ by the dash of their line as well as colour.',
+    ],
+  },
+  'funnel-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'The number and share of each step are written beside it.',
+    ],
+  },
+  'treemap-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Names are on the tiles at full contrast, over a soft tint of the group colour.',
+    ],
+  },
+  'waterfall-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'A sign and a texture tell a decrease from an increase, as well as the colour.',
+    ],
+  },
+  'histogram-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Each range and its count are announced together.',
+    ],
+  },
+  'box-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'The five numbers of each box are announced together.',
+    ],
+  },
+  'candlestick-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Rising days are hollow and falling days filled, as well as two colours.',
+    ],
+  },
+  'line-chart': {
+    keys: CHART_KEYS,
+    notes: [
+      'A named graphic. Each value is announced as you reach it.',
+      'The same numbers are always there as a real table.',
+      'Lines differ by dash as well as colour, and text is never drawn in a line colour.',
     ],
   },
   meter: {
