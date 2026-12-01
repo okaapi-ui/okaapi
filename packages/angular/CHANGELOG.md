@@ -1,3 +1,18 @@
+## 0.2.0 (2026-12-01)
+
+### 🚀 Features
+
+- add 15 charts components and update docs ([6ece640](https://github.com/okaapi-ui/okaapi/commit/6ece640))
+
+### 🧱 Updated Dependencies
+
+- Updated css to 0.2.0
+- Updated icons to 0.2.0
+
+### ❤️ Thank You
+
+- Hatem
+
 ## 0.1.0 (2026-11-30)
 
 ### 🚀 Features
