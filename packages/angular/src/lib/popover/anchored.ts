@@ -1,3 +1,4 @@
+import { Directionality } from '@angular/cdk/bidi';
 import {
   createFlexibleConnectedPositionStrategy,
   createOverlayRef,
@@ -20,6 +21,8 @@ export function anchoredOverlay(
   push = false,
 ): OverlayRef {
   return createOverlayRef(injector, {
+    // As an object, so it is read again each time the overlay opens.
+    direction: injector.get(Directionality),
     positionStrategy: createFlexibleConnectedPositionStrategy(injector, origin)
       .withPositions(positions)
       .withViewportMargin(8)

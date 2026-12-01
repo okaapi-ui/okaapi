@@ -12,6 +12,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { ELEMENT_DIRECTION } from '../popover/direction';
 
 /**
  * Opens a menu from a button, on the Angular CDK: Enter, Space or the down arrow open
@@ -29,6 +30,7 @@ import {
  */
 @Directive({
   selector: '[uiMenuTrigger]',
+  providers: [ELEMENT_DIRECTION],
   hostDirectives: [
     {
       directive: CdkMenuTrigger,
@@ -57,6 +59,7 @@ export class MenuTriggerDirective {
  */
 @Directive({
   selector: '[uiContextMenu]',
+  providers: [ELEMENT_DIRECTION],
   hostDirectives: [
     {
       directive: CdkContextMenuTrigger,
@@ -90,6 +93,7 @@ function openInline(trigger: CdkMenuTrigger): void {
 /** The list of a menu. Put it in the template that `uiMenuTrigger` opens. */
 @Component({
   selector: 'ui-menu',
+  providers: [ELEMENT_DIRECTION],
   hostDirectives: [CdkMenu],
   host: { class: 'ui-menu' },
   template: `<ng-content />`,

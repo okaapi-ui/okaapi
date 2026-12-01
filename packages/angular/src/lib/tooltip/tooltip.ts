@@ -12,6 +12,7 @@ import {
   input,
 } from '@angular/core';
 import { anchoredOverlay } from '../popover/anchored';
+import { ELEMENT_DIRECTION } from '../popover/direction';
 
 /** The floating label itself. Added by `uiTooltip`. */
 @Component({
@@ -35,6 +36,7 @@ export class TooltipPanelComponent {
  */
 @Directive({
   selector: '[uiTooltip]',
+  providers: [ELEMENT_DIRECTION],
   host: {
     '(mouseenter)': 'show()',
     '(mouseleave)': 'hideSoon()',

@@ -17,6 +17,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import type { FormValueControl } from '@angular/forms/signals';
 import type { SelectOption } from '../select/select.component';
 import { UI_LABELS } from '../labels';
+import { ELEMENT_DIRECTION } from '../popover/direction';
 
 let nextId = 0;
 
@@ -37,6 +38,7 @@ let nextId = 0;
   },
   imports: [CdkConnectedOverlay, CdkOverlayOrigin],
   providers: [
+    ELEMENT_DIRECTION,
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => ComboboxComponent),

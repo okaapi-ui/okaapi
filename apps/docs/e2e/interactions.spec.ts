@@ -574,3 +574,27 @@ test('works with: the code of one library, in the framework picked', async ({
   await openDocs(page, 'components/card');
   await expect(page.getByText('Works with', { exact: true })).toHaveCount(0);
 });
+
+// The Angular CDK reads the direction of the page, so each overlay has to read its own.
+for (const [route, trigger] of [
+  ['date-picker', 'ui-date-picker button'],
+  ['menu', '[uimenutrigger], [aria-haspopup="menu"]'],
+  ['combobox', '[role="combobox"]'],
+  ['select', 'ui-select button'],
+  ['phone-field', 'ui-phone-field button'],
+  ['popover', '[aria-haspopup="dialog"]'],
+] as const)
+  test(`${route}: opens right to left in an Arabic part of an English page`, async ({
+    page,
+  }) => {
+    await openDocs(page, `components/${route}`);
+    const button = page.locator('main').locator(trigger).first();
+    await button.evaluate((el) =>
+      el.closest('app-example')?.setAttribute('dir', 'rtl'),
+    );
+    await button.click();
+    await expect(page.locator('.cdk-overlay-pane').first()).toHaveCSS(
+      'direction',
+      'rtl',
+    );
+  });

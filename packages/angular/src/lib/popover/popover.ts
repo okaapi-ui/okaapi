@@ -14,6 +14,7 @@ import {
   type TemplateRef,
 } from '@angular/core';
 import { anchoredOverlay } from './anchored';
+import { ELEMENT_DIRECTION } from './direction';
 
 let nextId = 0;
 
@@ -51,6 +52,7 @@ const FOCUSABLE =
  */
 @Directive({
   selector: '[uiPopoverTrigger]',
+  providers: [ELEMENT_DIRECTION],
   host: {
     'aria-haspopup': 'dialog',
     '[attr.aria-expanded]': 'open()',

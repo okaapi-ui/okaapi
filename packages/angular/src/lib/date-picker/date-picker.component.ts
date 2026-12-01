@@ -27,6 +27,7 @@ import {
 import { IconComponent } from '../icon/icon.component';
 import { anchoredOverlay } from '../popover/anchored';
 import { UI_LABELS } from '../labels';
+import { ELEMENT_DIRECTION } from '../popover/direction';
 
 let nextId = 0;
 
@@ -50,6 +51,7 @@ let nextId = 0;
     '[class.ui-field--invalid]': '!!error()',
   },
   providers: [
+    ELEMENT_DIRECTION,
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => DatePickerComponent),

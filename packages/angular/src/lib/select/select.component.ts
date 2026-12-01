@@ -17,6 +17,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import type { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '../icon/icon.component';
+import { ELEMENT_DIRECTION } from '../popover/direction';
 
 export interface SelectOption<T> {
   value: T;
@@ -45,6 +46,7 @@ let nextId = 0;
     CdkOption,
   ],
   providers: [
+    ELEMENT_DIRECTION,
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => SelectComponent),
