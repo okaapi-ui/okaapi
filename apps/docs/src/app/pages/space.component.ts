@@ -121,7 +121,11 @@ import {
 
       <section class="doc-section">
         <h2 class="ui-heading doc-h2">Radius</h2>
-        <p>Every radius is worked out from <code>--ui-radius</code>.</p>
+        <p>
+          Every radius is worked out from <code>--ui-radius</code>. Set it on
+          <code>:root</code> and the whole scale follows; on a smaller part of
+          the page, set every radius there, as the demo below does.
+        </p>
         <app-token-table label="Radius tokens" [rows]="radiusRows" />
       </section>
 

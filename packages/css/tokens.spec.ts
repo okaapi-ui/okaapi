@@ -1,86 +1,67 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { BUTTON_MIX, CHECKS } from './contrast';
+import { BASE } from './theme';
 
-/** WCAG 2.x relative luminance of a `#rrggbb` colour. */
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5]
-    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a: string, b: string): number {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (light + 0.05) / (dark + 0.05);
-}
-
-/** Reads every `--ui-*: light-dark(#light, #dark)` token from ui.css. */
+/** Reads every `--ui-*: light-dark(#light, #dark)` token on :root in ui.css. */
 const css = readFileSync(join(import.meta.dirname, 'ui.css'), 'utf8');
+const rootStart = css.indexOf(':root {');
+const root = css.slice(rootStart, css.indexOf('\n}', rootStart));
 const tokens = Object.fromEntries(
   [
-    ...css.matchAll(
+    ...root.matchAll(
       /--ui-([\w-]+):\s*light-dark\((#[0-9a-f]{6}),\s*(#[0-9a-f]{6})\)/g,
     ),
   ].map(([, name, light, dark]) => [name, { light, dark }]),
 ) as Record<string, { light: string; dark: string }>;
-
-// Small text needs 7:1; borders, focus rings and large text need 3:1.
-const pairs: [foreground: string, background: string, min: number][] = [
-  ['text', 'bg', 7],
-  ['text', 'surface', 7],
-  ['text-muted', 'surface', 7],
-  ['on-primary', 'primary', 7],
-  ['on-secondary', 'secondary', 7],
-  ['on-danger', 'danger', 7],
-  ['on-highlight', 'highlight', 7],
-  ['danger', 'surface', 7],
-  ['danger', 'danger-soft', 7],
-  ['on-success', 'success', 7],
-  ['success', 'success-soft', 7],
-  ['on-warning', 'warning', 7],
-  ['warning', 'warning-soft', 7],
-  ['text-muted', 'bg', 7],
-  ['primary', 'bg', 7],
-  // Alert and toast: body text on the soft tones.
-  ['text', 'success-soft', 7],
-  ['text', 'warning-soft', 7],
-  ['text', 'danger-soft', 7],
-  ['border', 'surface', 3],
-  ['focus', 'bg', 3],
-  // Graphics: the info icon on its fill, the progress fill on its track, a switch knob.
-  ['primary', 'highlight', 3],
-  ['primary', 'secondary', 3],
-  ['border', 'bg', 3],
-  // Chart lines.
-  ['chart-1', 'surface', 3],
-  ['chart-2', 'surface', 3],
-  ['chart-3', 'surface', 3],
-  ['chart-4', 'surface', 3],
-  ['chart-muted', 'surface', 3],
-  // The number in a heatmap cell.
-  ['chart-on-heat-1', 'chart-heat-1', 7],
-  ['chart-on-heat-2', 'chart-heat-2', 7],
-  ['chart-on-heat-3', 'chart-heat-3', 7],
-  ['chart-on-heat-4', 'chart-heat-4', 7],
-  ['chart-on-heat-5', 'chart-heat-5', 7],
-];
+const theme = (mode: 'light' | 'dark') =>
+  Object.fromEntries(Object.entries(tokens).map(([n, v]) => [n, v[mode]]));
 
 describe('design tokens', () => {
   it('reads every token from ui.css', () => {
     expect(Object.keys(tokens).length).toBeGreaterThanOrEqual(22);
   });
 
-  for (const theme of ['light', 'dark'] as const) {
-    it.each(pairs)(
-      `${theme}: --ui-%s on --ui-%s reaches %d:1`,
-      (fg, bg, min) => {
-        expect(
-          contrast(tokens[fg][theme], tokens[bg][theme]),
-        ).toBeGreaterThanOrEqual(min);
+  // Text 7:1; borders, focus rings and graphics 3:1; buttons in every state (contrast.ts).
+  for (const mode of ['light', 'dark'] as const) {
+    const colours = theme(mode);
+    it.each(CHECKS.map((c) => [c.name, c] as const))(
+      `${mode}: %s`,
+      (_, check) => {
+        expect(check.ratio(colours, mode)).toBeGreaterThanOrEqual(check.min);
       },
     );
   }
+
+  it('the theme builder starts from the colours in ui.css', () => {
+    for (const [name, value] of Object.entries(BASE)) {
+      expect(value, name).toEqual(tokens[name]);
+    }
+  });
+});
+
+describe('button states', () => {
+  it('ui.css mixes the way contrast.ts measures', () => {
+    const pct = (p: number) => `var(--ui-button-shade) ${p * 100}%`;
+    expect(css).toMatch(
+      /\.ui-button--warning \{\s*--ui-button-shade: light-dark\(#000000, #ffffff\);/,
+    );
+    for (const v of ['secondary', 'ghost', 'soft']) {
+      expect(css).toMatch(
+        new RegExp(
+          String.raw`\.ui-button--${v} \{[^}]*--ui-button-shade: light-dark\(var\(--ui-button-fg\), #000000\);`,
+        ),
+      );
+    }
+    expect(css).toContain(pct(BUTTON_MIX.HOVER));
+    expect(css).toContain(pct(BUTTON_MIX.PRESSED));
+    expect(css).toMatch(
+      new RegExp(
+        String.raw`:active::after \{\s*opacity: ${BUTTON_MIX.RIPPLE};`,
+      ),
+    );
+  });
 });
 
 describe('spacing utilities', () => {
@@ -127,7 +108,8 @@ describe('Tailwind theme', () => {
       ...css.matchAll(/^ {2}--ui-([\w-]+):\s*(?:light-dark|#|rgb)/gm),
     ]
       .map(([, name]) => name)
-      .filter((n) => !n.startsWith('shadow'));
+      // button-shade is the button's own, not a theme colour.
+      .filter((n) => !n.startsWith('shadow') && !n.startsWith('button-'));
     expect(colours.length).toBeGreaterThanOrEqual(25);
     for (const n of colours) {
       expect(bridge).toContain(`--color-${n}: var(--ui-${n});`);

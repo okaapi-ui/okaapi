@@ -413,15 +413,18 @@
   cursor: pointer;
   --ui-button-bg: transparent;
   --ui-button-fg: var(--ui-text);
+  /* Hover, pressed and the ripple move the ground towards the shade. Each variant picks a
+     shade that moves away from its text, so the label stays at 7:1 in every state. */
+  --ui-button-shade: var(--ui-button-fg);
   --ui-button-hover: color-mix(
     in srgb,
     var(--ui-button-bg),
-    var(--ui-button-fg) 10%
+    var(--ui-button-shade) 10%
   );
   --ui-button-active: color-mix(
     in srgb,
     var(--ui-button-bg),
-    var(--ui-button-fg) 18%
+    var(--ui-button-shade) 18%
   );
   background: var(--ui-button-bg);
   color: var(--ui-button-fg);
@@ -430,7 +433,7 @@
     border-color var(--ui-duration-fast) var(--ui-ease),
     color var(--ui-duration-fast) var(--ui-ease);
 }
-/* Ripple: a wave of the text colour that grows from the centre while pressed. */
+/* Ripple: a wave of the shade that grows from the centre while pressed. */
 .ui-button::after {
   content: '';
   position: absolute;
@@ -438,7 +441,7 @@
   z-index: -1;
   background: radial-gradient(
     circle,
-    var(--ui-button-fg) 0 50%,
+    var(--ui-button-shade) 0 50%,
     transparent 51%
   );
   opacity: 0;
@@ -458,11 +461,18 @@
 .ui-button:not(:disabled):not([aria-disabled='true']):not(
     [aria-busy='true']
   ):active::after {
-  opacity: 0.14;
+  opacity: 0.08;
   transform: scale(2.5);
   transition:
     transform var(--ui-duration-slow) var(--ui-ease),
     opacity var(--ui-duration-slow) var(--ui-ease);
+}
+/* Filled: white text on a dark fill in light, ink on a light fill in dark. */
+.ui-button--primary,
+.ui-button--danger,
+.ui-button--success,
+.ui-button--warning {
+  --ui-button-shade: light-dark(#000000, #ffffff);
 }
 .ui-button--primary {
   --ui-button-bg: var(--ui-primary);
@@ -471,16 +481,18 @@
 .ui-button--secondary {
   --ui-button-bg: var(--ui-secondary);
   --ui-button-fg: var(--ui-on-secondary);
+  --ui-button-shade: light-dark(var(--ui-button-fg), #000000);
   border-color: var(--ui-border);
 }
 .ui-button--ghost {
   --ui-button-bg: transparent;
   --ui-button-fg: var(--ui-text);
+  --ui-button-shade: light-dark(var(--ui-button-fg), #000000);
   --ui-button-hover: var(--ui-secondary);
   --ui-button-active: color-mix(
     in srgb,
     var(--ui-secondary),
-    var(--ui-text) 10%
+    var(--ui-button-shade) 10%
   );
 }
 .ui-button--danger {
@@ -495,20 +507,28 @@
   --ui-button-bg: var(--ui-warning);
   --ui-button-fg: var(--ui-on-warning);
 }
+/* Outline fills with primary on hover: primary text on any tint of the page would fall under 7:1. */
 .ui-button--outline {
   --ui-button-bg: transparent;
   --ui-button-fg: var(--ui-primary);
-  --ui-button-hover: var(--ui-highlight);
+  --ui-button-shade: light-dark(#000000, #ffffff);
+  --ui-button-hover: var(--ui-primary);
   --ui-button-active: color-mix(
     in srgb,
-    var(--ui-highlight),
-    var(--ui-primary) 15%
+    var(--ui-primary),
+    var(--ui-button-shade) 18%
   );
   border-color: var(--ui-primary);
+}
+.ui-button--outline:not(:disabled):not([aria-disabled='true']):not(
+    [aria-busy='true']
+  ):is(:hover, :active) {
+  color: var(--ui-on-primary);
 }
 .ui-button--soft {
   --ui-button-bg: var(--ui-highlight);
   --ui-button-fg: var(--ui-on-highlight);
+  --ui-button-shade: light-dark(var(--ui-button-fg), #000000);
 }
 .ui-button--link {
   --ui-button-bg: transparent;
@@ -3912,6 +3932,7 @@ select.ui-phone-field__flag--world,
 .ui-toggle[aria-pressed='true'] {
   --ui-button-bg: var(--ui-highlight);
   --ui-button-fg: var(--ui-on-highlight);
+  --ui-button-shade: light-dark(var(--ui-button-fg), #000000);
   border-color: var(--ui-primary);
   box-shadow: inset 0 0 0 1px var(--ui-primary);
 }

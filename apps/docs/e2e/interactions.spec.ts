@@ -423,14 +423,16 @@ test('theme builder: preview updates and exports CSS', async ({ page }) => {
   await openDocs(page, 'foundations/theme');
   const input = page.getByRole('textbox', { name: 'Or type a hex' });
   const css = page.locator('.doc-code pre code');
-  const original = await css.textContent();
+  // The kit as it ships needs no theme file, so there is no CSS until something changes.
+  const nothing = page.getByText('Nothing changed yet.');
+  await expect(nothing).toBeVisible();
 
   await input.fill('not-a-colour');
   await expect(input).toHaveAttribute('aria-invalid', 'true');
-  await expect(css).toHaveText(original ?? '');
+  await expect(nothing).toBeVisible();
 
   await input.fill('#0f766e');
-  await expect(css).not.toHaveText(original ?? '');
+  await expect(css).toContainText('--ui-');
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download theme.css' }).click();
   const file = await download;

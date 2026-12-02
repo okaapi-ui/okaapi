@@ -16,6 +16,8 @@
     "paths": {
       "@okaapi-ui/angular": ["./packages/angular/src/index.ts"],
       "@okaapi-ui/angular/charts": ["./packages/angular/charts/src/index.ts"],
+      "@okaapi-ui/css/contrast": ["./packages/css/contrast.ts"],
+      "@okaapi-ui/css/theme": ["./packages/css/theme.ts"],
       "@okaapi-ui/icons": ["./packages/icons/src/index.ts"],
       "@okaapi-ui/react": ["./packages/react/src/index.ts"],
       "@okaapi-ui/react/charts": ["./packages/react/src/charts.ts"],

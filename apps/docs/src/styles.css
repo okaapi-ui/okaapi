@@ -670,6 +670,214 @@ ol.doc-list {
 .doc-flat {
   margin: 0;
 }
+/* Theme builder: the rules first, then a panel of settings beside the live preview. */
+.doc-rules {
+  padding: var(--ui-space-6);
+  border: 2px solid var(--ui-primary);
+  border-radius: var(--ui-radius-xl);
+  background: var(--ui-surface);
+}
+.doc-rules__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+}
+.doc-rules__list {
+  margin: 0;
+  list-style: decimal;
+  padding-inline-start: var(--ui-space-8);
+}
+.doc-rules__list > li {
+  padding-inline-start: var(--ui-space-2);
+}
+.doc-rules__list > li + li {
+  margin-block-start: var(--ui-space-4);
+}
+.doc-rules__why {
+  display: block;
+  margin-block-start: var(--ui-space-1);
+  font: var(--ui-body-md);
+  color: var(--ui-text-muted);
+}
+.doc-rules__list > li::marker {
+  font: var(--ui-head-xs);
+  color: var(--ui-primary);
+}
+/* Side by side only when the panel and the preview both fit. A container query, not a media
+   query, so larger text (200%) stacks them instead of squeezing the preview to nothing. */
+.doc-builder-area {
+  container-type: inline-size;
+}
+.doc-builder {
+  display: grid;
+  gap: var(--ui-space-6);
+  align-items: start;
+}
+@container (width >= 44rem) {
+  .doc-builder {
+    grid-template-columns: 24rem minmax(0, 1fr);
+  }
+  .doc-builder__panel {
+    position: sticky;
+    inset-block-start: calc(var(--doc-header-height) + var(--ui-space-4));
+    max-block-size: calc(100dvh - var(--doc-header-height) - var(--ui-space-8));
+    overflow-y: auto;
+  }
+}
+.doc-builder__panel {
+  display: grid;
+  padding: var(--ui-space-4);
+  border: 1px solid var(--ui-divider);
+  border-radius: var(--ui-radius-xl);
+  background: var(--ui-surface);
+}
+/* The settings, one tab at a time; each tab names the rule it follows. */
+.doc-builder__tab {
+  display: grid;
+  gap: var(--ui-space-4);
+  padding-block-start: var(--ui-space-4);
+}
+.doc-builder__tab > * {
+  margin: 0;
+}
+.doc-builder__note {
+  font: var(--ui-body-sm);
+  color: var(--ui-text-muted);
+}
+.doc-builder__subhead {
+  margin: 0;
+  font-weight: 700;
+}
+/* Your colour, and the one buttons and links use, with "Aa" in its real text colour. */
+.doc-result {
+  display: grid;
+  gap: var(--ui-space-3);
+}
+.doc-result__row {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ui-space-2);
+}
+.doc-result__row > p {
+  margin: 0;
+  font: var(--ui-body-sm);
+}
+.doc-result__swatch {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  font-weight: 700;
+}
+.doc-builder__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+}
+.doc-builder__vision {
+  inline-size: min(100%, 14rem);
+}
+.doc-builder__hex {
+  inline-size: 9rem;
+}
+.doc-builder__number {
+  inline-size: 7rem;
+}
+.doc-builder__range {
+  inline-size: 100%;
+  min-block-size: var(--ui-control-height);
+  accent-color: var(--ui-primary);
+}
+.doc-builder__range:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+.doc-builder__actions {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--ui-space-4));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin: var(--ui-space-6) calc(-1 * var(--ui-space-4))
+    calc(-1 * var(--ui-space-4));
+  padding: var(--ui-space-4);
+  background: var(--ui-surface);
+}
+.doc-builder__preview {
+  display: grid;
+  gap: var(--ui-space-4);
+  min-inline-size: 0;
+}
+.doc-builder__vision {
+  flex-wrap: wrap;
+}
+.doc-vision-filters {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+/* The theme preview: one card holding only what the settings change. */
+.doc-sample {
+  display: grid;
+  gap: var(--ui-space-4);
+  box-shadow: var(--ui-shadow);
+}
+.doc-sample > * {
+  margin: 0;
+}
+.doc-sample__muted {
+  color: var(--ui-text-muted);
+}
+/* The field drawn with the focus ring on, so its width and gap can be seen. */
+.doc-sample__focus {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+}
+/* A fold that looks like one: link colour, an arrow that turns when it opens. */
+.doc-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-block-size: var(--ui-control-height);
+  color: var(--ui-primary);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.doc-details > summary::-webkit-details-marker {
+  display: none;
+}
+.doc-details > summary::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--ui-duration-fast) var(--ui-ease);
+}
+[dir='rtl'] .doc-details > summary::before {
+  transform: rotate(45deg);
+}
+.doc-details[open] > summary::before {
+  transform: rotate(45deg);
+}
+.doc-details > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.doc-details > summary:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus);
+  outline-offset: var(--ui-focus-offset);
+  border-radius: var(--ui-radius-sm);
+}
 .doc-wide {
   inline-size: 100%;
 }
