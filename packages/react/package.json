@@ -4,7 +4,7 @@
   "description": "Accessible React 19 components for the Okaapi design system, built on React Aria and right to left ready. Forms, overlays, navigation, data table, calendar and more, styled by @okaapi-ui/css.",
   "license": "MIT",
   "author": "Okaapi contributors",
-  "homepage": "https://okaapi-ui.github.io/okaapi/",
+  "homepage": "https://okaapi.dev/",
   "bugs": {
     "url": "https://github.com/okaapi-ui/okaapi/issues"
   },

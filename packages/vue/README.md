@@ -7,7 +7,7 @@
 
 Accessible Vue 3.5 components for the Okaapi design system, right to left ready: the same 76 components, names and options as `@okaapi-ui/angular` and `@okaapi-ui/react`, styled by [`@okaapi-ui/css`](../css). Overlays, menus, dates and trees run on [Reka UI](https://reka-ui.com).
 
-Accessibility comes first: tested on every push, with the keys and what screen readers hear on every component page. See the [accessibility statement](https://okaapi-ui.github.io/okaapi/accessibility).
+Accessibility comes first: tested on every push, with the keys and what screen readers hear on every component page. See the [accessibility statement](https://okaapi.dev/accessibility).
 
 ```shell
 pnpm add @okaapi-ui/vue @okaapi-ui/css vue
@@ -37,6 +37,6 @@ const email = ref('');
 
 Values bind with `v-model` (and `v-model:open`, `v-model:page`, `v-model:selected` for a second value), callbacks are events (`@dismiss`, `@run`), and content goes in slots (`#actions`, `#trigger`). Wrap the app in `<ToastProvider>` to use `useToast()`; `useAlertDialog()` gives `alert()` and `confirm()` as promises. Set `dir` and `lang` on `<html>`: direction, arrow keys, dates and numbers follow them, live. For a part of the page in another language, wrap it in Reka's `ConfigProvider`.
 
-Every component, with live examples and its Vue code: [okaapi-ui.github.io/okaapi](https://okaapi-ui.github.io/okaapi/).
+Every component, with live examples and its Vue code: [okaapi.dev](https://okaapi.dev/).
 
 [Docs and source](https://github.com/okaapi-ui/okaapi). MIT licence.

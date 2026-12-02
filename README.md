@@ -8,10 +8,10 @@
 Okaapi (أوكابي, "okapi") is an open-source, accessibility-first design system, in Arabic and English from the start, for Angular, React, Vue and plain HTML.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/okaapi-ui/okaapi/ci.yml?branch=main&label=CI)](https://github.com/okaapi-ui/okaapi/actions/workflows/ci.yml)
-[![WCAG 2.2 A and AA: 38 of 55 supported](https://img.shields.io/badge/WCAG_2.2_A%2FAA-38_of_55_supported-0047cc)](https://okaapi-ui.github.io/okaapi/accessibility/conformance/)
+[![WCAG 2.2 A and AA: 38 of 55 supported](https://img.shields.io/badge/WCAG_2.2_A%2FAA-38_of_55_supported-0047cc)](https://okaapi.dev/accessibility/conformance/)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-0047cc)](LICENSE)
 
-**[Read the docs](https://okaapi-ui.github.io/okaapi/)** ([setup guide](https://okaapi-ui.github.io/okaapi/getting-started)): every component live, with the code for your framework.
+**[Read the docs](https://okaapi.dev/)** ([setup guide](https://okaapi.dev/getting-started)): every component live, with the code for your framework.
 
 | Package                                                                                                                                                                                                                                                                                           | What it is                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
@@ -23,7 +23,7 @@ Okaapi (أوكابي, "okapi") is an open-source, accessibility-first design sys
 
 ## Accessibility first
 
-Of the 55 WCAG 2.2 criteria at levels A and AA, the components support 38. 10 depend on your app, and 7 do not apply. The [conformance report](https://okaapi-ui.github.io/okaapi/accessibility/conformance) goes through them one by one.
+Of the 55 WCAG 2.2 criteria at levels A and AA, the components support 38. 10 depend on your app, and 7 do not apply. The [conformance report](https://okaapi.dev/accessibility/conformance) goes through them one by one.
 
 | What we support                      | What we don't, yet                        |
 | ------------------------------------ | ----------------------------------------- |
@@ -40,7 +40,7 @@ Of the 55 WCAG 2.2 criteria at levels A and AA, the components support 38. 10 de
 - **Keyboard tested** in Chromium, Firefox and WebKit, left to right and right to left.
 - **Tested under pressure.** Every page is loaded with text at 200%, with the WCAG text spacing override and at 320 pixels wide. The main controls are checked in Windows high contrast.
 - **Measured contrast.** A unit test reads `ui.css` and fails if any text pair falls under 7:1, or any border or focus ring under 3:1, in either theme.
-- **Written down.** Every component page lists its keys and what screen readers hear. The [accessibility statement](https://okaapi-ui.github.io/okaapi/accessibility) says how we check, and what is not done yet.
+- **Written down.** Every component page lists its keys and what screen readers hear. The [accessibility statement](https://okaapi.dev/accessibility) says how we check, and what is not done yet.
 
 ## Components
 
@@ -134,7 +134,7 @@ import { Button, TextField } from '@okaapi-ui/vue';
 
 The Vue package ships every component, on Reka UI where Angular uses the CDK and React uses React Aria.
 
-A client re-brands by overriding `--ui-primary`, `--ui-focus`, `--ui-highlight` and their `--ui-on-*` pairs on `:root`; Tailwind classes and kit components follow. The [theme builder](https://okaapi-ui.github.io/okaapi/foundations/theme) makes those values from one brand colour and checks every pair.
+A client re-brands by overriding `--ui-primary`, `--ui-focus`, `--ui-highlight` and their `--ui-on-*` pairs on `:root`; Tailwind classes and kit components follow. The [theme builder](https://okaapi.dev/foundations/theme) makes those values from one brand colour and checks every pair.
 
 ## Work on it
 

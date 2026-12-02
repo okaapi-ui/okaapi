@@ -4,7 +4,7 @@
   "description": "Icons for the Okaapi design system: 24 px stroke SVGs as data, as CSS classes (<i class=\"ui-icon ui-icon-search\">) and as the icon components of @okaapi-ui/angular and @okaapi-ui/react. Right to left ready.",
   "license": "MIT",
   "author": "Okaapi contributors",
-  "homepage": "https://okaapi-ui.github.io/okaapi/",
+  "homepage": "https://okaapi.dev/",
   "bugs": {
     "url": "https://github.com/okaapi-ui/okaapi/issues"
   },

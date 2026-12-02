@@ -35,9 +35,9 @@ jobs:
       - run: node tools/release-check.mjs
       - run: pnpm llms --check
       - run: pnpm nx run-many -t lint test build
-      # The docs site lives under /okaapi/ on Pages, every page as its own HTML; 404.html (the empty
+      # The docs site is served at the root of okaapi.dev (GitHub Pages), every page as its own HTML; 404.html (the empty
       # shell) is for addresses that do not exist.
-      - run: pnpm nx build docs --base-href=/okaapi/ --skip-nx-cache
+      - run: pnpm nx build docs --base-href=/ --skip-nx-cache
       - run: cp dist/apps/docs/browser/index.csr.html dist/apps/docs/browser/404.html
       - uses: actions/upload-artifact@v6
         with:

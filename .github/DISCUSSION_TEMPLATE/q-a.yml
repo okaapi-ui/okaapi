@@ -1,28 +1,28 @@
-title: "[Q&A] "
+title: '[Q&A] '
 labels: []
 body:
   - type: markdown
     attributes:
       value: |
-        Before asking, the answer may already be in the [docs](https://okaapi-ui.github.io/okaapi/) or the [setup guide](https://okaapi-ui.github.io/okaapi/getting-started/).
+        Before asking, the answer may already be in the [docs](https://okaapi.dev/) or the [setup guide](https://okaapi.dev/getting-started/).
         Found a bug? Please [open an issue](https://github.com/okaapi-ui/okaapi/issues/new) instead.
   - type: dropdown
     id: package
     attributes:
       label: Package
       options:
-        - "@okaapi-ui/angular"
-        - "@okaapi-ui/react"
-        - "@okaapi-ui/vue"
-        - "@okaapi-ui/css"
-        - "@okaapi-ui/icons"
+        - '@okaapi-ui/angular'
+        - '@okaapi-ui/react'
+        - '@okaapi-ui/vue'
+        - '@okaapi-ui/css'
+        - '@okaapi-ui/icons'
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Package version
-      placeholder: "0.1.0"
+      placeholder: '0.1.0'
     validations:
       required: true
   - type: textarea

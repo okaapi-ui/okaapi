@@ -5,9 +5,9 @@
 
 # @okaapi-ui/react
 
-Accessible React 19 components in the Okaapi design system, right to left ready: 76 components, from button, text field and date picker to data table, dialog and app shell. Built on React Aria; styles come from [`@okaapi-ui/css`](../css). See [every component](https://okaapi-ui.github.io/okaapi/) with its code.
+Accessible React 19 components in the Okaapi design system, right to left ready: 76 components, from button, text field and date picker to data table, dialog and app shell. Built on React Aria; styles come from [`@okaapi-ui/css`](../css). See [every component](https://okaapi.dev/) with its code.
 
-Accessibility comes first: tested on every push, with the keys and what screen readers hear on every component page. See the [accessibility statement](https://okaapi-ui.github.io/okaapi/accessibility).
+Accessibility comes first: tested on every push, with the keys and what screen readers hear on every component page. See the [accessibility statement](https://okaapi.dev/accessibility).
 
 ```shell
 pnpm add @okaapi-ui/react @okaapi-ui/css
@@ -79,4 +79,4 @@ function CheckoutForm() {
 
 Validation rules and translated messages belong to the application. Controlled components expose `onBlur` and a ref to their focusable element for touched-state and focus-on-error behavior.
 
-[Docs](https://okaapi-ui.github.io/okaapi/) · [Source](https://github.com/okaapi-ui/okaapi). MIT licence.
+[Docs](https://okaapi.dev/) · [Source](https://github.com/okaapi-ui/okaapi). MIT licence.

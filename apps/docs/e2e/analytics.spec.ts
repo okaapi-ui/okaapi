@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 import { asksFirst } from '../src/app/shared/europe';
 
-const ORIGIN = 'https://okaapi-ui.github.io';
+const ORIGIN = 'https://okaapi.dev';
 interface Sent {
   name: string;
   params: Record<string, string | number>;

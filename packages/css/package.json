@@ -4,7 +4,7 @@
   "description": "Accessibility-first design system in plain CSS: brand fonts, light and dark tokens with measured contrast, and the Okaapi component styles. Works in any stack.",
   "license": "MIT",
   "author": "Okaapi contributors",
-  "homepage": "https://okaapi-ui.github.io/okaapi/",
+  "homepage": "https://okaapi.dev/",
   "bugs": {
     "url": "https://github.com/okaapi-ui/okaapi/issues"
   },
