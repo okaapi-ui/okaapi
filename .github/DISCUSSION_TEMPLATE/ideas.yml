@@ -1,0 +1,24 @@
+title: "[Idea] "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need?
+      description: The screen or task you are building, and what Okaapi is missing for it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How you would like it to work
+      description: A component name, options, or a link to a similar component elsewhere.
+  - type: checkboxes
+    id: frameworks
+    attributes:
+      label: Which frameworks do you use?
+      options:
+        - label: Angular
+        - label: React
+        - label: Vue
+        - label: Plain HTML / CSS
