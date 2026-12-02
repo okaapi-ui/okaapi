@@ -300,6 +300,24 @@ import { openDocs } from './docs';
       await expect.poll(day).toBe(next.toISOString().slice(0, 10));
     });
 
+    test('right to left: a chart starts on its first month, the arrows move the way they point', async ({
+      page,
+    }) => {
+      await openDocs(page, 'components/bar-chart', { framework });
+      const chart = page.locator('[dir="rtl"] svg[tabindex="0"]').first();
+      const tip = page.locator('[dir="rtl"] .ui-chart__tooltip').first();
+      await chart.focus();
+      await expect(tip).toContainText('يناير');
+      await page.keyboard.press('ArrowLeft');
+      await expect(tip).toContainText('فبراير');
+      await page.keyboard.press('ArrowRight');
+      await expect(tip).toContainText('يناير');
+      await page.keyboard.press('End');
+      await expect(tip).toContainText('يونيو');
+      await page.keyboard.press('Home');
+      await expect(tip).toContainText('يناير');
+    });
+
     test('select: typing a letter jumps to the option', async ({ page }) => {
       await openDocs(page, 'components/select', { framework });
       const trigger = page.getByRole('button', { name: /City/ }).first();

@@ -3,6 +3,7 @@
 import { Chart } from '@tanstack/charts/react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useLocale } from 'react-aria-components';
+import { rtlArrows } from './chart-shared.js';
 import type { ChartModel, LegendItem } from './chart-shared.js';
 import { cx } from './class-names.js';
 import { useUiLabels } from './labels.js';
@@ -253,6 +254,7 @@ export function ChartFrame<T extends object>({
       )}
       dir={props.dir}
       aria-busy={loading || undefined}
+      onKeyDownCapture={(event) => rtlArrows(event.nativeEvent, model.definition)}
     >
       {model.patterns.length > 0 && (
         <svg className="ui-chart__patterns" aria-hidden="true">

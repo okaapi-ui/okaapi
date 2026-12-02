@@ -21,6 +21,7 @@ import {
   curveOf,
   DASH,
   FOCUS_RING,
+  xFocus,
   GRID,
   MUTED,
   paint,
@@ -463,7 +464,7 @@ export function buildLineChart(options: LineChartOptions): ChartModel {
         },
       },
     },
-    focus: 'group-x',
+    focus: xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: tooltipOf(rtl, (group) => ({
       title: group[0] ? fullX(group[0].x) : '',

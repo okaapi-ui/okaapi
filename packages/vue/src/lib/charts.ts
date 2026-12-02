@@ -33,6 +33,7 @@ import type {
   LegendItem,
   LineCurve,
 } from './chart-shared.js';
+import { rtlArrows } from './chart-shared.js';
 import { useUiLabels } from './labels.js';
 import {
   buildLineChart,
@@ -409,6 +410,8 @@ function renderFrame(
         class: ['ui-chart', model.value.sparkline && 'ui-chart--sparkline'],
         dir: props.dir,
         'aria-busy': props.loading ? 'true' : undefined,
+        onKeydownCapture: (event: KeyboardEvent) =>
+          rtlArrows(event, model.value.definition),
       },
       [
         model.value.patterns.length ? patterns() : null,

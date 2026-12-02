@@ -12,6 +12,7 @@ import {
   BASELINE,
   curveOf,
   FOCUS_RING,
+  xFocus,
   GRID,
   NOTE,
   paint,
@@ -195,7 +196,7 @@ export function buildAreaChart(options: AreaChartOptions): ChartModel {
         },
       },
     },
-    focus: 'group-x',
+    focus: xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: tooltipOf(rtl, (points) => ({
       title: points[0] ? fullX(points[0].x) : '',

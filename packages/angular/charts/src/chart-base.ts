@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { UI_LABELS } from '@okaapi-ui/angular';
 import type { ChartPoint } from '@tanstack/charts';
+import { rtlArrows } from './chart-shared';
 import type { ChartModel, ChartSeries, ChartX } from './chart-shared';
 
 let nextId = 0;
@@ -215,6 +216,11 @@ export abstract class ChartBase<T extends object> {
   );
 
   constructor() {
+    this.element.addEventListener(
+      'keydown',
+      (event) => rtlArrows(event, this.model().definition),
+      true,
+    );
     afterRenderEffect(() => {
       this.frameOptions();
       this.pageRtl.set(getComputedStyle(this.element).direction === 'rtl');

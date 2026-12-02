@@ -18,6 +18,7 @@ import {
   axisName,
   BASELINE,
   FOCUS_RING,
+  xFocus,
   GRID,
   NOTE,
   paint,
@@ -286,7 +287,7 @@ export function buildBarChart(options: BarChartOptions): ChartModel {
           x: { ...bands, reverse: rtl },
           y: { ...value, side: reading },
         },
-    focus: horizontal ? 'group-y' : 'group-x',
+    focus: horizontal ? 'group-y' : xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: tooltipOf(rtl, (points) => ({
       title: points[0] ? fullX(names.get(String(points[0].x)) ?? '') : '',

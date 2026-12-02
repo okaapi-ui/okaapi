@@ -10,6 +10,7 @@ import {
   axisName,
   BASELINE,
   FOCUS_RING,
+  xFocus,
   GRID,
   readNumber,
   SURFACE,
@@ -219,7 +220,7 @@ export function buildBoxChart(options: BoxChartOptions): ChartModel {
         },
       },
     },
-    focus: 'group-x',
+    focus: xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: {
       ...tooltipOf(rtl, () => ({ rows: [] })),

@@ -20,6 +20,7 @@ import {
   curveOf,
   DASH,
   FOCUS_RING,
+  xFocus,
   GRID,
   NOTE,
   paint,
@@ -253,7 +254,7 @@ export function buildComboChart(options: ComboChartOptions): ChartModel {
         },
       },
     },
-    focus: 'group-x',
+    focus: xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: tooltipOf(rtl, (points) => ({
       title: points[0] ? fullX(names.get(String(points[0].x)) ?? '') : '',

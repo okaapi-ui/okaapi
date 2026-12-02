@@ -10,6 +10,7 @@ import {
   axisName,
   BASELINE,
   FOCUS_RING,
+  xFocus,
   GRID,
   MUTED,
   NOTE,
@@ -198,7 +199,7 @@ export function buildWaterfallChart(
       },
     },
     focusRing: FOCUS_RING,
-    focus: 'group-x',
+    focus: xFocus(rtl),
     tooltip: {
       ...tooltipOf(rtl, () => ({ rows: [] })),
       content: (points: readonly { datum: Step }[]) => {

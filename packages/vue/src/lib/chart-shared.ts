@@ -3,6 +3,7 @@
 // This file is the same in @okaapi-ui/angular/charts, /react and /vue (tools/api-parity.mjs
 // checks it); each package wraps it in its own components.
 import type { ChartCurve, DomChartDefinition } from '@tanstack/charts';
+import { focusGroupX } from '@tanstack/charts/focus';
 import { tooltip } from '@tanstack/charts/tooltip';
 
 export type ChartX = string | number | Date;
@@ -163,6 +164,33 @@ export const TICK_LABELS = { fontSize: 14, opacity: 1 };
 export const GRID = { stroke: 'var(--ui-divider)', strokeOpacity: 1 };
 export const BASELINE = { stroke: 'var(--ui-border)', strokeOpacity: 1 };
 export const FOCUS_RING = { radius: 6, strokeWidth: 3, fill: SURFACE };
+
+/** Right to left, the keyboard starts on the first value, at the right edge, and Home and End
+ * follow it. The order runs right to left, so the frame swaps the arrows (rtlArrows) to keep each
+ * one moving the way it points. */
+export const focusGroupXRtl: typeof focusGroupX = {
+  ...focusGroupX,
+  navigation: (points) => focusGroupX.navigation(points).reverse(),
+};
+export const xFocus = (rtl: boolean) => (rtl ? focusGroupXRtl : 'group-x');
+
+const SWAPPED: Record<string, string> = {
+  ArrowLeft: 'ArrowRight',
+  ArrowRight: 'ArrowLeft',
+};
+/** Keydown around a chart, in the capture phase: see focusGroupXRtl. */
+export function rtlArrows(
+  event: KeyboardEvent,
+  definition: { focus?: unknown },
+): void {
+  const key = SWAPPED[event.key];
+  if (!key || !event.isTrusted || definition.focus !== focusGroupXRtl) return;
+  event.stopPropagation();
+  event.preventDefault();
+  event.target?.dispatchEvent(
+    new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+  );
+}
 /** Text on a chart: readable size, full contrast. */
 export const NOTE = { fill: TEXT, fontSize: 14 } as const;
 

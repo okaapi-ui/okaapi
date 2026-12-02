@@ -18,6 +18,7 @@ import {
   axisName,
   BASELINE,
   FOCUS_RING,
+  xFocus,
   GRID,
   NOTE,
   readAxis,
@@ -235,7 +236,7 @@ export function buildCandlestickChart(
         },
       },
     },
-    focus: 'group-x',
+    focus: xFocus(rtl),
     focusRing: FOCUS_RING,
     tooltip: {
       ...tooltipOf(rtl, () => ({ rows: [] })),
