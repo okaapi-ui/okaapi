@@ -1,3 +1,13 @@
+## 0.3.0 (2026-12-04)
+
+### 🚀 Features
+
+- ✨ theme builder with fixed rules ([d2bae0b](https://github.com/okaapi-ui/okaapi/commit/d2bae0b))
+
+### ❤️ Thank You
+
+- Hatem
+
 ## 0.2.0 (2026-12-01)
 
 ### 🚀 Features

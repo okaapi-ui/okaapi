@@ -1,3 +1,19 @@
+## 0.3.0 (2026-12-04)
+
+### 🩹 Fixes
+
+- 🐛 right to left, the chart keyboard starts on the first value ([ff29945](https://github.com/okaapi-ui/okaapi/commit/ff29945))
+- 🐛 Angular overlays follow the direction of the element that opens them ([14d2bbf](https://github.com/okaapi-ui/okaapi/commit/14d2bbf))
+
+### 🧱 Updated Dependencies
+
+- Updated css to 0.3.0
+- Updated icons to 0.3.0
+
+### ❤️ Thank You
+
+- Hatem
+
 ## 0.2.0 (2026-12-01)
 
 ### 🚀 Features
