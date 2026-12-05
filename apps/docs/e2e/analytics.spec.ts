@@ -350,3 +350,21 @@ for (const theme of ['light', 'dark'])
     await expect(page.getByText('Was this page helpful?')).toBeVisible();
     await check('.doc-feedback');
   });
+
+test('the About window: opened, its language and the chapters read', async ({
+  page,
+  open,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open('components/button');
+  await accept(page);
+  await page.getByRole('button', { name: 'Hatem Ahmad' }).click();
+  const about = page.getByRole('dialog', { name: 'About Okaapi' });
+  await about.getByRole('button', { name: 'Next: Why an okapi?' }).click();
+  await about.getByRole('button', { name: /عربي/ }).click();
+  const items = async (name: string) =>
+    (await sent(page, name)).map((e) => e.params['item']);
+  expect(await sent(page, 'about_open')).toHaveLength(1);
+  await expect.poll(() => items('about_chapter')).toEqual(['Why an okapi?']);
+  await expect.poll(() => items('about_language')).toEqual(['ar']);
+});

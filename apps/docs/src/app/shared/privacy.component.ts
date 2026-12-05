@@ -55,6 +55,10 @@ import { Analytics } from './analytics';
         links you follow and the files you download;
       </li>
       <li>
+        whether you open the About window, and the language and chapters you
+        read there;
+      </li>
+      <li>
         what you search for here. A search with an email address or a long
         number in it is not sent;
       </li>
@@ -113,6 +117,7 @@ import { Analytics } from './analytics';
           إطار العمل الذي تختاره، والكود الذي تنسخه، والأمثلة التي تجرّبها،
           والروابط التي تتبعها، والملفات التي تنزّلها؛
         </li>
+        <li>هل تفتح نافذة «عن أوكابي»، واللغة والأقسام التي تقرؤها فيها؛</li>
         <li>ما تبحث عنه هنا. ولا يُرسَل بحث فيه بريد إلكتروني أو رقم طويل؛</li>
         <li>إجابتك عن سؤال «Was this page helpful?»؛</li>
         <li>

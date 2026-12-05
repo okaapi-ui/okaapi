@@ -50,7 +50,7 @@ import { PageComponent } from '../shared/page.component';
           mainId="demo-main-ar"
           [landmarks]="false"
         >
-          <a uiShellBrand class="ui-shell__brand" href="#top">إنيجما</a>
+          <a uiShellBrand class="ui-shell__brand" href="#top">أوكابي</a>
           <ui-nav uiShellSidebar label="المتجر">
             <ul>
               <li><a href="#orders" aria-current="page">الطلبات</a></li>
