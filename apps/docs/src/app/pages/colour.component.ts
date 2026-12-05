@@ -188,6 +188,7 @@ function contrast(a: string, b: string): number {
               #primaryButton
               class="ui-button ui-button--primary"
               type="button"
+              style="transition: none"
             >
               Pay EGP 450
             </button>
@@ -258,6 +259,7 @@ export class ColourComponent {
         }),
       );
     });
+    // The measured button has no transition: mid-fade, its computed colour is still the old one.
     afterRenderEffect(() => {
       this.primary();
       const style = getComputedStyle(this.primaryButton().nativeElement);
