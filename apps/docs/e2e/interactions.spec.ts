@@ -618,3 +618,16 @@ for (const [route, trigger] of [
       'rtl',
     );
   });
+
+test('colour: the ratio follows the lightness, with motion on', async ({
+  page,
+}) => {
+  // The rest of the suite reduces motion, which hid a ratio read mid-transition.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('foundations/colour/', { waitUntil: 'networkidle' });
+  const light = page.getByRole('slider', { name: 'Lightness' });
+  await light.fill('62');
+  await expect(page.getByText(/62%\): [\d.]+:1, fails 7:1/)).toBeVisible();
+  await light.fill('30');
+  await expect(page.getByText(/30%\): [\d.]+:1, passes 7:1/)).toBeVisible();
+});
