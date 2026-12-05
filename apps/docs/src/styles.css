@@ -14,6 +14,7 @@
 /* The header is one row on wide screens; the side bar sticks just under it. */
 :root {
   --doc-header-height: 5rem;
+  --doc-footer-height: calc(var(--ui-control-height) + 1px);
   /* Keyboard focus and anchor jumps land below the sticky header, not under it. */
   scroll-padding-block-start: var(--doc-header-height);
 }
@@ -98,8 +99,8 @@
   block-size: 2.75rem;
   inline-size: auto;
 }
-/* Narrow phones: crop the banner to the mark (85 of its 136 units of height). */
-@media (max-width: 24rem) {
+/* Phones: crop the banner to the mark (85 of its 136 units of height). Wider than this it squeezes the header. */
+@media (max-width: 27.5rem) {
   .doc-brand .doc-logo {
     inline-size: calc(2.75rem * 85 / 136);
   }
@@ -112,7 +113,7 @@
   font-size: var(--ui-text-lg);
   font-weight: 600;
 }
-@media (max-width: 30rem) {
+@media (max-width: 32rem) {
   .doc-brand__ar {
     display: none;
   }
@@ -451,6 +452,19 @@
   }
   .doc-main {
     padding-inline: var(--ui-space-4);
+  }
+}
+/* The narrowest desktop header: no room for the shortcut hint beside the GitHub button. */
+@media (80rem <= width < 86rem) {
+  .doc-search-trigger__shortcut {
+    display: none;
+  }
+}
+/* Narrow phones: tighter, so the settings chip is not squeezed. */
+@media (width <= 24rem) {
+  .doc-header {
+    gap: var(--ui-space-1);
+    padding-inline: var(--ui-space-2);
   }
 }
 
@@ -1641,6 +1655,69 @@ ol.doc-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* The home page is one screen: on short windows the hero gives up size instead of scrolling. */
+.doc-home__hero {
+  gap: clamp(0.5rem, 2dvh, 3rem);
+  min-block-size: calc(
+    100dvh - var(--doc-header-height) - var(--doc-footer-height)
+  );
+  padding-block: clamp(0.5rem, 2.5dvh, 2.5rem);
+}
+.doc-home__intro {
+  gap: clamp(0.5rem, 2.2dvh, 1.5rem);
+}
+.doc-home__title {
+  font-size: clamp(2rem, min(5.2vw, 9.5dvh), 4.75rem);
+}
+.doc-home__counts {
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  margin-block-start: 0;
+}
+.doc-ripple__stage {
+  inline-size: min(
+    100%,
+    44rem,
+    100dvh - var(--doc-header-height) - var(--doc-footer-height) - 4rem
+  );
+}
+/* Two columns: the fan's square has empty floor above and below, so it may run past the padding. */
+@media (width >= 64rem) {
+  .doc-ripple {
+    margin-block: -3rem;
+  }
+  .doc-ripple__stage {
+    inline-size: min(
+      100%,
+      44rem,
+      100dvh - var(--doc-header-height) - var(--doc-footer-height) + 3rem
+    );
+  }
+}
+/* One column: the fan takes what the text leaves. */
+@media (width < 64rem) {
+  .doc-ripple__stage {
+    inline-size: min(100%, 44rem, max(7.5rem, 100dvh - 37rem));
+  }
+  .doc-fan__caption {
+    margin-block-start: -1rem;
+  }
+}
+@media (max-width: 40rem) {
+  .doc-home__hero {
+    align-content: start;
+  }
+  .doc-home__lead {
+    font: var(--ui-body);
+  }
+  .doc-home__actions {
+    gap: var(--ui-space-2);
+  }
+  .doc-home__actions .ui-button {
+    padding-inline: var(--ui-space-3);
+    font-size: var(--ui-text-sm);
+  }
+}
 
 /* Token tables: a live sample of each token in the last column. */
 .doc-token__cell {
@@ -2041,7 +2118,9 @@ ol.doc-list {
   display: none;
 }
 @media (min-width: 84rem) {
-  .doc-main:has(.doc-toc) {
+  /* Keyed to the page, not the list: the list is built in the browser, and waiting for it
+     narrowed the page after load (layout shift). Every docs page has two or more sections. */
+  .doc-main:has(.doc-page) {
     padding-inline-end: 17rem;
   }
   .doc-toc {
@@ -2320,4 +2399,361 @@ ol.doc-list {
   position: static;
   margin-block-end: 0;
   border-block-end: 0;
+}
+
+/* Who built it, at the foot of every page. */
+.doc-footer {
+  box-sizing: border-box;
+  block-size: var(--doc-footer-height);
+  padding-inline: var(--ui-space-4);
+  border-block-start: 1px solid var(--ui-divider);
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+.doc-footer button {
+  min-block-size: var(--ui-control-height);
+  padding-inline: var(--ui-space-1);
+  border: 0;
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* About Okaapi: the kit's dialog, full screen. */
+.ui-dialog.doc-about {
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  border-radius: 0;
+}
+.about {
+  display: grid;
+  min-block-size: 100%;
+}
+/* About: both designs use the header logo, large. */
+.doc-about .doc-logo {
+  --doc-logo-blue: light-dark(#0059ff, #5c96ff);
+  --doc-logo-red: light-dark(#dc4b4b, #f06a6a);
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  color: var(--ui-text);
+}
+/* Everything on one screen: the logo on top, the four sections under it. */
+.ui-dialog.doc-about .ui-dialog__header {
+  padding-block: var(--ui-space-3) 0;
+}
+.ui-dialog.doc-about .ui-dialog__body {
+  flex: 1;
+  padding-block: var(--ui-space-2) var(--ui-space-3);
+}
+.about-story {
+  --stage: clamp(4.25rem, 32dvh - 6.75rem, 13rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--ui-space-3);
+  inline-size: min(100rem, 100%);
+  margin-inline: auto;
+}
+.about-tools {
+  position: fixed;
+  inset-block-start: var(--ui-space-3);
+  inset-inline-end: 4.5rem;
+  z-index: 1;
+}
+.about-stage {
+  display: grid;
+  place-items: center;
+  block-size: var(--stage);
+}
+.about-stage > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+/* Room above and under the logo for its pins. */
+.about-stage__name {
+  position: relative;
+  inline-size: min(100%, calc((var(--stage) - 2.25rem) * 462 / 136));
+}
+.about-stage__animal,
+.about-stage__mark {
+  block-size: var(--stage);
+  inline-size: var(--stage);
+  overflow: visible;
+  /* Unseen or not, they lie over the logo: its pins must still get the pointer. */
+  pointer-events: none;
+}
+.about-stage__animal {
+  inline-size: calc(var(--stage) * 218 / 200);
+}
+/* The mark's drop behind the okapi: keeps its dark coat visible in dark mode. */
+.about-stage__sun {
+  fill: light-dark(#d3e0ff, #262e57);
+}
+.about-stage__mark {
+  scale: 0.85;
+}
+.about-stage__mark .m1 {
+  fill: light-dark(#0059ff, #5c96ff);
+}
+.about-stage__mark .m2 {
+  fill: var(--ui-text);
+}
+.about-stage__mark .m3 {
+  fill: light-dark(#dc4b4b, #f06a6a);
+}
+.about-stage__tag {
+  position: absolute;
+  inset-block-start: 100%;
+  translate: -50% 0;
+  font-size: var(--ui-text-lg);
+  opacity: 0;
+}
+[data-step='0'] .about-stage__name,
+[data-step='1'] .about-stage__animal,
+[data-step='2'] .about-stage__name,
+[data-step='3'] .about-stage__mark,
+[data-step='2'] .about-stage__tag {
+  opacity: 1;
+}
+/* While the animal shows, the name loses its second a, so it can drop back in. */
+.about-story[data-step='1'] .about-stage .a2 {
+  opacity: 0;
+  transform: translateY(-60px);
+}
+.about-story[data-step='1'] .about-stage .pi {
+  transform: translateX(-61.4px);
+}
+[data-step='3'] .about-stage__mark .m1 {
+  transform: translate(-22px, -22px);
+}
+[data-step='3'] .about-stage__mark .m3 {
+  transform: translate(22px, 22px);
+}
+.about-pin {
+  position: absolute;
+  translate: -50% -50%;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 2px solid var(--ui-text);
+  border-radius: 50%;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  /* Only where the whole logo is the picture. */
+  visibility: hidden;
+}
+[data-step='0'] .about-pin {
+  visibility: visible;
+}
+.about-pin:hover {
+  background: var(--ui-text);
+  color: var(--ui-surface);
+}
+/* A pin, or the name chapter, leaves only its part of the logo lit. */
+.about-stage[data-peek='1'] :is(.m1, .m2, .m3, .a2),
+.about-stage[data-peek='2'] :is(.m1, .m2, .m3, .word > :not(.a1, .a2)),
+.about-stage[data-peek='3'] .word,
+[data-step='2'] .about-stage :is(.m1, .m2, .m3, .word > :not(.a1, .a2)) {
+  opacity: 0.18;
+}
+.about-progress,
+.about-nav {
+  display: none;
+}
+.about-cols {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'author okapi aa'
+    'author okapi mark';
+  gap: var(--ui-space-3);
+}
+.about-card:nth-child(1) {
+  grid-area: author;
+}
+.about-card:nth-child(2) {
+  grid-area: okapi;
+}
+.about-card:nth-child(3) {
+  grid-area: aa;
+}
+.about-card:nth-child(4) {
+  grid-area: mark;
+  align-self: start;
+}
+.about-card {
+  position: relative;
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border: 2px solid var(--ui-divider);
+  border-radius: var(--ui-radius-xl);
+  /* Smaller on short screens, so nothing falls below the fold. */
+  font-size: clamp(0.8125rem, 1.85dvh, 1rem);
+  line-height: 1.5;
+}
+.about-card:focus {
+  outline: none;
+}
+.about-card--on {
+  border-color: var(--ui-text);
+}
+.about-card__n {
+  position: absolute;
+  inset-block-start: var(--ui-space-3);
+  inset-inline-end: var(--ui-space-4);
+  font-weight: 700;
+}
+.about-card .doc-section {
+  display: grid;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.about-card :is(h3, h4, p, ul) {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.about-card h3.ui-heading {
+  padding-inline-end: var(--ui-space-6);
+  font-size: 1.3em;
+}
+.about-card h4.ui-heading {
+  font-size: 1.05em;
+}
+.about-card ul {
+  display: grid;
+  gap: 0.25em;
+  padding-inline-start: 1.1em;
+}
+.about-card li {
+  margin: 0;
+}
+/* No room for the columns: one chapter at a time, read like stories. The picture has the
+   same height in every chapter, shrinking only for long text; the buttons stay at the bottom. */
+@media (width < 80rem) {
+  .about-story {
+    --stage: clamp(4.5rem, 12dvh, 9rem);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-2);
+    /* Sideways is ours, for the swipe. */
+    touch-action: pan-y pinch-zoom;
+  }
+  .ui-dialog.doc-about .ui-dialog__body {
+    padding-inline: var(--ui-space-3);
+  }
+  .about-stage {
+    flex: 1 1 0;
+    grid-template: 100% / 100%;
+    block-size: auto;
+    min-block-size: var(--stage);
+    max-block-size: 28dvh;
+    container-type: size;
+  }
+  .about-stage__name {
+    inline-size: min(100%, 24rem, (100cqh - 2.25rem) * 462 / 136);
+  }
+  .about-stage__animal {
+    block-size: min(100cqh, 82cqw, 22rem);
+    inline-size: auto;
+    aspect-ratio: 218 / 200;
+  }
+  .about-stage__mark {
+    block-size: min(100cqh, 70cqw, 18rem);
+    inline-size: auto;
+    aspect-ratio: 1;
+  }
+  .about-cols {
+    grid-template-columns: minmax(0, 40rem);
+    grid-template-areas: none;
+    grid-template-rows: auto;
+    justify-content: center;
+    align-content: start;
+    margin-block-end: auto;
+  }
+  .about-card.about-card {
+    grid-area: auto;
+    padding: 0;
+    border: 0;
+    font-size: clamp(0.8125rem, 2.1dvh, 1.125rem);
+  }
+  /* The longest section. */
+  .about-card.about-card:first-child {
+    font-size: clamp(0.8125rem, 1.8dvh, 1.0625rem);
+  }
+  .about-card:not(.about-card--current) {
+    display: none;
+  }
+  .about-card__n {
+    display: none;
+  }
+  .about-progress {
+    display: flex;
+    gap: var(--ui-space-1);
+  }
+  .about-progress__step {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  /* A border, not a fill: it survives forced colours. Read chapters are thicker too. */
+  .about-progress__step::before {
+    content: '';
+    border-block-start: 2px solid var(--ui-border);
+  }
+  .about-progress__step--done::before {
+    border-block-start: 6px solid var(--ui-text);
+  }
+  .about-nav {
+    display: flex;
+    gap: var(--ui-space-2);
+  }
+  .about-nav__next {
+    flex: 1;
+    justify-content: center;
+  }
+}
+/* Short phones: the author's text takes the logo's room. */
+@media (width < 80rem) and (height < 47rem) {
+  .about-story[data-step='0'] .about-stage {
+    display: none;
+  }
+}
+@media (width < 80rem) and (prefers-reduced-motion: no-preference) {
+  .about-card--current {
+    animation: about-in 0.35s ease-out;
+  }
+  @keyframes about-in {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-stage > *,
+  .about-stage__tag,
+  .about-stage path,
+  .about-stage g,
+  .about-stage .doc-logo * {
+    transition:
+      opacity 0.45s,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }

@@ -350,3 +350,53 @@ for (const theme of ['light', 'dark'])
     await expect(page.getByText('Was this page helpful?')).toBeVisible();
     await check('.doc-feedback');
   });
+
+test('the About window: opened, its language and the chapters read', async ({
+  page,
+  open,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open('components/button');
+  await accept(page);
+  await page.getByRole('button', { name: 'Hatem Ahmad' }).click();
+  const about = page.getByRole('dialog', { name: 'About Okaapi' });
+  await about.getByRole('button', { name: 'Next: Why an okapi?' }).click();
+  await about.getByRole('button', { name: /عربي/ }).click();
+  const items = async (name: string) =>
+    (await sent(page, name)).map((e) => e.params['item']);
+  expect(await sent(page, 'about_open')).toHaveLength(1);
+  await expect.poll(() => items('about_chapter')).toEqual(['Why an okapi?']);
+  await expect.poll(() => items('about_language')).toEqual(['ar']);
+});
+
+test('the YouTube playlist link in the header is counted, and fits', async ({
+  page,
+  open,
+}) => {
+  await page.route('https://www.youtube.com/**', (route) =>
+    route.fulfill({ status: 204, body: '' }),
+  );
+  await open();
+  await accept(page);
+  const link = page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Okaapi video guide on YouTube' });
+  // Phones, both sides of the desktop header's breakpoint, and wide.
+  for (const width of [320, 390, 1280, 1400]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    // On the header's one row, not wrapped under it.
+    const offCentre = await link.evaluate((el) => {
+      const middle = (e: Element) => {
+        const { top, height } = e.getBoundingClientRect();
+        return top + height / 2;
+      };
+      return Math.abs(middle(el) - middle(el.closest('header') ?? el));
+    });
+    expect(offCentre).toBeLessThan(2);
+  }
+  await link.click();
+  const events = await sent(page, 'youtube_open');
+  expect(events).toHaveLength(1);
+  expect(events[0].params['item']).toBe('playlist');
+});

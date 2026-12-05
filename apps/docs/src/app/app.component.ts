@@ -44,6 +44,7 @@ import {
   type Theme,
 } from './shared/docs-settings';
 import { NAV } from './shared/nav';
+import { AboutComponent } from './pages/about.component';
 import { PrivacyComponent } from './shared/privacy.component';
 import { SITE_URL } from './shared/site';
 
@@ -63,6 +64,7 @@ import { SITE_URL } from './shared/site';
     FrameworkIconComponent,
     LogoComponent,
     PrivacyComponent,
+    AboutComponent,
   ],
   template: `
     <a class="doc-skip" href="#main">Skip to content</a>
@@ -134,6 +136,31 @@ import { SITE_URL } from './shared/site';
           >Settings: {{ frameworkLabel() }} code, {{ themeLabel() }} theme</span
         >
       </button>
+      <a
+        class="ui-button ui-button--ghost ui-button--icon doc-github"
+        href="https://github.com/okaapi-ui/okaapi"
+      >
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+          />
+        </svg>
+        <span class="ui-visually-hidden">Okaapi on GitHub</span>
+      </a>
+      <a
+        class="ui-button ui-button--ghost ui-button--icon"
+        href="https://www.youtube.com/playlist?list=PLbs6F0HdpfsI"
+        (click)="analytics.track('youtube_open', { item: 'playlist' })"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+          />
+        </svg>
+        <span class="ui-visually-hidden">Okaapi video guide on YouTube</span>
+      </a>
     </header>
     <app-consent-banner (privacy)="openPrivacy()" />
     <!-- The home page is one full-width hero; every other page has the side bar. -->
@@ -147,6 +174,12 @@ import { SITE_URL } from './shared/site';
         <router-outlet />
       </main>
     </div>
+    <footer class="doc-footer">
+      Built by
+      <button type="button" aria-haspopup="dialog" (click)="openAbout()">
+        Hatem Ahmad
+      </button>
+    </footer>
     <ui-command-palette
       [commands]="pageCommands"
       [(open)]="searchOpen"
@@ -190,6 +223,8 @@ import { SITE_URL } from './shared/site';
         </ul>
       }
     </ng-template>
+
+    <ng-template #aboutPopup><app-about /></ng-template>
 
     <ng-template #privacyPopup>
       <ui-dialog title="Privacy" size="lg">
@@ -318,6 +353,8 @@ export class AppComponent {
     viewChild.required<TemplateRef<unknown>>('navDrawer');
   private readonly settingsSheet =
     viewChild.required<TemplateRef<unknown>>('settingsSheet');
+  private readonly aboutPopup =
+    viewChild.required<TemplateRef<unknown>>('aboutPopup');
   private readonly privacyPopup =
     viewChild.required<TemplateRef<unknown>>('privacyPopup');
   private navRef?: DialogRef;
@@ -345,7 +382,9 @@ export class AppComponent {
   private searched = { term: '', count: 0, picked: 'none' };
   private readonly meta = inject(Meta);
   private readonly sideNav = viewChild<ElementRef<HTMLElement>>('sideNav');
-  protected readonly isHome = signal(false);
+  // From the address at once, not on NavigationEnd: hydration's first pass must match the
+  // prerendered home layout, or the hero jumps (Lighthouse CLS 0.37).
+  protected readonly isHome = signal(this.doc.location.pathname === '/');
   /** The command palette page has its own Ctrl+K demo, so the site search gives the key up there. */
   protected readonly onPalettePage = signal(false);
 
@@ -463,6 +502,11 @@ export class AppComponent {
     this.navRef = this.dialog.open(this.navDrawer(), {
       initialFocus: listed ? `.doc-nav a[href$="${path}"]` : undefined,
     });
+  }
+
+  protected openAbout(): void {
+    this.analytics.track('about_open');
+    this.dialog.open(this.aboutPopup());
   }
 
   protected openPrivacy(): void {

@@ -343,7 +343,7 @@ export class HomeFanComponent {
     const theme = this.settings.theme();
     const dark = theme === 'system' ? this.osDark.matches : theme === 'dark';
     // A narrow stage has no room for names: the fan fills it and the line below names the group.
-    const named = css >= 600;
+    const named = css >= 520;
     const view = named ? 700 : 540;
     const px = view / css;
     const size = Math.round(css * Math.min(devicePixelRatio || 1, 2));

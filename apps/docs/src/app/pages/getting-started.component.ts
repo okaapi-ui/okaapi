@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AlertComponent } from '@okaapi-ui/angular';
 import { CodeBlockComponent } from '../shared/code-block.component';
 import {
   DocsSettings,
@@ -11,7 +12,7 @@ import { PageComponent } from '../shared/page.component';
 /** The setup guide: numbered steps, each one required, for the reader's framework. */
 @Component({
   selector: 'app-getting-started',
-  imports: [PageComponent, CodeBlockComponent, RouterLink],
+  imports: [PageComponent, CodeBlockComponent, RouterLink, AlertComponent],
   template: `
     <app-page
       title="Getting started"
@@ -64,6 +65,17 @@ import { PageComponent } from '../shared/page.component';
           </button>
         </div>
       </section>
+
+      @if (settings.framework() !== 'vue') {
+        <ui-alert title="Tailwind is optional">
+          Okaapi works without Tailwind, and nothing installs it for you. To
+          skip it, leave out the <code>pnpm add -D</code> line in step 2, and in
+          step 3 put <code>&#64;import '&#64;okaapi-ui/css/ui.css';</code> in
+          place of the two Tailwind lines and skip the build file. Space and
+          type then come from the kit's <code>ui-</code> classes:
+          <code>ui-p-4</code>, <code>ui-head-md</code>.
+        </ui-alert>
+      }
 
       <section class="doc-section">
         <h2 class="ui-heading doc-h2" id="gs-requirements">
@@ -131,8 +143,8 @@ import { PageComponent } from '../shared/page.component';
               }
               @if (settings.framework() !== 'vue') {
                 <tr>
-                  <th scope="row">Tailwind CSS</th>
-                  <td>4.1</td>
+                  <th scope="row">Tailwind CSS (optional)</th>
+                  <td>4.1, only if you use it</td>
                 </tr>
               }
               <tr>
@@ -149,7 +161,8 @@ import { PageComponent } from '../shared/page.component';
         <app-code-block [code]="install" caption="Terminal" />
         <ul class="doc-list">
           <li>
-            Tailwind runs under the kit: its classes read the kit's tokens, so
+            With Tailwind, it runs under the kit: its classes read the kit's
+            tokens, so
             <code>p-4</code>, <code>bg-primary</code> and
             <code>rounded-xl</code> are the kit's own space, colour and radius.
           </li>
@@ -175,13 +188,22 @@ import { PageComponent } from '../shared/page.component';
 
       <section class="doc-section">
         <h2 class="ui-heading doc-h2">Step 3. Load the stylesheet once</h2>
-        <p>
-          Tailwind first, then the kit's <code>tailwind.css</code>: it loads the
-          fonts and every component style, and makes the kit's tokens Tailwind's
-          theme. Load them once, globally.
-        </p>
+        @if (settings.framework() === 'vue') {
+          <p>
+            The kit's <code>ui.css</code> loads the fonts and every component
+            style. Load it once, globally.
+          </p>
+        } @else {
+          <p>
+            Tailwind first, then the kit's <code>tailwind.css</code>: it loads
+            the fonts and every component style, and makes the kit's tokens
+            Tailwind's theme. Load them once, globally.
+          </p>
+        }
         <app-code-block [code]="styles" />
-        <app-code-block [code]="build" />
+        @if (settings.framework() !== 'vue') {
+          <app-code-block [code]="build" />
+        }
         <ul class="doc-list">
           @switch (settings.framework()) {
             @case ('angular') {
@@ -223,8 +245,11 @@ import { PageComponent } from '../shared/page.component';
             }
           }
           <li>
-            Extend the theme in your own <code>&#64;theme</code> block after the
-            import; override a token on <code>:root</code> to re-brand.
+            @if (settings.framework() !== 'vue') {
+              Extend the theme in your own <code>&#64;theme</code> block after
+              the import;
+            }
+            Override a token on <code>:root</code> to re-brand.
           </li>
           <li>
             Write your own CSS inside <code>&#64;layer base</code> or
@@ -232,9 +257,13 @@ import { PageComponent } from '../shared/page.component';
             (<code>a</code>, <code>button</code>) beats the kit's classes.
           </li>
           <li>
-            Without Tailwind, load <code>ui.css</code> on its own and use the
-            kit's <code>ui-</code> classes: <code>ui-p-4</code>,
-            <code>ui-head-md</code>.
+            @if (settings.framework() === 'vue') {
+              Space and type come from the kit's <code>ui-</code> classes:
+            } @else {
+              Without Tailwind, load <code>ui.css</code> on its own and use the
+              kit's <code>ui-</code> classes:
+            }
+            <code>ui-p-4</code>, <code>ui-head-md</code>.
           </li>
         </ul>
       </section>
@@ -440,20 +469,25 @@ import { PageComponent } from '../shared/page.component';
               <tr>
                 <th scope="row">No styles at all</th>
                 <td>
-                  <code>tailwind.css</code> is not loaded. Redo step 3; with
-                  pnpm, check that step 2 added <code>&#64;okaapi-ui/css</code>.
+                  <code>{{
+                    settings.framework() === 'vue' ? 'ui.css' : 'tailwind.css'
+                  }}</code>
+                  is not loaded. Redo step 3; with pnpm, check that step 2 added
+                  <code>&#64;okaapi-ui/css</code>.
                 </td>
               </tr>
-              <tr>
-                <th scope="row">
-                  Kit components look right, Tailwind classes do nothing
-                </th>
-                <td>
-                  Tailwind is not running: the build file in step 3 is missing,
-                  or <code>&#64;import 'tailwindcss'</code> is not the first
-                  line.
-                </td>
-              </tr>
+              @if (settings.framework() !== 'vue') {
+                <tr>
+                  <th scope="row">
+                    Kit components look right, Tailwind classes do nothing
+                  </th>
+                  <td>
+                    Tailwind is not running: the build file in step 3 is
+                    missing, or <code>&#64;import 'tailwindcss'</code> is not
+                    the first line.
+                  </td>
+                </tr>
+              }
               <tr>
                 <th scope="row">System font instead of Plex</th>
                 <td>
@@ -616,12 +650,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-});`,
-    vue: `// vite.config.ts
-import tailwindcss from '@tailwindcss/vite';
-
-export default defineConfig({
-  plugins: [vue(), tailwindcss()],
 });`,
     html: `# builds dist/app.css; link it in every page
 npx @tailwindcss/cli -i src/app.css -o dist/app.css --watch`,
