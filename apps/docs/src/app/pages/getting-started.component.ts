@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AlertComponent } from '@okaapi-ui/angular';
 import { CodeBlockComponent } from '../shared/code-block.component';
 import {
   DocsSettings,
@@ -11,7 +12,7 @@ import { PageComponent } from '../shared/page.component';
 /** The setup guide: numbered steps, each one required, for the reader's framework. */
 @Component({
   selector: 'app-getting-started',
-  imports: [PageComponent, CodeBlockComponent, RouterLink],
+  imports: [PageComponent, CodeBlockComponent, RouterLink, AlertComponent],
   template: `
     <app-page
       title="Getting started"
@@ -64,6 +65,17 @@ import { PageComponent } from '../shared/page.component';
           </button>
         </div>
       </section>
+
+      @if (settings.framework() !== 'vue') {
+        <ui-alert title="Tailwind is optional">
+          Okaapi works without Tailwind, and nothing installs it for you. To
+          skip it, leave out the <code>pnpm add -D</code> line in step 2, and in
+          step 3 put <code>&#64;import '&#64;okaapi-ui/css/ui.css';</code> in
+          place of the two Tailwind lines and skip the build file. Space and
+          type then come from the kit's <code>ui-</code> classes:
+          <code>ui-p-4</code>, <code>ui-head-md</code>.
+        </ui-alert>
+      }
 
       <section class="doc-section">
         <h2 class="ui-heading doc-h2" id="gs-requirements">
@@ -131,8 +143,8 @@ import { PageComponent } from '../shared/page.component';
               }
               @if (settings.framework() !== 'vue') {
                 <tr>
-                  <th scope="row">Tailwind CSS</th>
-                  <td>4.1</td>
+                  <th scope="row">Tailwind CSS (optional)</th>
+                  <td>4.1, only if you use it</td>
                 </tr>
               }
               <tr>
@@ -149,7 +161,8 @@ import { PageComponent } from '../shared/page.component';
         <app-code-block [code]="install" caption="Terminal" />
         <ul class="doc-list">
           <li>
-            Tailwind runs under the kit: its classes read the kit's tokens, so
+            With Tailwind, it runs under the kit: its classes read the kit's
+            tokens, so
             <code>p-4</code>, <code>bg-primary</code> and
             <code>rounded-xl</code> are the kit's own space, colour and radius.
           </li>

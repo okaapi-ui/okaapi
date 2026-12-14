@@ -74,14 +74,22 @@ Every value comes from the Okaapi palette:
 
 ## Use it
 
-Any stack, on Tailwind CSS 4 (the kit's tokens become the Tailwind theme: `p-4`, `bg-primary`, `head-md`):
+Any stack. **Tailwind is optional:** Okaapi works without it, and nothing installs it for you.
+
+Without Tailwind, one import, then the kit's own `ui-*` classes (`ui-p-4`, `ui-head-md`):
+
+```css
+@import '@okaapi-ui/css/ui.css';
+```
+
+With Tailwind CSS 4, import the kit after it and the kit's tokens become the Tailwind theme (`p-4`, `bg-primary`, `head-md`):
 
 ```css
 @import 'tailwindcss';
 @import '@okaapi-ui/css/tailwind.css';
 ```
 
-Without Tailwind, `@import '@okaapi-ui/css/ui.css';` and the kit's own `ui-*` classes.
+The framework steps below use Tailwind. Without it, leave out the `pnpm add -D` line and put `@import '@okaapi-ui/css/ui.css';` in place of the two Tailwind imports.
 
 Icons: `<ui-icon>` in Angular and `<Icon>` in React come with those packages. In plain HTML, add `@okaapi-ui/icons` and `@import '@okaapi-ui/icons/icons.css';`, then write `<i class="ui-icon ui-icon-search"></i>`.
 
