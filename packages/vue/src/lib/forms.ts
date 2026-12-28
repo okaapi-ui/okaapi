@@ -301,7 +301,10 @@ export const Rating = defineComponent({
     return () => {
       const value = current.value.value;
       if (props.readOnly) {
-        const rounded = Math.round(value ?? 0);
+        const fill = (n: number) => {
+          const part = (value ?? 0) - n + 1;
+          return Math.min(1, Math.max(0, Math.round(part * 100) / 100));
+        };
         return h(
           'span',
           mergeProps(attrs, {
@@ -322,10 +325,22 @@ export const Rating = defineComponent({
                   key: n,
                   class: [
                     'ui-rating__star',
-                    n <= rounded && 'ui-rating__star--on',
+                    fill(n) === 1 && 'ui-rating__star--on',
                   ],
                 },
-                star(),
+                [
+                  star(),
+                  fill(n) > 0 &&
+                    fill(n) < 1 &&
+                    h(
+                      'span',
+                      {
+                        class: 'ui-rating__fill',
+                        style: { '--ui-rating-fill': fill(n) },
+                      },
+                      star(),
+                    ),
+                ],
               ),
             ),
           ),

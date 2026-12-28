@@ -19,7 +19,7 @@ let nextId = 0;
 /**
  * Stars out of five. To pick: native radios in a fieldset, so arrow keys move between the
  * stars and screen readers say "3 stars, 3 of 5". With `readonly` it only shows a score,
- * read as one image: "4.5 out of 5 stars". Translate both with `starLabel` and `scoreLabel`.
+ * read as one image: "4.5 out of 5 stars", and a fraction fills part of a star. Translate both with `starLabel` and `scoreLabel`.
  *
  * ```html
  * <ui-rating label="How was the food?" formControlName="food" />
@@ -49,9 +49,17 @@ let nextId = 0;
           @for (n of stars(); track n) {
             <span
               class="ui-rating__star"
-              [class.ui-rating__star--on]="n <= rounded()"
+              [class.ui-rating__star--on]="fill(n) === 1"
             >
               <ng-container [ngTemplateOutlet]="star" />
+              @if (fill(n) > 0 && fill(n) < 1) {
+                <span
+                  class="ui-rating__fill"
+                  [style.--ui-rating-fill]="fill(n)"
+                >
+                  <ng-container [ngTemplateOutlet]="star" />
+                </span>
+              }
             </span>
           }
         </span>
@@ -107,10 +115,15 @@ export class RatingComponent
   readonly touched = input(false);
   readonly touch = output<void>();
   protected readonly current = computed(() => this.value());
-  protected readonly rounded = computed(() => Math.round(this.current() ?? 0));
   protected readonly stars = computed(() =>
     Array.from({ length: this.max() ?? 5 }, (_, i) => i + 1),
   );
+
+  /** How much of star n a read-only score fills, 0 to 1. */
+  protected fill(n: number): number {
+    const part = (this.current() ?? 0) - n + 1;
+    return Math.min(1, Math.max(0, Math.round(part * 100) / 100));
+  }
 
   private onChange: (value: number) => void = () => undefined;
   private onTouched: () => void = () => undefined;

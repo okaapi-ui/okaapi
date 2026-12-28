@@ -1,6 +1,6 @@
 'use client';
 
-import type { Ref } from 'react';
+import type { CSSProperties, Ref } from 'react';
 import { useId, useState } from 'react';
 import { cx } from './class-names.js';
 import { Icon } from './icon.js';
@@ -31,7 +31,8 @@ export interface RatingProps {
 
 /**
  * Stars out of five. To pick: native radios in a fieldset, so arrow keys move between the
- * stars. With `readOnly` it only shows a score: "4.5 out of 5 stars".
+ * stars. With `readOnly` it only shows a score, "4.5 out of 5 stars", and a
+ * fraction fills part of a star.
  *
  * ```tsx
  * <Rating label="How was the food?" value={food} onChange={setFood} />
@@ -62,7 +63,10 @@ export function Rating({
   const stars = Array.from({ length: max }, (_, i) => i + 1);
 
   if (readOnly) {
-    const rounded = Math.round(current ?? 0);
+    const fill = (n: number) => {
+      const part = (current ?? 0) - n + 1;
+      return Math.min(1, Math.max(0, Math.round(part * 100) / 100));
+    };
     return (
       <span
         className={cx('ui-rating ui-rating--readonly', className)}
@@ -75,10 +79,18 @@ export function Rating({
               key={n}
               className={cx(
                 'ui-rating__star',
-                n <= rounded && 'ui-rating__star--on',
+                fill(n) === 1 && 'ui-rating__star--on',
               )}
             >
               <Star />
+              {fill(n) > 0 && fill(n) < 1 && (
+                <span
+                  className="ui-rating__fill"
+                  style={{ '--ui-rating-fill': fill(n) } as CSSProperties}
+                >
+                  <Star />
+                </span>
+              )}
             </span>
           ))}
         </span>

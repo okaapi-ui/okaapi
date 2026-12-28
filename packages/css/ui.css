@@ -2924,20 +2924,53 @@ dialog.ui-dialog::backdrop {
 .ui-rating__star:has(~ .ui-rating__star input:checked) svg {
   fill: currentColor;
 }
-/* While hovering, the stars show what a click would pick. */
+/* A read-only score with a fraction: a filled star over the outline, cut at --ui-rating-fill (0 to 1). */
+.ui-rating__star > * {
+  grid-area: 1 / 1;
+}
+.ui-rating__fill {
+  justify-self: start;
+  /* The star is drawn from 8% to 92% of its box. */
+  inline-size: calc(
+    var(--ui-icon-size) * (0.08 + 0.84 * var(--ui-rating-fill))
+  );
+  overflow: clip;
+  color: var(--ui-primary);
+}
+.ui-rating__fill svg {
+  display: block;
+  max-inline-size: none;
+  fill: currentColor;
+}
+/* While hovering, the stars show what a click would pick. A read-only score stays still. */
 @media (hover: hover) {
-  .ui-rating__stars:hover .ui-rating__star {
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star {
     color: var(--ui-border);
   }
-  .ui-rating__stars:hover .ui-rating__star svg {
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star
+    svg {
     fill: none;
   }
-  .ui-rating__stars:hover .ui-rating__star:hover,
-  .ui-rating__stars:hover .ui-rating__star:has(~ .ui-rating__star:hover) {
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star:hover,
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star:has(~ .ui-rating__star:hover) {
     color: var(--ui-primary);
   }
-  .ui-rating__stars:hover .ui-rating__star:hover svg,
-  .ui-rating__stars:hover .ui-rating__star:has(~ .ui-rating__star:hover) svg {
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star:hover
+    svg,
+  .ui-rating:not(.ui-rating--readonly)
+    .ui-rating__stars:hover
+    .ui-rating__star:has(~ .ui-rating__star:hover)
+    svg {
     fill: currentColor;
   }
 }

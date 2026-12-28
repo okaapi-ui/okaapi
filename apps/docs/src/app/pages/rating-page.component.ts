@@ -31,7 +31,7 @@ import { PageComponent } from '../shared/page.component';
 
       <app-example
         title="Show a score"
-        description="Read as one image with the score in words. A score with a fraction fills to the nearest star; the words keep the exact number."
+        description="Read as one image with the score in words. A score with a fraction fills part of a star, so 4.6 looks like 4.6. People still pick whole stars only."
         [code]="show"
       >
         <div class="flex items-center gap-2">
@@ -98,7 +98,11 @@ export class RatingPageComponent {
     html: `<span class="ui-rating ui-rating--readonly" role="img" aria-label="4.6 out of 5 stars">
   <span class="ui-rating__stars">
     <span class="ui-rating__star ui-rating__star--on"><svg viewBox="0 0 24 24"><path d="…same star…" /></svg></span>
-    <!-- … --on on the first 5 (rounded), plain on the rest -->
+    <!-- … --on on the first 4, then the fifth, filled 0.6 of the way -->
+    <span class="ui-rating__star">
+      <svg viewBox="0 0 24 24"><path d="…same star…" /></svg>
+      <span class="ui-rating__fill" style="--ui-rating-fill: 0.6"><svg viewBox="0 0 24 24"><path d="…same star…" /></svg></span>
+    </span>
   </span>
 </span>`,
   };
@@ -234,6 +238,12 @@ star = (n: number) => n === 1 ? 'نجمة واحدة' : n === 2 ? 'نجمتان'
         name: 'ui-rating--readonly | ui-rating__star--on',
         type: 'class',
         description: 'Read-only score, and the stars it fills.',
+      },
+      {
+        name: 'ui-rating__fill',
+        type: 'class',
+        description:
+          'A second star over the outline, for a fraction. Set --ui-rating-fill from 0 to 1.',
       },
     ],
   };

@@ -9748,6 +9748,7 @@ When to use something else:
 | `ui-rating` | `class` |  | On the fieldset, or on the read-only span with role="img". |
 | `ui-rating__star` | `class` |  | One label per star, holding a hidden radio and its name. |
 | `ui-rating--readonly \| ui-rating__star--on` | `class` |  | Read-only score, and the stars it fills. |
+| `ui-rating__fill` | `class` |  | A second star over the outline, for a fraction. Set --ui-rating-fill from 0 to 1. |
 
 Keyboard and screen readers:
 

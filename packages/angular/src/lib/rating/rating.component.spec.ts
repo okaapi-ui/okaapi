@@ -33,6 +33,11 @@ describe('RatingComponent', () => {
 
     const score = el.querySelector('[role="img"]')!;
     expect(score.getAttribute('aria-label')).toBe('3.6 out of 5 stars');
-    expect(score.querySelectorAll('.ui-rating__star--on')).toHaveLength(4);
+    expect(score.querySelectorAll('.ui-rating__star--on')).toHaveLength(3);
+    const part = score.querySelector<HTMLElement>('.ui-rating__fill')!;
+    expect(part.style.getPropertyValue('--ui-rating-fill')).toBe('0.6');
+    expect(part.closest('.ui-rating__star')).toBe(
+      score.querySelectorAll('.ui-rating__star')[3],
+    );
   });
 });

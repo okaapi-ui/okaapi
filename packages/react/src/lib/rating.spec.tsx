@@ -18,7 +18,10 @@ describe('Rating', () => {
   it('shows a read-only score as one image', () => {
     const { container } = render(<Rating value={4.5} readOnly />);
     expect(screen.getByRole('img', { name: '4.5 out of 5 stars' }));
-    expect(container.querySelectorAll('.ui-rating__star--on')).toHaveLength(5);
+    expect(container.querySelectorAll('.ui-rating__star--on')).toHaveLength(4);
+    const part = container.querySelectorAll<HTMLElement>('.ui-rating__fill');
+    expect(part).toHaveLength(1);
+    expect(part[0].style.getPropertyValue('--ui-rating-fill')).toBe('0.5');
     expect(screen.queryByRole('radio')).toBeNull();
   });
 });

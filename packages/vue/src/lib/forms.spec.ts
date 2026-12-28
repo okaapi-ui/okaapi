@@ -74,7 +74,19 @@ describe('Vue form controls', () => {
     expect(shown.container.firstElementChild?.getAttribute('aria-label')).toBe(
       '4 out of 5 stars',
     );
+    expect(shown.container.querySelector('.ui-rating__fill')).toBeNull();
     shown.unmount();
+
+    const part = mount(Rating, { readOnly: true, modelValue: 4.6 });
+    expect(
+      part.container.querySelectorAll('.ui-rating__star--on'),
+    ).toHaveLength(4);
+    expect(
+      part.container
+        .querySelector<HTMLElement>('.ui-rating__fill')
+        ?.style.getPropertyValue('--ui-rating-fill'),
+    ).toBe('0.6');
+    part.unmount();
   });
 
   it('picks a segment', () => {
