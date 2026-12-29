@@ -2,6 +2,9 @@
   "name": "okaapi",
   "version": "0.0.0",
   "license": "MIT",
+  "engines": {
+    "node": "^24.15.0"
+  },
   "scripts": {
     "prepare": "husky",
     "llms": "node tools/llms.mjs",
@@ -17,7 +20,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular-devkit/build-angular": "~22.2.0",
     "@angular/cdk": "~22.2.7",
     "@angular/common": "~22.2.0",
     "@angular/compiler": "~22.2.0",
@@ -101,7 +103,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "^8.40.0",
     "verdaccio": "^6.3.2",
-    "vite": "8.3.5",
+    "vite": "8.3.8",
     "vitest": "^5.1.0"
   },
   "packageManager": "pnpm@10.17.1",

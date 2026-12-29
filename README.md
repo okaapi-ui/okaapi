@@ -146,7 +146,7 @@ A client re-brands by overriding `--ui-primary`, `--ui-focus`, `--ui-highlight` 
 
 ## Work on it
 
-Requires Node 22 and pnpm 10.
+Requires Node 24 and pnpm 10.
 
 ```shell
 pnpm install
