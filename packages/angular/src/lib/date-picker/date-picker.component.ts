@@ -138,6 +138,7 @@ let nextId = 0;
       <div
         class="ui-popover ui-date-picker__popover"
         role="dialog"
+        tabindex="-1"
         [id]="id + '-panel'"
         [attr.aria-label]="calendarLabelText()"
       >

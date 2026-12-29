@@ -71,6 +71,59 @@ describe('Vue dates, number, search and tree', () => {
     view.unmount();
   });
 
+  it('zooms out to the years and months, inside min and max', async () => {
+    const view = mount(Calendar, {
+      label: 'Born',
+      modelValue: '2026-11-10',
+      max: '2026-11-20',
+    });
+    await settle();
+    const button = (name: string) =>
+      view.container.querySelector<HTMLButtonElement>(
+        `button[aria-label="${name}"]`,
+      )!;
+    const title = () =>
+      view.container.querySelector('.ui-calendar__title')?.textContent;
+    const click = async (name: string) => {
+      button(name).click();
+      await settle();
+    };
+    const press = async (key: string) => {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
+      await settle();
+    };
+
+    await click('year: 2026');
+    expect(title()).toBe('2020 – 2029');
+    expect(button('in 10 years').disabled).toBe(true);
+    expect(button('2027').getAttribute('aria-disabled')).toBe('true');
+    expect(document.activeElement).toBe(button('2026'));
+    for (let i = 0; i < 3; i++) await click('10 years ago');
+    expect(title()).toBe('1990 – 1999');
+    await click('1993');
+    expect(title()).toBe('1993');
+    await click('Aug 1993');
+    expect(title()).toMatch(/August 1993/);
+    expect(document.activeElement!.getAttribute('data-value')).toBe(
+      '1993-08-10',
+    );
+
+    // Escape gives up the jump, returns to the button and does not reach the popup.
+    const outside = vi.fn();
+    window.addEventListener('keydown', outside);
+    await click('month: August');
+    await press('ArrowDown');
+    expect(document.activeElement).toBe(button('Nov 1993'));
+    outside.mockClear();
+    await press('Escape');
+    expect(outside).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(button('month: August'));
+    window.removeEventListener('keydown', outside);
+    view.unmount();
+  });
+
   it('marks the middle of a range differently from its ends', async () => {
     const view = mount(RangeCalendar, {
       label: 'Stay',

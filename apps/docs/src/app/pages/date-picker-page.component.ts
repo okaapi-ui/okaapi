@@ -13,6 +13,9 @@ import {
 import { ExampleComponent } from '../shared/example.component';
 import { PageComponent } from '../shared/page.component';
 
+const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
+  .toISOString()
+  .slice(0, 10);
 const isFriday = (date: string) =>
   new Date(`${date}T00:00:00Z`).getUTCDay() === 5;
 
@@ -45,6 +48,19 @@ const isFriday = (date: string) =>
           class="doc-field"
           [isDisabled]="isFriday"
           [formControl]="day"
+        />
+      </app-example>
+
+      <app-example
+        title="A date of birth"
+        description="Type it, or click the year at the top of the calendar, then pick the year, the month and the day. max keeps out days that haven't come yet."
+        [code]="birth"
+      >
+        <ui-date-picker
+          label="Date of birth"
+          class="doc-field"
+          [max]="today"
+          [formControl]="born"
         />
       </app-example>
 
@@ -132,6 +148,8 @@ const isFriday = (date: string) =>
 export class DatePickerPageComponent {
   protected readonly isFriday = isFriday;
   protected readonly day = new FormControl<string | null>(null);
+  protected readonly today = today;
+  protected readonly born = new FormControl<string | null>(null);
   protected readonly dayArabic = new FormControl<string | null>('2026-12-01');
   protected readonly stay = signal<DateRange | null>(null);
 
@@ -181,6 +199,14 @@ isFriday = (date: string) => new Date(date + 'T00:00:00Z').getUTCDay() === 5;`,
   </div>
 </div>
 <!-- The button opens a .ui-popover.ui-date-picker__popover holding a .ui-calendar. -->`,
+  };
+
+  protected readonly birth = {
+    angular: `<ui-date-picker label="Date of birth" [max]="today" formControlName="born" />`,
+    react: `<DatePicker label="Date of birth" max={today} value={born} onChange={setBorn} />`,
+    vue: `<DatePicker label="Date of birth" :max="today" v-model="born" />`,
+    html: `<label class="ui-field__label" for="born">Date of birth</label>
+<input class="ui-input" type="date" id="born" autocomplete="bday" />`,
   };
 
   protected readonly rangeExample = {

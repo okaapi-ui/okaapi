@@ -24,7 +24,7 @@ const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000)
   template: `
     <app-page
       title="Calendar"
-      lead="A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field."
+      lead="A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Click the month or the year at the top and the days give way to the twelve months, or to ten years at a time, so 1993 is a few clicks away. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field."
       [usage]="usage"
     >
       <app-example
@@ -124,7 +124,11 @@ friday = (date: string) => new Date(\`\${date}T00:00:00Z\`).getUTCDay() === 5;`,
     <button type="button" class="ui-button ui-button--ghost ui-button--sm ui-calendar__nav" aria-label="Previous month">
       <i class="ui-icon ui-icon-chevron-left" aria-hidden="true"></i>
     </button>
-    <h2 class="ui-calendar__title" id="cal-title" aria-live="polite">November 2026</h2>
+    <h2 class="ui-calendar__title ui-visually-hidden" id="cal-title" aria-live="polite">November 2026</h2>
+    <div class="ui-calendar__jump">
+      <button type="button" class="ui-button ui-button--ghost ui-button--sm ui-calendar__switch" aria-label="Month: November" aria-expanded="false">November</button>
+      <button type="button" class="ui-button ui-button--ghost ui-button--sm ui-calendar__switch" aria-label="Year: 2026" aria-expanded="false">2026</button>
+    </div>
     <button type="button" class="ui-button ui-button--ghost ui-button--sm ui-calendar__nav" aria-label="Next month">
       <i class="ui-icon ui-icon-chevron-right" aria-hidden="true"></i>
     </button>
@@ -282,6 +286,18 @@ stay = signal<DateRange | null>(null); // { start, end }, end is null until the 
         type: 'class',
         description:
           'The box; holds ui-calendar__header and ui-calendar__grid.',
+      },
+      {
+        name: 'ui-calendar__jump | ui-calendar__switch',
+        type: 'class',
+        description:
+          'The month and the year between the arrows: two buttons that swap the days for months or years.',
+      },
+      {
+        name: 'ui-calendar__grid--pick',
+        type: 'class',
+        description:
+          'The grid of months, three to a row, or years, two to a row. Add ui-calendar__grid--out as it opens and ui-calendar__grid--in on the way back to the days for the zoom.',
       },
       {
         name: 'ui-calendar__day',

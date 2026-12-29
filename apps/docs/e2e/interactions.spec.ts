@@ -2,6 +2,7 @@
 // the Angular components; React and Vue behaviour is covered by their unit tests.
 // Runs in Chromium, Firefox and WebKit.
 import { readFile } from 'node:fs/promises';
+import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { openDocs } from './docs';
 
@@ -267,6 +268,51 @@ import { openDocs } from './docs';
       await calendar.waitFor();
       await page.keyboard.press('Escape');
       await expect(calendar).toHaveCount(0);
+    });
+
+    test('date picker: a date of birth is a year and a month away', async ({
+      page,
+    }) => {
+      await openDocs(page, 'components/date-picker', { framework });
+      const field = page
+        .locator('.ui-field', { hasText: 'Date of birth' })
+        .first();
+      await field.getByRole('button').click();
+      const calendar = page.getByRole('dialog');
+      const year = calendar.getByRole('button', { name: /^year: / });
+      // Escape leaves the years, not the calendar.
+      await year.click();
+      await expect(calendar.locator('.ui-calendar__grid--pick')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(calendar.locator('.ui-calendar__grid--pick')).toHaveCount(0);
+      await expect(calendar).toBeVisible();
+      await expect(year).toBeFocused();
+      await year.click();
+      await expect(year).toHaveText(/ – /);
+      const back = calendar.getByRole('button', { name: '10 years ago' });
+      const target = calendar.getByRole('button', {
+        name: '1993',
+        exact: true,
+      });
+      while (!(await target.count())) {
+        const shown = await year.innerText();
+        await back.click();
+        await expect(year).not.toHaveText(shown);
+      }
+      await expect(year).toHaveText(/1990 – 1999/);
+      const { violations } = await new AxeBuilder({ page })
+        .include('.ui-date-picker__popover')
+        .analyze();
+      expect(violations).toEqual([]);
+      await target.click();
+      await calendar.getByRole('button', { name: 'Aug 1993' }).click();
+      await calendar.getByRole('button', { name: /August 14, 1993/ }).click();
+      await expect(calendar).toHaveCount(0);
+      await field.getByRole('button').click();
+      await expect(year).toHaveText(/1993/);
+      await expect(calendar.locator('.ui-calendar__day--selected')).toHaveText(
+        '14',
+      );
     });
 
     test('right to left: the arrow keys flip in tabs, toolbar and calendar', async ({

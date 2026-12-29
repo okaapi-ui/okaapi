@@ -1,6 +1,9 @@
 import {
+  getLocalTimeZone,
   parseDate,
   toCalendarDate,
+  today,
+  type CalendarDate,
   type DateValue,
 } from '@internationalized/date';
 import {
@@ -66,16 +69,34 @@ import {
   RangeCalendarNext,
   RangeCalendarPrev,
   RangeCalendarRoot,
+  injectCalendarRootContext,
+  injectRangeCalendarRootContext,
 } from 'reka-ui';
 import {
   defineComponent,
   h,
+  nextTick,
   ref,
+  shallowRef,
   useId,
   type Component,
   type PropType,
   type VNodeChild,
 } from 'vue';
+import {
+  arrowName,
+  clamp,
+  fieldName,
+  focusIn,
+  isRtl,
+  jumpGrid,
+  jumpKey,
+  monthName,
+  turn,
+  yearName,
+  type JumpCell,
+  type JumpView,
+} from './calendar-jump.js';
 import { Icon } from './content.js';
 import { usePage } from './page.js';
 import { useUiLabels } from './labels.js';
@@ -175,76 +196,307 @@ interface CellSlot {
   selectionEnd?: boolean;
 }
 
-function month(
-  family: Family,
-  inRange: boolean,
-  {
-    grid,
-    weekDays,
-  }: { grid: { value: unknown; rows: unknown[][] }[]; weekDays: string[] },
-): VNodeChild {
-  const P = (n: string) => part(family, n);
-  return [
-    h(P('Header'), { class: 'ui-calendar__header' }, () => [
-      h(
-        P('Prev'),
-        { class: 'ui-button ui-button--ghost ui-button--sm ui-calendar__nav' },
-        () => h(Icon, { name: 'chevron-left' }),
-      ),
-      h(P('Heading'), { class: 'ui-calendar__title', as: 'h2' }),
-      h(
-        P('Next'),
-        { class: 'ui-button ui-button--ghost ui-button--sm ui-calendar__nav' },
-        () => h(Icon, { name: 'chevron-right' }),
-      ),
-    ]),
-    ...grid.map((m) =>
-      h(P('Grid'), { class: 'ui-calendar__grid' }, () => [
-        h(P('GridHead'), null, () =>
-          h(P('GridRow'), null, () =>
-            weekDays.map((d) => h(P('HeadCell'), { key: d }, () => d)),
-          ),
+const NAV = 'ui-button ui-button--ghost ui-button--sm ui-calendar__nav';
+
+/**
+ * The header and the days of one month. The month and the year in the title open the
+ * months, or ten years at a time, in place of the days.
+ */
+const Month = defineComponent({
+  props: {
+    family: { type: String as PropType<Family>, required: true },
+    inRange: Boolean,
+    grid: {
+      type: Array as PropType<{ value: unknown; rows: unknown[][] }[]>,
+      required: true,
+    },
+    weekDays: { type: Array as PropType<string[]>, required: true },
+  },
+  setup(props) {
+    const root =
+      injectCalendarRootContext(null) ?? injectRangeCalendarRootContext();
+    const page = usePage();
+    const id = useId();
+    const view = ref<'days' | JumpView>('days');
+    const zoomed = ref('');
+    const placeholder = () => toCalendarDate(root.placeholder.value);
+    /** Where the jump has got to; the calendar itself moves only when a month is chosen. */
+    const at = shallowRef(placeholder());
+    const bounds = () => ({
+      min: root.minValue.value,
+      max: root.maxValue.value,
+    });
+    const focus = async (selector: string, byKey = false) => {
+      await nextTick();
+      focusIn(root.parentElement.value, selector, byKey);
+    };
+    const open = (next: JumpView, from: CalendarDate) => {
+      zoomed.value = view.value === 'years' ? 'in' : 'out';
+      at.value = from;
+      view.value = next;
+      focus('.ui-calendar__grid--pick [tabindex="0"]');
+    };
+    const toDays = (selector: string, byKey = false) => {
+      zoomed.value = 'in';
+      view.value = 'days';
+      focus(selector, byKey);
+    };
+    const back = (byKey = false) =>
+      toDays(`[data-view="${view.value}"]`, byKey);
+    /** Escape leaves the months or years, and only then the popup around the calendar. */
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || view.value === 'days') return;
+      event.preventDefault();
+      event.stopPropagation();
+      back(true);
+    };
+    const pickedDates = () => {
+      const value = root.modelValue.value as
+        | DateValue
+        | DateValue[]
+        | { start?: DateValue; end?: DateValue }
+        | null
+        | undefined;
+      const list =
+        value && 'start' in value
+          ? [value.start, value.end]
+          : Array.isArray(value)
+            ? value
+            : [value as DateValue | null | undefined];
+      return list.flatMap((d) => (d ? [toCalendarDate(d)] : []));
+    };
+    const choose = (cell: JumpCell) => {
+      if (cell.off) return;
+      const years = view.value === 'years';
+      const to = clamp(
+        years
+          ? at.value.add({ years: cell.date.year - at.value.year })
+          : at.value.set({ month: cell.date.month }),
+        bounds(),
+      );
+      if (years) return open('months', to);
+      root.onPlaceholderChange(to);
+      toDays('[data-reka-calendar-cell-trigger][tabindex="0"]');
+    };
+    const key = (event: KeyboardEvent) => {
+      const to = jumpKey(
+        event.key,
+        view.value as JumpView,
+        at.value,
+        isRtl(event.currentTarget as Element),
+      );
+      if (!to) return escape(event);
+      event.preventDefault();
+      event.stopPropagation();
+      at.value = clamp(to, bounds());
+      focus('.ui-calendar__grid--pick [tabindex="0"]', true);
+    };
+
+    return () => {
+      const P = (n: string) => part(props.family, n);
+      const { inRange, weekDays } = props;
+      const locale = page.locale.value;
+      const now = view.value;
+      const shown = now === 'days' ? placeholder() : at.value;
+      const jump =
+        now === 'days'
+          ? null
+          : jumpGrid(
+              now,
+              at.value,
+              locale,
+              today(getLocalTimeZone()),
+              pickedDates(),
+              bounds(),
+            );
+      const title = (field: 'month' | 'year', text: string) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            key: field,
+            class:
+              'ui-button ui-button--ghost ui-button--sm ui-calendar__switch',
+            'data-view': `${field}s`,
+            'aria-label': `${fieldName(locale, field)}: ${text}`,
+            'aria-expanded': now === `${field}s`,
+            onClick: () =>
+              now === `${field}s` ? back() : open(`${field}s`, shown),
+          },
+          text,
+        );
+      const arrow = (way: -1 | 1) => {
+        const icon = () =>
+          h(Icon, { name: way < 0 ? 'chevron-left' : 'chevron-right' });
+        return jump && now !== 'days'
+          ? h(
+              'button',
+              {
+                type: 'button',
+                class: NAV,
+                'aria-label': arrowName(locale, now, way),
+                disabled: way < 0 ? !jump.canGoBack : !jump.canGoAhead,
+                onClick: () =>
+                  (at.value = clamp(turn(at.value, now, way), bounds())),
+              },
+              icon(),
+            )
+          : h(P(way < 0 ? 'Prev' : 'Next'), { class: NAV }, icon);
+      };
+      const zoom = zoomed.value && `ui-calendar__grid--${zoomed.value}`;
+      return [
+        h(
+          P('Header'),
+          { class: 'ui-calendar__header', onKeydown: escape },
+          () => [
+            arrow(-1),
+            jump
+              ? h(
+                  'h2',
+                  {
+                    id,
+                    class: 'ui-calendar__title ui-visually-hidden',
+                    'aria-live': 'polite',
+                  },
+                  jump.title,
+                )
+              : h(P('Heading'), {
+                  class: 'ui-calendar__title ui-visually-hidden',
+                  as: 'h2',
+                }),
+            h('div', { class: 'ui-calendar__jump' }, [
+              now !== 'years' && title('month', monthName(locale, shown)),
+              title(
+                'year',
+                jump && now === 'years' ? jump.title : yearName(locale, shown),
+              ),
+            ]),
+            arrow(1),
+          ],
         ),
-        h(P('GridBody'), null, () =>
-          m.rows.map((week, w) =>
-            h(P('GridRow'), { key: w }, () =>
-              week.map((d) =>
-                h(P('Cell'), { key: String(d), date: d }, () =>
-                  h(
-                    P('CellTrigger'),
-                    { day: d, month: m.value },
-                    {
-                      default: (s: CellSlot) => {
-                        const middle =
-                          inRange && !s.selectionStart && !s.selectionEnd;
-                        return h(
-                          'span',
+        ...(jump
+          ? [
+              h(
+                'table',
+                {
+                  key: now,
+                  class: ['ui-calendar__grid ui-calendar__grid--pick', zoom],
+                  role: 'grid',
+                  'aria-labelledby': id,
+                  onKeydown: key,
+                },
+                h(
+                  'tbody',
+                  jump.rows.map((row) =>
+                    h(
+                      'tr',
+                      { key: row[0].name },
+                      row.map((cell) =>
+                        h(
+                          'td',
                           {
-                            class: [
-                              'ui-calendar__day',
-                              s.today && 'ui-calendar__day--today',
-                              s.selected &&
-                                (middle
-                                  ? 'ui-calendar__day--in-range'
-                                  : 'ui-calendar__day--selected'),
-                              (s.disabled || s.unavailable) &&
-                                'ui-calendar__day--disabled',
-                              s.outsideView && 'ui-calendar__day--outside',
-                            ],
+                            key: cell.name,
+                            role: 'gridcell',
+                            'aria-selected': cell.picked,
                           },
-                          s.dayValue,
-                        );
-                      },
-                    },
+                          h(
+                            'button',
+                            {
+                              type: 'button',
+                              class: [
+                                'ui-calendar__day',
+                                cell.now && 'ui-calendar__day--today',
+                                cell.picked && 'ui-calendar__day--selected',
+                                cell.off && 'ui-calendar__day--disabled',
+                              ],
+                              tabindex: cell.focused ? 0 : -1,
+                              'aria-label': cell.name,
+                              'aria-current': cell.now ? 'date' : undefined,
+                              'aria-disabled': cell.off || undefined,
+                              onClick: () => choose(cell),
+                            },
+                            cell.text,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ]),
-    ),
-  ];
+            ]
+          : [
+              ...props.grid.map((m) =>
+                h(
+                  P('Grid'),
+                  { key: 'days', class: ['ui-calendar__grid', zoom] },
+                  () => [
+                    h(P('GridHead'), null, () =>
+                      h(P('GridRow'), null, () =>
+                        weekDays.map((d) =>
+                          h(P('HeadCell'), { key: d }, () => d),
+                        ),
+                      ),
+                    ),
+                    h(P('GridBody'), null, () =>
+                      m.rows.map((week, w) =>
+                        h(P('GridRow'), { key: w }, () =>
+                          week.map((d) =>
+                            h(P('Cell'), { key: String(d), date: d }, () =>
+                              h(
+                                P('CellTrigger'),
+                                { day: d, month: m.value },
+                                {
+                                  default: (s: CellSlot) => {
+                                    const middle =
+                                      inRange &&
+                                      !s.selectionStart &&
+                                      !s.selectionEnd;
+                                    return h(
+                                      'span',
+                                      {
+                                        class: [
+                                          'ui-calendar__day',
+                                          s.today && 'ui-calendar__day--today',
+                                          s.selected &&
+                                            (middle
+                                              ? 'ui-calendar__day--in-range'
+                                              : 'ui-calendar__day--selected'),
+                                          (s.disabled || s.unavailable) &&
+                                            'ui-calendar__day--disabled',
+                                          s.outsideView &&
+                                            'ui-calendar__day--outside',
+                                        ],
+                                      },
+                                      s.dayValue,
+                                    );
+                                  },
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ]),
+      ];
+    };
+  },
+});
+
+function month(
+  family: Family,
+  inRange: boolean,
+  slot: { grid: { value: unknown; rows: unknown[][] }[]; weekDays: string[] },
+): VNodeChild {
+  return h(Month, {
+    family,
+    inRange,
+    grid: slot.grid,
+    weekDays: slot.weekDays,
+  });
 }
 
 const sharedProps = {

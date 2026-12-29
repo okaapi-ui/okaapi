@@ -3409,6 +3409,7 @@ dialog.ui-dialog::backdrop {
 .ui-calendar {
   /* Fills its container up to seven 44px days, so it fits a 320px screen at any padding. */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-inline-size: calc(7 * 2.75rem + 2 * var(--ui-space-3) + 2px);
   gap: var(--ui-space-2);
   padding: var(--ui-space-3);
@@ -3416,6 +3417,8 @@ dialog.ui-dialog::backdrop {
   border-radius: var(--ui-radius-xl);
   background: var(--ui-surface);
   color: var(--ui-text);
+  /* Keeps the zooming grid inside the box. */
+  overflow: clip;
 }
 .ui-calendar__header {
   display: flex;
@@ -3423,13 +3426,62 @@ dialog.ui-dialog::backdrop {
   justify-content: space-between;
   gap: var(--ui-space-2);
 }
-.ui-calendar__title {
-  margin: 0;
-  font-size: var(--ui-font-size);
-  font-weight: 600;
+.ui-calendar__jump {
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+}
+/* No room beside the arrows: the month and the year get their own row, uncut. */
+@media (max-width: 24rem) {
+  .ui-calendar__header {
+    flex-wrap: wrap;
+  }
+  .ui-calendar__jump {
+    order: -1;
+    flex-basis: 100%;
+  }
 }
 .ui-calendar__nav {
   --ui-icon-size: 1rem;
+}
+/* The month and the year in the title: each opens its own grid in place of the days. */
+.ui-calendar__switch {
+  padding-inline: var(--ui-space-2);
+  color: var(--ui-text);
+  font-size: var(--ui-font-size);
+}
+/* Months and years: as tall as the weekday row and five weeks, so the calendar hardly moves. */
+.ui-calendar__grid--pick {
+  block-size: 15.5rem;
+}
+.ui-calendar__grid--pick .ui-calendar__day {
+  aspect-ratio: auto;
+  block-size: 100%;
+  min-block-size: 2.75rem;
+}
+/* Out to the months and years, in to the days. */
+.ui-calendar__grid--out {
+  animation: ui-calendar-out var(--ui-duration) var(--ui-ease);
+}
+.ui-calendar__grid--in {
+  animation: ui-calendar-in var(--ui-duration) var(--ui-ease);
+}
+@keyframes ui-calendar-out {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+@keyframes ui-calendar-in {
+  from {
+    opacity: 0;
+    scale: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-calendar__grid {
+    animation: none;
+  }
 }
 .ui-calendar__grid {
   inline-size: 100%;
@@ -3467,7 +3519,7 @@ dialog.ui-dialog::backdrop {
   outline: none;
 }
 .ui-calendar__day:focus-visible,
-.ui-calendar__day--focus {
+.ui-calendar__day.ui-calendar__day--focus {
   outline: var(--ui-focus-width) solid var(--ui-focus);
   outline-offset: calc(var(--ui-focus-width) * -1);
 }

@@ -70,7 +70,15 @@ export const A11Y: Record<string, A11yNotes> = {
   calendar: {
     script: true,
     keys: [
-      [['Tab'], 'Reach the grid, on the chosen or focused day.'],
+      [
+        ['Tab'],
+        'Reach the arrows, the month and the year, then the grid, on the chosen or focused day.',
+      ],
+      [
+        ['Enter'],
+        'On the month or the year: show the months, or ten years at a time. Arrow keys move, Enter picks.',
+      ],
+      [['Escape'], 'In the months or years: back to the days.'],
       [['Left', 'Right'], 'Move by a day. Flipped in Arabic.'],
       [['Up', 'Down'], 'Move by a week.'],
       [['Home', 'End'], 'Go to the start or end of the week.'],

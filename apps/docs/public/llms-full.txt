@@ -568,7 +568,7 @@ Keyboard and screen readers:
 
 ### Calendar
 
-A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
+A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Click the month or the year at the top and the days give way to the twelve months, or to ten years at a time, so 1993 is a few clicks away. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
 
 Docs: https://okaapi.dev/components/calendar
 
@@ -595,7 +595,9 @@ When to use something else:
 
 Keyboard and screen readers:
 
-- Tab: Reach the grid, on the chosen or focused day.
+- Tab: Reach the arrows, the month and the year, then the grid, on the chosen or focused day.
+- Enter: On the month or the year: show the months, or ten years at a time. Arrow keys move, Enter picks.
+- Escape: In the months or years: back to the days.
 - Left or Right: Move by a day. Flipped in Arabic.
 - Up or Down: Move by a week.
 - Home or End: Go to the start or end of the week.
@@ -3271,7 +3273,7 @@ Keyboard and screen readers:
 
 ### Calendar
 
-A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
+A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Click the month or the year at the top and the days give way to the twelve months, or to ten years at a time, so 1993 is a few clicks away. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
 
 Docs: https://okaapi.dev/components/calendar
 
@@ -3296,7 +3298,9 @@ When to use something else:
 
 Keyboard and screen readers:
 
-- Tab: Reach the grid, on the chosen or focused day.
+- Tab: Reach the arrows, the month and the year, then the grid, on the chosen or focused day.
+- Enter: On the month or the year: show the months, or ten years at a time. Arrow keys move, Enter picks.
+- Escape: In the months or years: back to the days.
 - Left or Right: Move by a day. Flipped in Arabic.
 - Up or Down: Move by a week.
 - Home or End: Go to the start or end of the week.
@@ -5954,7 +5958,7 @@ Keyboard and screen readers:
 
 ### Calendar
 
-A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
+A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Click the month or the year at the top and the days give way to the twelve months, or to ten years at a time, so 1993 is a few clicks away. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
 
 Docs: https://okaapi.dev/components/calendar
 
@@ -5978,7 +5982,9 @@ When to use something else:
 
 Keyboard and screen readers:
 
-- Tab: Reach the grid, on the chosen or focused day.
+- Tab: Reach the arrows, the month and the year, then the grid, on the chosen or focused day.
+- Enter: On the month or the year: show the months, or ten years at a time. Arrow keys move, Enter picks.
+- Escape: In the months or years: back to the days.
 - Left or Right: Move by a day. Flipped in Arabic.
 - Up or Down: Move by a week.
 - Home or End: Go to the start or end of the week.
@@ -8552,7 +8558,7 @@ Keyboard and screen readers:
 
 ### Calendar
 
-A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
+A month grid to pick a day or a range, such as a delivery day or a stay. One Tab stop: arrow keys move by day and week, Home and End go to the ends of the week, Page Up and Page Down change the month, with Shift the year. Click the month or the year at the top and the days give way to the twelve months, or to ten years at a time, so 1993 is a few clicks away. Each day is read in full, Thursday, 19 November 2026. Today is underlined and picked days are filled, so neither depends on colour. Use it when seeing the month helps: open and closed days, a range, or the weekday. For a date people already know, such as a birthday, use the date field.
 
 Docs: https://okaapi.dev/components/calendar
 
@@ -8570,6 +8576,8 @@ When to use something else:
 | Name | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `ui-calendar` | `class` |  | The box; holds ui-calendar__header and ui-calendar__grid. |
+| `ui-calendar__jump \| ui-calendar__switch` | `class` |  | The month and the year between the arrows: two buttons that swap the days for months or years. |
+| `ui-calendar__grid--pick` | `class` |  | The grid of months, three to a row, or years, two to a row. Add ui-calendar__grid--out as it opens and ui-calendar__grid--in on the way back to the days for the zoom. |
 | `ui-calendar__day` | `class` |  | One button per day, inside a gridcell. |
 | `--today \| --selected \| --in-range \| --disabled \| --outside` | `modifier` |  | Underlined today, filled pick, range middle, struck through, hidden day of another month. |
 
@@ -8577,7 +8585,9 @@ Keyboard and screen readers:
 
 In plain HTML these keys come from your own script, following the matching WAI-ARIA pattern.
 
-- Tab: Reach the grid, on the chosen or focused day.
+- Tab: Reach the arrows, the month and the year, then the grid, on the chosen or focused day.
+- Enter: On the month or the year: show the months, or ten years at a time. Arrow keys move, Enter picks.
+- Escape: In the months or years: back to the days.
 - Left or Right: Move by a day. Flipped in Arabic.
 - Up or Down: Move by a week.
 - Home or End: Go to the start or end of the week.

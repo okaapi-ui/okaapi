@@ -2,7 +2,9 @@
 
 import {
   parseDate,
+  toCalendar,
   toCalendarDate,
+  today,
   type CalendarDate,
   type DateValue,
 } from '@internationalized/date';
@@ -11,10 +13,35 @@ import {
   Calendar as AriaCalendar,
   CalendarCell,
   CalendarGrid,
-  Heading,
+  CalendarStateContext,
   RangeCalendar as AriaRangeCalendar,
+  RangeCalendarStateContext,
+  useLocale,
   type CalendarCellRenderProps,
+  type CalendarState,
+  type RangeCalendarState,
 } from 'react-aria-components';
+import {
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
+import {
+  arrowName,
+  clamp,
+  fieldName,
+  focusIn,
+  isRtl,
+  jumpGrid,
+  jumpKey,
+  monthName,
+  turn,
+  yearName,
+  type JumpView,
+} from './calendar-jump.js';
 import { cx } from './class-names.js';
 import { Icon } from './icon.js';
 
@@ -70,29 +97,194 @@ const day = (inRange: boolean) => (p: CalendarCellRenderProps) => {
   );
 };
 
-/** The header and grid of one month, inside a React Aria Calendar or RangeCalendar. */
-export const Month = ({ inRange = false }: { inRange?: boolean }) => (
-  <>
-    <div className="ui-calendar__header">
-      <Button
-        slot="previous"
-        className="ui-button ui-button--ghost ui-button--sm ui-calendar__nav"
+const NAV = 'ui-button ui-button--ghost ui-button--sm ui-calendar__nav';
+
+const pickedDates = (value: unknown): CalendarDate[] =>
+  (value && typeof value === 'object' && 'start' in value
+    ? [(value as RangeValue).start, (value as RangeValue).end]
+    : [value as DateValue | null]
+  ).flatMap((d) => (d ? [toCalendarDate(d)] : []));
+interface RangeValue {
+  start?: DateValue | null;
+  end?: DateValue | null;
+}
+
+/**
+ * The header and grid of one month, inside a React Aria Calendar or RangeCalendar. The month
+ * and the year in the title open the months, or ten years at a time, in place of the days.
+ */
+export function Month({ inRange = false }: { inRange?: boolean }) {
+  const single = useContext(CalendarStateContext);
+  const range = useContext(RangeCalendarStateContext);
+  const state = (single ?? range) as CalendarState | RangeCalendarState;
+  const { locale } = useLocale();
+  const id = useId();
+  const header = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState<'days' | JumpView>('days');
+  const [zoomed, setZoomed] = useState('');
+  /** Where the jump has got to; the calendar itself moves only when a month is chosen. */
+  const [at, setAt] = useState(state.focusedDate);
+  const [focus, setFocus] = useState<{ selector: string; byKey?: boolean }>();
+  useEffect(() => {
+    if (focus)
+      focusIn(header.current?.parentElement, focus.selector, focus.byKey);
+  }, [focus]);
+
+  const bounds = { min: state.minValue, max: state.maxValue };
+  const shown = view === 'days' ? state.focusedDate : at;
+  const open = (next: JumpView, from: CalendarDate) => {
+    setZoomed(view === 'years' ? 'in' : 'out');
+    setAt(from);
+    setView(next);
+    setFocus({ selector: '.ui-calendar__grid--pick [tabindex="0"]' });
+  };
+  const toDays = () => {
+    setZoomed('in');
+    setView('days');
+  };
+  const back = (byKey = false) => {
+    toDays();
+    setFocus({ selector: `[data-view="${view}"]`, byKey });
+  };
+  /** Escape leaves the months or years, and only then the popup around the calendar. */
+  const escape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || view === 'days') return;
+    event.preventDefault();
+    event.stopPropagation();
+    back(true);
+  };
+  const title = (field: 'month' | 'year', text: string) => (
+    <button
+      type="button"
+      className="ui-button ui-button--ghost ui-button--sm ui-calendar__switch"
+      data-view={`${field}s`}
+      aria-label={`${fieldName(locale, field)}: ${text}`}
+      aria-expanded={view === `${field}s`}
+      onClick={() => (view === `${field}s` ? back() : open(`${field}s`, shown))}
+    >
+      {text}
+    </button>
+  );
+  const grid =
+    view === 'days'
+      ? null
+      : jumpGrid(
+          view,
+          at,
+          locale,
+          toCalendar(today(state.timeZone), at.calendar),
+          pickedDates(state.value),
+          bounds,
+        );
+  const arrow = (way: -1 | 1) =>
+    grid && view !== 'days' ? (
+      <button
+        type="button"
+        className={NAV}
+        aria-label={arrowName(locale, view, way)}
+        disabled={way < 0 ? !grid.canGoBack : !grid.canGoAhead}
+        onClick={() => setAt(clamp(turn(at, view, way), bounds))}
       >
-        <Chevron name="chevron-left" />
+        <Chevron name={way < 0 ? 'chevron-left' : 'chevron-right'} />
+      </button>
+    ) : (
+      <Button slot={way < 0 ? 'previous' : 'next'} className={NAV}>
+        <Chevron name={way < 0 ? 'chevron-left' : 'chevron-right'} />
       </Button>
-      <Heading level={2} className="ui-calendar__title" />
-      <Button
-        slot="next"
-        className="ui-button ui-button--ghost ui-button--sm ui-calendar__nav"
-      >
-        <Chevron name="chevron-right" />
-      </Button>
-    </div>
-    <CalendarGrid className="ui-calendar__grid">
-      {(d) => <CalendarCell date={d} className={day(inRange)} />}
-    </CalendarGrid>
-  </>
-);
+    );
+  const zoom = zoomed && `ui-calendar__grid--${zoomed}`;
+  return (
+    <>
+      <div className="ui-calendar__header" ref={header} onKeyDown={escape}>
+        {arrow(-1)}
+        <div className="ui-calendar__jump">
+          {view !== 'years' && title('month', monthName(locale, shown))}
+          {title(
+            'year',
+            grid && view === 'years' ? grid.title : yearName(locale, shown),
+          )}
+        </div>
+        {arrow(1)}
+      </div>
+      {grid && view !== 'days' ? (
+        <>
+          <span id={id} className="ui-visually-hidden" aria-live="polite">
+            {grid.title}
+          </span>
+          <table
+            key={view}
+            className={cx('ui-calendar__grid ui-calendar__grid--pick', zoom)}
+            role="grid"
+            aria-labelledby={id}
+            onKeyDown={(event) => {
+              const to = jumpKey(
+                event.key,
+                view,
+                at,
+                isRtl(event.currentTarget),
+              );
+              if (!to) return escape(event);
+              event.preventDefault();
+              event.stopPropagation();
+              setAt(clamp(to, bounds));
+              setFocus({
+                selector: '.ui-calendar__grid--pick [tabindex="0"]',
+                byKey: true,
+              });
+            }}
+          >
+            <tbody>
+              {grid.rows.map((row) => (
+                <tr key={row[0].name}>
+                  {row.map((cell) => (
+                    <td
+                      key={cell.name}
+                      role="gridcell"
+                      aria-selected={cell.picked}
+                    >
+                      <button
+                        type="button"
+                        className={cx(
+                          'ui-calendar__day',
+                          cell.now && 'ui-calendar__day--today',
+                          cell.picked && 'ui-calendar__day--selected',
+                          cell.off && 'ui-calendar__day--disabled',
+                        )}
+                        tabIndex={cell.focused ? 0 : -1}
+                        aria-label={cell.name}
+                        aria-current={cell.now ? 'date' : undefined}
+                        aria-disabled={cell.off || undefined}
+                        onClick={() => {
+                          if (cell.off) return;
+                          const to = clamp(
+                            view === 'years'
+                              ? at.add({ years: cell.date.year - at.year })
+                              : at.set({ month: cell.date.month }),
+                            bounds,
+                          );
+                          if (view === 'years') return open('months', to);
+                          state.setFocusedDate(to);
+                          state.setFocused(true);
+                          toDays();
+                        }}
+                      >
+                        {cell.text}
+                      </button>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <CalendarGrid className={cx('ui-calendar__grid', zoom)}>
+          {(d) => <CalendarCell date={d} className={day(inRange)} />}
+        </CalendarGrid>
+      )}
+    </>
+  );
+}
 
 const limits = ({ min, max, isDisabled, label, className }: Shared) => ({
   'aria-label': label,
