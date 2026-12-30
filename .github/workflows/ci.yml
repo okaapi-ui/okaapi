@@ -2,7 +2,7 @@ name: CI
 
 # Every push and pull request: lint, test and build the packages and the docs site,
 # then audit the docs site for accessibility.
-# Pushes to main also publish the docs site to GitHub Pages
+# Pushes to main, and the release workflow when it is done, also publish the docs site to GitHub Pages
 # (one-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions).
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
       # The React and Vue unit tests again, in real Chromium: focus, overlays and typing.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm nx run-many -t test-browser
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/apps/docs/browser
@@ -84,7 +84,7 @@ jobs:
           retention-days: 14
 
   pages:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [check, e2e]
     runs-on: ubuntu-latest
     permissions:

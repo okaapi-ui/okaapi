@@ -26,6 +26,9 @@ assert.deepEqual(
 );
 
 const preVersionCommand = nx.release.version.preVersionCommand;
+const docsVersions = JSON.parse(
+  await readFile(join(root, 'apps/docs/src/app/shared/versions.json'), 'utf8'),
+);
 const buildProjects = preVersionCommand.match(/-p\s+(.+)$/)?.[1]?.split(/\s+/);
 assert.ok(buildProjects, 'preVersionCommand must build release packages');
 for (const project of projects) {
@@ -41,6 +44,12 @@ for (const project of projects) {
     await readFile(join(packageRoot, 'project.json'), 'utf8'),
   );
   assert.equal(manifest.name, `@okaapi-ui/${project}`);
+  const changelog = await readFile(join(packageRoot, 'CHANGELOG.md'), 'utf8');
+  assert.equal(
+    docsVersions[project],
+    changelog.match(/^#+ (\d\S*)/m)?.[1],
+    `versions.json: the docs must show ${project}'s latest release`,
+  );
   assert.ok(projectConfig.targets?.build, `${project} has no build target`);
   // Versions are written to dist, so publishing from anywhere else would ship 0.0.0.
   assert.equal(

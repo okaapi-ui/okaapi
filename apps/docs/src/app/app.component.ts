@@ -47,6 +47,7 @@ import { NAV } from './shared/nav';
 import { AboutComponent } from './pages/about.component';
 import { PrivacyComponent } from './shared/privacy.component';
 import { SITE_URL } from './shared/site';
+import versions from './shared/versions.json';
 
 @Component({
   selector: 'app-root',
@@ -84,6 +85,12 @@ import { SITE_URL } from './shared/site';
         <app-logo />
         <span class="ui-visually-hidden">Okaapi</span>
         <span class="doc-brand__ar" lang="ar" dir="rtl">أوكابي</span>
+      </a>
+      <a class="doc-version" [href]="changelog()">
+        v{{ version()
+        }}<span class="ui-visually-hidden"
+          >: what changed in Okaapi for {{ frameworkLabel() }}</span
+        >
       </a>
       <button
         ui-button
@@ -344,6 +351,17 @@ export class AppComponent {
   protected readonly themes = THEMES;
   protected readonly frameworkLabel = computed(
     () => FRAMEWORKS.find((f) => f.id === this.settings.framework())?.label,
+  );
+  /** Each package has its own version; plain HTML uses the css package. */
+  private readonly package = computed(() => {
+    const framework = this.settings.framework();
+    return framework === 'html' ? 'css' : framework;
+  });
+  /** On npm now. tools/release.mjs writes versions.json with each release. */
+  protected readonly version = computed(() => versions[this.package()]);
+  protected readonly changelog = computed(
+    () =>
+      `https://github.com/okaapi-ui/okaapi/blob/main/packages/${this.package()}/CHANGELOG.md`,
   );
   protected readonly themeLabel = computed(
     () => THEMES.find((t) => t.id === this.settings.theme())?.label,

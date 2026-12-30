@@ -14,6 +14,8 @@
 //
 // Real releases need RELEASE_ENABLED=true: .github/workflows/release.yml sets it, a
 // local run has to set it itself. Dry runs always work.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { releaseChangelog, releasePublish, releaseVersion } from 'nx/release';
 
 const args = process.argv.slice(2);
@@ -76,6 +78,15 @@ if (failed.length) {
     `Publish failed for ${failed.map(([name]) => name).join(', ')}. Nothing was committed, tagged or pushed.`,
   );
   process.exit(1);
+}
+
+// The docs show these beside the logo. Staged here, so they go into the release commit.
+if (!dryRun) {
+  const file = 'apps/docs/src/app/shared/versions.json';
+  const versions = JSON.parse(readFileSync(file, 'utf8'));
+  for (const [name, { newVersion }] of released) versions[name] = newVersion;
+  writeFileSync(file, `${JSON.stringify(versions, null, 2)}\n`);
+  execFileSync('git', ['add', file]);
 }
 
 await releaseChangelog({

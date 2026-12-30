@@ -118,6 +118,15 @@
     display: none;
   }
 }
+/* The version on npm, for the framework picked: opens its changelog. */
+.doc-version {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-sm);
+  font-variant-numeric: tabular-nums;
+}
 /* Menu and settings chip: small screens only. */
 .doc-header__button {
   display: none;
@@ -454,9 +463,24 @@
     padding-inline: var(--ui-space-4);
   }
 }
-/* The narrowest desktop header: no room for the shortcut hint beside the GitHub button. */
-@media (80rem <= width < 86rem) {
+/* The narrowest desktop header: no room for the shortcut hint, and tighter, so every button stays on one line. */
+@media (80rem <= width < 88rem) {
+  .doc-header {
+    gap: var(--ui-space-2);
+  }
+  .doc-settings {
+    column-gap: var(--ui-space-1);
+  }
+  .doc-search-trigger {
+    padding-inline: var(--ui-space-2);
+  }
   .doc-search-trigger__shortcut {
+    display: none;
+  }
+}
+/* The narrowest phones have no room for the version. */
+@media (width < 22rem) {
+  .doc-version {
     display: none;
   }
 }

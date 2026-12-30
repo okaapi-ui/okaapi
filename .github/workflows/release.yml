@@ -30,6 +30,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  actions: write
 
 concurrency:
   group: release
@@ -77,3 +78,8 @@ jobs:
           if [ -n "$SPECIFIER" ]; then set -- "$@" "--specifier=$SPECIFIER"; fi
           if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
           node tools/release.mjs "$@"
+      # The release commit skips CI, so start it here: it tests and publishes the docs with the new version.
+      - if: ${{ !inputs.dry_run }}
+        run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

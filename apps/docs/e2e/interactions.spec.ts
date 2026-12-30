@@ -627,6 +627,17 @@ for (const [from, to] of [
     await expect(page.locator('main h1')).toBeVisible();
   });
 
+test('header: the version of the framework picked, linked to its changelog', async ({
+  page,
+}) => {
+  await openDocs(page, 'components/button', { framework: 'vue' });
+  const link = page.getByRole('link', {
+    name: /^v\d+\.\d+\.\d+ ?: what changed in Okaapi for Vue$/,
+  });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', /packages\/vue\/CHANGELOG\.md$/);
+});
+
 test('works with: the code of one library, in the framework picked', async ({
   page,
 }) => {
