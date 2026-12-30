@@ -1,3 +1,17 @@
+## 0.4.0 (2026-12-30)
+
+### 🚀 Features
+
+- ✨ the calendar zooms out to months and years ([0f8bad0](https://github.com/okaapi-ui/okaapi/commit/0f8bad0))
+
+### 🩹 Fixes
+
+- 🐛 a read-only rating fills part of a star, so 4.6 looks like 4.6 ([855d33e](https://github.com/okaapi-ui/okaapi/commit/855d33e))
+
+### ❤️ Thank You
+
+- Hatem
+
 ## 0.3.0 (2026-12-04)
 
 ### 🚀 Features
